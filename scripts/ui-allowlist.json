@@ -1,0 +1,14 @@
+{
+  "web": [
+    "web-admin/src/features/*/presentation/**",
+    "web-admin/src/shared/components/**",
+    "web-admin/src/shared/styles/**",
+    "web-admin/src/app/layouts/**"
+  ],
+  "mobile": [
+    "mobile/lib/features/*/presentation/screens/**",
+    "mobile/lib/features/*/presentation/widgets/**",
+    "mobile/lib/shared/widgets/**",
+    "mobile/lib/shared/theme/**"
+  ]
+}

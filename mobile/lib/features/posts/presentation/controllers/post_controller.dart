@@ -1,0 +1,126 @@
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import '../../domain/models/post_model.dart';
+import '../../domain/repositories/post_repository.dart';
+
+class PostController extends ChangeNotifier {
+  final PostRepository _postRepository;
+
+  List<PostModel> _posts = [];
+  bool _isLoading = false;
+  bool _isCreating = false;
+  String? _errorMessage;
+  int _currentPage = 0;
+  bool _hasMore = true;
+
+  PostController(this._postRepository);
+
+  List<PostModel> get posts => _posts;
+  bool get isLoading => _isLoading;
+  bool get isCreating => _isCreating;
+  String? get errorMessage => _errorMessage;
+  bool get hasMore => _hasMore;
+
+  Future<void> loadFeed({bool refresh = false}) async {
+    if (refresh) {
+      _currentPage = 0;
+      _hasMore = true;
+      _posts = [];
+    }
+
+    if (_isLoading || !_hasMore) return;
+
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final newPosts = await _postRepository.getFeed(page: _currentPage, size: 10);
+      if (newPosts.length < 10) {
+        _hasMore = false;
+      }
+      _posts.addAll(newPosts);
+      _currentPage++;
+      _isLoading = false;
+      notifyListeners();
+    } catch (e) {
+      _errorMessage = e.toString();
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<bool> toggleLike(PostModel post) async {
+    final originalState = post.isLiked;
+    final originalCount = post.likeCount;
+
+    // Optimistic UI update
+    final newIsLiked = !originalState;
+    final newCount = newIsLiked ? originalCount + 1 : (originalCount > 0 ? originalCount - 1 : 0);
+
+    final index = _posts.indexWhere((p) => p.id == post.id);
+    if (index != -1) {
+      _posts[index] = post.copyWith(isLiked: newIsLiked, likeCount: newCount);
+      notifyListeners();
+    }
+
+    try {
+      if (newIsLiked) {
+        await _postRepository.likePost(post.id);
+      } else {
+        await _postRepository.unlikePost(post.id);
+      }
+      return true;
+    } catch (e) {
+      // Rollback on error
+      if (index != -1) {
+        _posts[index] = post.copyWith(isLiked: originalState, likeCount: originalCount);
+        notifyListeners();
+      }
+      return false;
+    }
+  }
+
+  Future<PostModel?> createPost({
+    required String text,
+    File? imageFile,
+    String? locationName,
+  }) async {
+    _isCreating = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      String? uploadedImageUrl;
+      if (imageFile != null) {
+        uploadedImageUrl = await _postRepository.uploadImage(imageFile);
+      }
+
+      final created = await _postRepository.createPost(
+        text: text,
+        imageUrl: uploadedImageUrl,
+        locationName: locationName,
+      );
+
+      // Prepend to top of feed
+      _posts.insert(0, created);
+      _isCreating = false;
+      notifyListeners();
+      return created;
+    } catch (e) {
+      _errorMessage = e.toString();
+      _isCreating = false;
+      notifyListeners();
+      return null;
+    }
+  }
+
+  Future<PostModel?> getPostDetail(int id) async {
+    try {
+      return await _postRepository.getPostById(id);
+    } catch (_) {
+      return null;
+    }
+  }
+}
+

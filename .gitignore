@@ -1,0 +1,61 @@
+**/node_modules/
+**/dist/
+**/target/
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/local.properties
+**/.env
+**/.env.*
+!**/.env.example
+**/*.jks
+**/*.keystore
+**/key.properties
+.idea/
+.guard/
+__pycache__/
+*.pyc
+.DS_Store
+# Flutter
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.gradle/
+**/local.properties
+**/android/key.properties
+
+# Vue
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Spring Boot
+**/target/
+**/*.class
+**/*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+**/application-secret.properties
+**/application-secret.yml
+
+# Secrets and signing
+*.jks
+*.keystore
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db

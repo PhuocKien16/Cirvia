@@ -1,0 +1,139 @@
+package vn.cirvia.posts.dto;
+
+import vn.cirvia.posts.entity.Post;
+
+import java.time.Instant;
+
+public class PostResponseDto {
+
+    private Long id;
+    private Long authorId;
+    private String authorDisplayName;
+    private String authorEmail;
+    private String authorAvatarId;
+    private String text;
+    private String imageUrl;
+    private String locationName;
+    private Instant createdAt;
+    private long likeCount;
+    private long commentCount;
+    private boolean isLiked;
+
+    public PostResponseDto() {
+    }
+
+    public static PostResponseDto fromEntity(Post post, long likeCount, long commentCount, boolean isLiked) {
+        PostResponseDto dto = new PostResponseDto();
+        dto.setId(post.getId());
+        dto.setAuthorId(post.getAuthor().getId());
+        dto.setAuthorDisplayName(post.getAuthor().getDisplayName());
+        dto.setAuthorEmail(post.getAuthor().getEmail());
+        dto.setAuthorAvatarId(post.getAuthor().getAvatarId());
+        dto.setText(post.getText());
+        dto.setImageUrl(post.getImageUrl());
+        dto.setLocationName(post.getLocationName());
+        dto.setCreatedAt(post.getCreatedAt());
+        dto.setLikeCount(likeCount);
+        dto.setCommentCount(commentCount);
+        dto.setLiked(isLiked);
+        return dto;
+    }
+
+    // Getters and Setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getAuthorId() {
+        return authorId;
+    }
+
+    public void setAuthorId(Long authorId) {
+        this.authorId = authorId;
+    }
+
+    public String getAuthorDisplayName() {
+        return authorDisplayName;
+    }
+
+    public void setAuthorDisplayName(String authorDisplayName) {
+        this.authorDisplayName = authorDisplayName;
+    }
+
+    public String getAuthorEmail() {
+        return authorEmail;
+    }
+
+    public void setAuthorEmail(String authorEmail) {
+        this.authorEmail = authorEmail;
+    }
+
+    public String getAuthorAvatarId() {
+        return authorAvatarId;
+    }
+
+    public void setAuthorAvatarId(String authorAvatarId) {
+        this.authorAvatarId = authorAvatarId;
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public String getLocationName() {
+        return locationName;
+    }
+
+    public void setLocationName(String locationName) {
+        this.locationName = locationName;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public long getLikeCount() {
+        return likeCount;
+    }
+
+    public void setLikeCount(long likeCount) {
+        this.likeCount = likeCount;
+    }
+
+    public long getCommentCount() {
+        return commentCount;
+    }
+
+    public void setCommentCount(long commentCount) {
+        this.commentCount = commentCount;
+    }
+
+    public boolean isLiked() {
+        return isLiked;
+    }
+
+    public void setLiked(boolean liked) {
+        isLiked = liked;
+    }
+}
+
