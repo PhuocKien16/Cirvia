@@ -40,11 +40,17 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
   void _onNavTap(int index) {
     if (index == 0) {
       Navigator.of(context).pushReplacementNamed('/feed');
+    } else if (index == 1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Tính năng Khám phá đang được phát triển')),
+      );
+    } else if (index == 3) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Tính năng Tin nhắn đang được phát triển')),
+      );
     } else if (index == 4) {
       // Already on profile
       widget.profileController.loadProfilePosts();
-    } else {
-      setState(() => _currentNavIndex = index);
     }
   }
 
@@ -52,6 +58,51 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
     Navigator.of(context).pushNamed('/create-post').then((_) {
       widget.profileController.loadProfilePosts();
     });
+  }
+
+  void _navigateToEditPost(PostModel post) {
+    Navigator.of(context).pushNamed('/edit-post', arguments: post).then((res) {
+      if (res != null) {
+        widget.profileController.loadProfilePosts();
+      }
+    });
+  }
+
+  Future<void> _confirmDeletePost(PostModel post) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Xác nhận xóa', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        content: const Text('Bạn có chắc chắn muốn xóa bài viết này không? Hành động này không thể hoàn tác.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Hủy', style: TextStyle(color: AppTheme.textSecondaryColor)),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFEF4444)),
+            child: const Text('Xóa', style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && mounted) {
+      final success = await widget.profileController.deletePost(post.id);
+      if (success && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Đã xóa bài viết thành công')),
+        );
+      } else if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Xóa bài viết thất bại: ${widget.profileController.errorMessage ?? "Lỗi không xác định"}'),
+            backgroundColor: const Color(0xFFEF4444),
+          ),
+        );
+      }
+    }
   }
 
   void _handleLogout() {
@@ -138,7 +189,11 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
             children: [
               IconButton(
                 icon: const Icon(Icons.notifications_none_outlined, color: AppTheme.textPrimaryColor, size: 24),
-                onPressed: () {},
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Tính năng Thông báo đang được phát triển')),
+                  );
+                },
               ),
               Positioned(
                 top: 12,
@@ -156,7 +211,11 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
           ),
           IconButton(
             icon: const Icon(Icons.chat_bubble_outline, color: AppTheme.textPrimaryColor, size: 22),
-            onPressed: () {},
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Tính năng Tin nhắn đang được phát triển')),
+              );
+            },
           ),
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert, color: AppTheme.textPrimaryColor),
@@ -193,6 +252,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
           listenable: widget.profileController,
           builder: (context, _) {
             final myPosts = widget.profileController.myPosts;
+            final totalPostCount = widget.profileController.totalPostCount;
             final isLoading = widget.profileController.isLoading;
             final errorMessage = widget.profileController.errorMessage;
 
@@ -200,17 +260,17 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
                 // 1. Cover & Header Card
-                _buildProfileHeaderCard(user, myPosts.length),
+                _buildProfileHeaderCard(user, totalPostCount),
 
                 const SizedBox(height: 12),
 
-                // 2. Stats Row Card (Real data calculated from user's posts)
-                _buildStatsCard(myPosts),
+                // 2. Stats Row Card (Accurate total post count from MySQL totalElements)
+                _buildStatsCard(myPosts, totalPostCount),
 
                 const SizedBox(height: 12),
 
                 // 3. Tab Bar (Bài viết, Ảnh, Đã thích)
-                _buildTabsBar(myPosts.length),
+                _buildTabsBar(totalPostCount),
 
                 const SizedBox(height: 8),
 
@@ -226,6 +286,9 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                     ...myPosts.map(
                       (post) => PostCardWidget(
                         post: post,
+                        currentUserId: user?.id,
+                        onEditTap: () => _navigateToEditPost(post),
+                        onDeleteTap: () => _confirmDeletePost(post),
                         onLikeTap: () => widget.profileController.toggleLike(post),
                         onCommentTap: () {
                           Navigator.of(context).pushNamed(
@@ -237,7 +300,9 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                           Navigator.of(context).pushNamed(
                             '/post-detail',
                             arguments: post,
-                          );
+                          ).then((_) {
+                            widget.profileController.loadProfilePosts();
+                          });
                         },
                       ),
                     ),
@@ -317,7 +382,11 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
                     ),
                     child: IconButton(
                       icon: const Icon(Icons.camera_alt_outlined, size: 20, color: AppTheme.textSecondaryColor),
-                      onPressed: () {},
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Tính năng thay đổi ảnh bìa đang được phát triển')),
+                        );
+                      },
                       constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                       padding: EdgeInsets.zero,
                     ),
@@ -487,8 +556,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
     );
   }
 
-  Widget _buildStatsCard(List<PostModel> myPosts) {
-    final postCount = myPosts.length;
+  Widget _buildStatsCard(List<PostModel> myPosts, int totalPostCount) {
     final totalLikes = myPosts.fold<int>(0, (sum, p) => sum + p.likeCount);
     final totalComments = myPosts.fold<int>(0, (sum, p) => sum + p.commentCount);
 
@@ -503,7 +571,7 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          _buildStatColumn('$postCount', 'Bài viết'),
+          _buildStatColumn('$totalPostCount', 'Bài viết'),
           Container(height: 24, width: 1, color: AppTheme.borderColor),
           _buildStatColumn('$totalLikes', 'Lượt thích'),
           Container(height: 24, width: 1, color: AppTheme.borderColor),
@@ -667,14 +735,14 @@ class _ProfileScreenState extends State<ProfileScreen> with SingleTickerProvider
           Icon(Icons.favorite_outline, size: 40, color: AppTheme.textSecondaryColor),
           SizedBox(height: 12),
           Text(
-            'Chưa có bài viết đã thích.',
+            'Chưa hỗ trợ danh sách bài viết đã thích',
             style: TextStyle(fontWeight: FontWeight.bold, color: AppTheme.textPrimaryColor),
           ),
-          SizedBox(height: 4),
+          SizedBox(height: 6),
           Text(
-            'Những bài viết bạn thả tim sẽ xuất hiện tại đây.',
+            'Máy chủ hiện tại chưa cung cấp API truy vấn bài viết đã thích. Mục này sẽ hiển thị khi backend hỗ trợ.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: AppTheme.textSecondaryColor),
+            style: TextStyle(fontSize: 12.5, color: AppTheme.textSecondaryColor, height: 1.4),
           ),
         ],
       ),

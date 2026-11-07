@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../../shared/theme/app_theme.dart';
 import '../../../../shared/widgets/bottom_nav_bar.dart';
-import '../../auth/presentation/controllers/auth_controller.dart';
-import '../../posts/presentation/controllers/post_controller.dart';
-import '../../posts/presentation/widgets/post_card_widget.dart';
+import 'package:cirvia_mobile/features/auth/presentation/controllers/auth_controller.dart';
+import 'package:cirvia_mobile/features/posts/domain/models/post_model.dart';
+import 'package:cirvia_mobile/features/posts/presentation/controllers/post_controller.dart';
+import 'package:cirvia_mobile/features/posts/presentation/widgets/post_card_widget.dart';
 
 class FeedScreen extends StatefulWidget {
   final AuthController authController;
@@ -33,6 +34,14 @@ class _FeedScreenState extends State<FeedScreen> {
   void _onNavTap(int index) {
     if (index == 4) {
       Navigator.of(context).pushNamed('/profile');
+    } else if (index == 1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Tính năng Khám phá đang được phát triển')),
+      );
+    } else if (index == 3) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Tính năng Tin nhắn đang được phát triển')),
+      );
     } else {
       setState(() => _currentNavIndex = index);
     }
@@ -43,6 +52,51 @@ class _FeedScreenState extends State<FeedScreen> {
       // Refresh feed when returning from Create Post
       widget.postController.loadFeed(refresh: true);
     });
+  }
+
+  void _navigateToEditPost(PostModel post) {
+    Navigator.of(context).pushNamed('/edit-post', arguments: post).then((res) {
+      if (res != null) {
+        widget.postController.loadFeed(refresh: true);
+      }
+    });
+  }
+
+  Future<void> _confirmDeletePost(PostModel post) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Xác nhận xóa', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        content: const Text('Bạn có chắc chắn muốn xóa bài viết này không? Hành động này không thể hoàn tác.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Hủy', style: TextStyle(color: AppTheme.textSecondaryColor)),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFEF4444)),
+            child: const Text('Xóa', style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && mounted) {
+      final success = await widget.postController.deletePost(post.id);
+      if (success && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Đã xóa bài viết thành công')),
+        );
+      } else if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Xóa bài viết thất bại: ${widget.postController.errorMessage ?? "Lỗi không xác định"}'),
+            backgroundColor: const Color(0xFFEF4444),
+          ),
+        );
+      }
+    }
   }
 
   @override
@@ -95,7 +149,11 @@ class _FeedScreenState extends State<FeedScreen> {
             children: [
               IconButton(
                 icon: const Icon(Icons.notifications_none_outlined, color: AppTheme.textPrimaryColor, size: 24),
-                onPressed: () {},
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Tính năng Thông báo đang được phát triển')),
+                  );
+                },
               ),
               Positioned(
                 top: 12,
@@ -113,7 +171,11 @@ class _FeedScreenState extends State<FeedScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.chat_bubble_outline, color: AppTheme.textPrimaryColor, size: 22),
-            onPressed: () {},
+            onPressed: () {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Tính năng Tin nhắn đang được phát triển')),
+              );
+            },
           ),
           Padding(
             padding: const EdgeInsets.only(right: 16, left: 4),
@@ -198,6 +260,9 @@ class _FeedScreenState extends State<FeedScreen> {
                   ...posts.map(
                     (post) => PostCardWidget(
                       post: post,
+                      currentUserId: user?.id,
+                      onEditTap: () => _navigateToEditPost(post),
+                      onDeleteTap: () => _confirmDeletePost(post),
                       onLikeTap: () => widget.postController.toggleLike(post),
                       onCommentTap: () {
                         Navigator.of(context).pushNamed(
@@ -209,7 +274,9 @@ class _FeedScreenState extends State<FeedScreen> {
                         Navigator.of(context).pushNamed(
                           '/post-detail',
                           arguments: post,
-                        );
+                        ).then((_) {
+                          widget.postController.loadFeed(refresh: true);
+                        });
                       },
                     ),
                   ),
@@ -295,7 +362,7 @@ class _FeedScreenState extends State<FeedScreen> {
                       radius: 24.5,
                       backgroundColor: const Color(0xFFE2E8F0),
                       child: Text(
-                        authorPost.authorName.isNotEmpty ? authorPost.authorName[0].toUpperCase() : 'U',
+                        authorPost.authorDisplayName.isNotEmpty ? authorPost.authorDisplayName[0].toUpperCase() : 'U',
                         style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.textSecondaryColor),
                       ),
                     ),
@@ -304,7 +371,7 @@ class _FeedScreenState extends State<FeedScreen> {
                   SizedBox(
                     width: 58,
                     child: Text(
-                      authorPost.authorName,
+                      authorPost.authorDisplayName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,

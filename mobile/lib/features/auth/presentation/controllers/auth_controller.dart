@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../../../core/network/api_client.dart';
+import '../../../../core/network/api_client.dart' show ApiClient;
 import '../../../../core/network/api_exception.dart';
 import '../../../../core/session/session_manager.dart';
 import '../../domain/models/user_model.dart';
@@ -9,6 +9,7 @@ class AuthController extends ChangeNotifier {
   final AuthRepository _authRepository;
   final SessionManager _sessionManager;
   final ApiClient? _apiClient;
+  final VoidCallback? onSessionCleared;
 
   UserModel? _currentUser;
   bool _isLoading = false;
@@ -19,6 +20,7 @@ class AuthController extends ChangeNotifier {
     required AuthRepository authRepository,
     required SessionManager sessionManager,
     ApiClient? apiClient,
+    this.onSessionCleared,
   })  : _authRepository = authRepository,
         _sessionManager = sessionManager,
         _apiClient = apiClient;
@@ -130,6 +132,7 @@ class AuthController extends ChangeNotifier {
       if (apiClient != null) {
         apiClient.setAuthToken(null);
       }
+      onSessionCleared?.call();
       notifyListeners();
     }
   }

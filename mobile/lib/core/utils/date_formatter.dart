@@ -1,6 +1,7 @@
 class DateFormatter {
   static String timeAgo(DateTime? dateTime) {
     if (dateTime == null) return '';
+
     final now = DateTime.now();
     final diff = now.difference(dateTime);
 
@@ -19,8 +20,13 @@ class DateFormatter {
     } else {
       return '${(diff.inDays / 365).floor()} năm trước';
     }
+  }
+
   static String formatJoinedDate(DateTime? dateTime) {
-    if (dateTime == null) return 'gần đây';
+    if (dateTime == null) {
+      return 'gần đây';
+    }
+
     return 'tháng ${dateTime.month}, ${dateTime.year}';
   }
 }

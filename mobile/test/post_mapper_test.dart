@@ -9,37 +9,37 @@ void main() {
       final dto = PostDto(
         id: 101,
         authorId: 1,
-        authorName: 'Minh Thư',
+        authorDisplayName: 'Minh Thư',
         authorEmail: 'minhthu@cirvia.vn',
         text: 'Chiều hoàng hôn bên bờ biển Mỹ Khê thật bình yên.',
         imageUrl: 'http://example.com/beach.jpg',
         locationName: 'Bãi biển Mỹ Khê',
-        visibility: 'PUBLIC',
         likeCount: 142,
         commentCount: 28,
-        liked: true,
+        isLiked: true,
         createdAt: '2026-11-04T10:00:00Z',
       );
 
       final model = PostMapper.toDomain(dto);
 
       expect(model.id, 101);
-      expect(model.authorName, 'Minh Thư');
+      expect(model.authorDisplayName, 'Minh Thư');
+      expect(model.authorEmail, 'minhthu@cirvia.vn');
       expect(model.text, 'Chiều hoàng hôn bên bờ biển Mỹ Khê thật bình yên.');
       expect(model.imageUrl, 'http://example.com/beach.jpg');
       expect(model.locationName, 'Bãi biển Mỹ Khê');
-      expect(model.visibility, PostVisibility.public);
       expect(model.likeCount, 142);
       expect(model.commentCount, 28);
       expect(model.isLiked, true);
-      expect(model.createdAt.toUtc().year, 2026);
+      expect(model.createdAt?.toUtc().year, 2026);
     });
 
     test('copyWith works properly on PostModel', () {
       final post = PostModel(
         id: 1,
         authorId: 1,
-        authorName: 'Author',
+        authorDisplayName: 'Author',
+        authorEmail: 'author@cirvia.vn',
         text: 'Hello',
         likeCount: 5,
         commentCount: 2,
@@ -55,4 +55,3 @@ void main() {
     });
   });
 }
-

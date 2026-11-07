@@ -6,7 +6,7 @@ class AppConfig {
 
   static const String dataMode = String.fromEnvironment(
     'DATA_MODE',
-    defaultValue: 'mock', // 'api' or 'mock'
+    defaultValue: 'api', // 'api' (production/normal) or 'mock' (test/dev)
   );
 
   static bool get isMockMode => dataMode.toLowerCase() == 'mock';

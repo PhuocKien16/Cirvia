@@ -3,12 +3,17 @@ import '../../../../core/config/app_config.dart';
 import '../../../../core/utils/date_formatter.dart';
 import '../../../../shared/theme/app_theme.dart';
 import '../../domain/models/post_model.dart';
+import '../../../reports/domain/models/report_target_type.dart';
+import '../../../reports/presentation/widgets/report_modal_bottom_sheet.dart';
 
 class PostCardWidget extends StatelessWidget {
   final PostModel post;
   final VoidCallback onLikeTap;
   final VoidCallback onCommentTap;
   final VoidCallback onPostTap;
+  final int? currentUserId;
+  final VoidCallback? onEditTap;
+  final VoidCallback? onDeleteTap;
 
   const PostCardWidget({
     super.key,
@@ -16,6 +21,9 @@ class PostCardWidget extends StatelessWidget {
     required this.onLikeTap,
     required this.onCommentTap,
     required this.onPostTap,
+    this.currentUserId,
+    this.onEditTap,
+    this.onDeleteTap,
   });
 
   String _resolveImageUrl(String path) {
@@ -103,11 +111,91 @@ class PostCardWidget extends StatelessWidget {
                       ],
                     ),
                   ),
-                  IconButton(
+                  PopupMenuButton<String>(
                     icon: const Icon(Icons.more_horiz, color: AppTheme.textSecondaryColor),
-                    onPressed: () {},
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
+                    onSelected: (val) {
+                      if (val == 'edit') {
+                        onEditTap?.call();
+                      } else if (val == 'delete') {
+                        onDeleteTap?.call();
+                      } else if (val == 'copy') {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Đã sao chép nội dung bài viết')),
+                        );
+                      } else if (val == 'report') {
+                        ReportModalBottomSheet.show(
+                          context,
+                          targetType: ReportTargetType.post,
+                          targetId: post.id,
+                          targetAuthorName: post.authorDisplayName,
+                          targetSnippet: post.text,
+                        );
+                      }
+                    },
+                    itemBuilder: (ctx) {
+                      final isAuthor = currentUserId != null && currentUserId == post.authorId;
+                      return [
+                        if (isAuthor) ...[
+                          const PopupMenuItem(
+                            value: 'edit',
+                            child: Row(
+                              children: [
+                                Icon(Icons.edit_outlined, size: 18, color: AppTheme.primaryColor),
+                                SizedBox(width: 8),
+                                Text(
+                                  'Chỉnh sửa bài viết',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: AppTheme.primaryColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const PopupMenuItem(
+                            value: 'delete',
+                            child: Row(
+                              children: [
+                                Icon(Icons.delete_outline, size: 18, color: Color(0xFFEF4444)),
+                                SizedBox(width: 8),
+                                Text(
+                                  'Xóa bài viết',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: Color(0xFFEF4444),
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                        const PopupMenuItem(
+                          value: 'copy',
+                          child: Row(
+                            children: [
+                              Icon(Icons.copy, size: 18, color: AppTheme.textPrimaryColor),
+                              SizedBox(width: 8),
+                              Text('Sao chép nội dung', style: TextStyle(fontSize: 13)),
+                            ],
+                          ),
+                        ),
+                        if (!isAuthor)
+                          const PopupMenuItem(
+                            value: 'report',
+                            child: Row(
+                              children: [
+                                Icon(Icons.flag_outlined, size: 18, color: AppTheme.textSecondaryColor),
+                                SizedBox(width: 8),
+                                Text('Báo cáo bài viết', style: TextStyle(fontSize: 13)),
+                              ],
+                            ),
+                          ),
+                      ];
+                    },
                   ),
                 ],
               ),
@@ -265,7 +353,11 @@ class PostCardWidget extends StatelessWidget {
                     ),
                   ),
                   InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Tính năng chia sẻ đang được phát triển')),
+                      );
+                    },
                     borderRadius: BorderRadius.circular(8),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

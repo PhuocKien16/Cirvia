@@ -193,31 +193,6 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Draft bar
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              color: AppTheme.backgroundColor,
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.circle, size: 8, color: AppTheme.primaryColor),
-                      SizedBox(width: 6),
-                      Text(
-                        'Bản nháp đã lưu tự động',
-                        style: TextStyle(fontSize: 12, color: AppTheme.textSecondaryColor),
-                      ),
-                    ],
-                  ),
-                  Text(
-                    'Khôi phục bản cũ',
-                    style: TextStyle(fontSize: 12, color: AppTheme.secondaryColor, fontWeight: FontWeight.w500),
-                  ),
-                ],
-              ),
-            ),
-
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(16.0),
@@ -248,23 +223,30 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                               ),
                             ),
                             const SizedBox(height: 4),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                              decoration: BoxDecoration(
-                                color: AppTheme.backgroundColor,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: AppTheme.borderColor),
-                              ),
-                              child: const Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(Icons.public, size: 13, color: AppTheme.textSecondaryColor),
-                                  SizedBox(width: 4),
-                                  Text(
-                                    'Công khai ▾',
-                                    style: TextStyle(fontSize: 11.5, color: AppTheme.textSecondaryColor, fontWeight: FontWeight.w500),
-                                  ),
-                                ],
+                            GestureDetector(
+                              onTap: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Tính năng tùy chỉnh quyền riêng tư đang được phát triển')),
+                                );
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.backgroundColor,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: AppTheme.borderColor),
+                                ),
+                                child: const Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.public, size: 13, color: AppTheme.textSecondaryColor),
+                                    SizedBox(width: 4),
+                                    Text(
+                                      'Công khai ▾',
+                                      style: TextStyle(fontSize: 11.5, color: AppTheme.textSecondaryColor, fontWeight: FontWeight.w500),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ],
@@ -272,7 +254,11 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         const Spacer(),
                         IconButton(
                           icon: const Icon(Icons.sentiment_satisfied_alt_outlined, color: AppTheme.textSecondaryColor),
-                          onPressed: () {},
+                          onPressed: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Bộ chọn biểu cảm đang được phát triển')),
+                            );
+                          },
                         ),
                       ],
                     ),
@@ -401,19 +387,26 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                             color: AppTheme.textSecondaryColor,
                           ),
                         ),
-                        Row(
-                          children: const [
-                            Icon(Icons.auto_awesome, size: 14, color: AppTheme.primaryColor),
-                            SizedBox(width: 4),
-                            Text(
-                              'Gợi ý từ AI',
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: AppTheme.primaryColor,
+                        GestureDetector(
+                          onTap: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Tính năng gợi ý từ AI đang được phát triển')),
+                            );
+                          },
+                          child: const Row(
+                            children: [
+                              Icon(Icons.auto_awesome, size: 14, color: AppTheme.primaryColor),
+                              SizedBox(width: 4),
+                              Text(
+                                'Gợi ý từ AI',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppTheme.primaryColor,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     ),

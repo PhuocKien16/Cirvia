@@ -1,5 +1,6 @@
 import 'dart:io';
 import '../../../../core/network/api_client.dart';
+import '../../domain/models/paginated_result.dart';
 import '../../domain/models/post_model.dart';
 import '../../domain/repositories/post_repository.dart';
 import '../dto/post_dto.dart';
@@ -49,16 +50,60 @@ class PostApiRepository implements PostRepository {
   }
 
   @override
+  Future<PostModel> updatePost({
+    required int id,
+    required String text,
+    String? imageUrl,
+    String? locationName,
+    bool removeImage = false,
+  }) async {
+    final response = await _apiClient.patch(
+      '/posts/$id',
+      body: {
+        'text': text,
+        'imageUrl': imageUrl,
+        'locationName': locationName,
+        'removeImage': removeImage,
+      },
+    );
+    final dto = PostDto.fromJson(response as Map<String, dynamic>);
+    return PostMapper.toDomain(dto);
+  }
+
+  @override
+  Future<void> deletePost(int id) async {
+    await _apiClient.delete('/posts/$id');
+  }
+
+  @override
   Future<List<PostModel>> getMyPosts({int page = 0, int size = 10}) async {
+    final result = await getMyPostsPaginated(page: page, size: size);
+    return result.items;
+  }
+
+  @override
+  Future<PaginatedResult<PostModel>> getMyPostsPaginated({int page = 0, int size = 10}) async {
     final response = await _apiClient.get('/posts/me?page=$page&size=$size');
     if (response == null || response['content'] == null) {
-      return [];
+      return const PaginatedResult(
+        items: [],
+        totalElements: 0,
+        totalPages: 0,
+        currentPage: 0,
+      );
     }
     final content = response['content'] as List<dynamic>;
-    return content.map((item) {
+    final items = content.map((item) {
       final dto = PostDto.fromJson(item as Map<String, dynamic>);
       return PostMapper.toDomain(dto);
     }).toList();
+
+    return PaginatedResult(
+      items: items,
+      totalElements: response['totalElements'] as int? ?? items.length,
+      totalPages: response['totalPages'] as int? ?? 1,
+      currentPage: response['number'] as int? ?? page,
+    );
   }
 
   @override
@@ -80,4 +125,3 @@ class PostApiRepository implements PostRepository {
     throw Exception('Không nhận được đường dẫn ảnh từ máy chủ');
   }
 }
-

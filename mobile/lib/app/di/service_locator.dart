@@ -10,6 +10,9 @@ import '../../features/posts/data/repositories/post_api_repository.dart';
 import '../../features/posts/domain/repositories/post_repository.dart';
 import '../../features/posts/presentation/controllers/post_controller.dart';
 import '../../features/profile/presentation/controllers/profile_controller.dart';
+import '../../features/reports/data/repositories/report_api_repository.dart';
+import '../../features/reports/domain/repositories/report_repository.dart';
+import '../../features/reports/presentation/controllers/report_controller.dart';
 
 class ServiceLocator {
   static final ServiceLocator _instance = ServiceLocator._internal();
@@ -25,6 +28,8 @@ class ServiceLocator {
   late final CommentRepository commentRepository;
   late final CommentController commentController;
   late final ProfileController profileController;
+  late final ReportRepository reportRepository;
+  late final ReportController reportController;
 
   void initialize() {
     apiClient = ApiClient();
@@ -35,6 +40,7 @@ class ServiceLocator {
       authRepository: authRepository,
       sessionManager: sessionManager,
       apiClient: apiClient,
+      onSessionCleared: clearUserData,
     );
 
     postRepository = PostApiRepository(apiClient);
@@ -44,5 +50,15 @@ class ServiceLocator {
     commentController = CommentController(commentRepository);
 
     profileController = ProfileController(postRepository);
+
+    reportRepository = ReportApiRepository(apiClient);
+    reportController = ReportController(reportRepository);
+  }
+
+  void clearUserData() {
+    postController.clear();
+    commentController.clear();
+    profileController.clear();
+    reportController.resetState();
   }
 }

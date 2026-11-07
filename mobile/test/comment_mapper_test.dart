@@ -9,11 +9,11 @@ void main() {
         id: 55,
         postId: 101,
         authorId: 2,
-        authorName: 'Quang Huy',
-        authorEmail: 'quanghuy@cirvia.vn',
+        authorDisplayName: 'Quang Huy',
+        authorAvatarId: 'avatar_1',
         text: 'Bãi biển Đà Nẵng mùa này đẹp thật sự chị ơi!',
-        isPostAuthor: false,
-        likeCount: 8,
+        parentCommentId: null,
+        isAuthor: false,
         createdAt: '2026-11-04T11:00:00Z',
       );
 
@@ -22,12 +22,12 @@ void main() {
       expect(model.id, 55);
       expect(model.postId, 101);
       expect(model.authorId, 2);
-      expect(model.authorName, 'Quang Huy');
+      expect(model.authorDisplayName, 'Quang Huy');
+      expect(model.authorAvatarId, 'avatar_1');
       expect(model.text, 'Bãi biển Đà Nẵng mùa này đẹp thật sự chị ơi!');
-      expect(model.isPostAuthor, false);
-      expect(model.likeCount, 8);
-      expect(model.createdAt.toUtc().year, 2026);
+      expect(model.parentCommentId, isNull);
+      expect(model.isAuthor, false);
+      expect(model.createdAt?.toUtc().year, 2026);
     });
   });
 }
-

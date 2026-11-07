@@ -21,6 +21,16 @@ class PostController extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
   bool get hasMore => _hasMore;
 
+  void clear() {
+    _posts = [];
+    _currentPage = 0;
+    _hasMore = true;
+    _isLoading = false;
+    _isCreating = false;
+    _errorMessage = null;
+    notifyListeners();
+  }
+
   Future<void> loadFeed({bool refresh = false}) async {
     if (refresh) {
       _currentPage = 0;
@@ -117,10 +127,80 @@ class PostController extends ChangeNotifier {
 
   Future<PostModel?> getPostDetail(int id) async {
     try {
-      return await _postRepository.getPostById(id);
-    } catch (_) {
+      final post = await _postRepository.getPostById(id);
+      final index = _posts.indexWhere((p) => p.id == id);
+      if (index != -1) {
+        _posts[index] = post;
+        notifyListeners();
+      }
+      return post;
+    } catch (e) {
+      _errorMessage = e.toString();
+      rethrow;
+    }
+  }
+
+  Future<PostModel?> updatePost({
+    required int id,
+    required String text,
+    File? newImageFile,
+    String? currentImageUrl,
+    bool removeImage = false,
+    String? locationName,
+  }) async {
+    _isCreating = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      String? finalImageUrl;
+      if (removeImage) {
+        finalImageUrl = null;
+      } else if (newImageFile != null) {
+        finalImageUrl = await _postRepository.uploadImage(newImageFile);
+      } else {
+        finalImageUrl = currentImageUrl;
+      }
+
+      final updated = await _postRepository.updatePost(
+        id: id,
+        text: text,
+        imageUrl: finalImageUrl,
+        locationName: locationName,
+        removeImage: removeImage,
+      );
+
+      final index = _posts.indexWhere((p) => p.id == id);
+      if (index != -1) {
+        _posts[index] = updated;
+      }
+      _isCreating = false;
+      notifyListeners();
+      return updated;
+    } catch (e) {
+      _errorMessage = e.toString();
+      _isCreating = false;
+      notifyListeners();
       return null;
     }
   }
-}
 
+  Future<bool> deletePost(int id) async {
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      await _postRepository.deletePost(id);
+      _posts.removeWhere((p) => p.id == id);
+      _isLoading = false;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _errorMessage = e.toString();
+      _isLoading = false;
+      notifyListeners();
+      return false;
+    }
+  }
+}

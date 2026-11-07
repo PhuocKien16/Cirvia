@@ -36,5 +36,13 @@ class CommentApiRepository implements CommentRepository {
     final dto = CommentDto.fromJson(response as Map<String, dynamic>);
     return CommentMapper.toDomain(dto);
   }
+
+  @override
+  Future<void> deleteComment({
+    required int postId,
+    required int commentId,
+  }) async {
+    await _apiClient.delete('/posts/$postId/comments/$commentId');
+  }
 }
 

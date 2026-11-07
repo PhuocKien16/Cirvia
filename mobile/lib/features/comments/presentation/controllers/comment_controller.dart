@@ -17,6 +17,14 @@ class CommentController extends ChangeNotifier {
   bool get isSubmitting => _isSubmitting;
   String? get errorMessage => _errorMessage;
 
+  void clear() {
+    _comments = [];
+    _isLoading = false;
+    _isSubmitting = false;
+    _errorMessage = null;
+    notifyListeners();
+  }
+
   Future<void> loadComments(int postId) async {
     _isLoading = true;
     _errorMessage = null;
@@ -60,6 +68,25 @@ class CommentController extends ChangeNotifier {
       _isSubmitting = false;
       notifyListeners();
       return null;
+    }
+  }
+
+  Future<bool> deleteComment({
+    required int postId,
+    required int commentId,
+  }) async {
+    _errorMessage = null;
+
+    try {
+      await _commentRepository.deleteComment(postId: postId, commentId: commentId);
+      // Remove the comment and any direct replies that belonged to it
+      _comments.removeWhere((c) => c.id == commentId || c.parentCommentId == commentId);
+      notifyListeners();
+      return true;
+    } catch (e) {
+      _errorMessage = e.toString();
+      notifyListeners();
+      return false;
     }
   }
 }
