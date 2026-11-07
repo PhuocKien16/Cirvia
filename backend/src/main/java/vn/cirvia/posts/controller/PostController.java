@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import vn.cirvia.common.security.UserPrincipal;
 import vn.cirvia.posts.dto.CreatePostRequest;
 import vn.cirvia.posts.dto.PostResponseDto;
+import vn.cirvia.posts.dto.UpdatePostRequest;
 import vn.cirvia.posts.service.PostService;
 
 @RestController
@@ -50,8 +51,39 @@ public class PostController {
             @Valid @RequestBody CreatePostRequest request,
             @AuthenticationPrincipal UserPrincipal userPrincipal) {
 
+        if (userPrincipal == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
         PostResponseDto created = postService.createPost(userPrincipal.getId(), request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+
+    @RequestMapping(value = "/{id}", method = {RequestMethod.PATCH, RequestMethod.PUT})
+    public ResponseEntity<PostResponseDto> updatePost(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdatePostRequest request,
+            @AuthenticationPrincipal UserPrincipal userPrincipal) {
+
+        if (userPrincipal == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        PostResponseDto updated = postService.updatePost(id, userPrincipal.getId(), request);
+        return ResponseEntity.ok(updated);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletePost(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal userPrincipal) {
+
+        if (userPrincipal == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        postService.deletePost(id, userPrincipal.getId());
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/me")
@@ -60,9 +92,12 @@ public class PostController {
             @RequestParam(defaultValue = "10") int size,
             @AuthenticationPrincipal UserPrincipal userPrincipal) {
 
+        if (userPrincipal == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
         PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt").descending());
         Page<PostResponseDto> myPosts = postService.getUserPosts(userPrincipal.getId(), userPrincipal.getId(), pageRequest);
         return ResponseEntity.ok(myPosts);
     }
 }
-

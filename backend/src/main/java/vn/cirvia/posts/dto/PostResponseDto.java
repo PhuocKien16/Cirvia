@@ -1,5 +1,6 @@
 package vn.cirvia.posts.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import vn.cirvia.posts.entity.Post;
 
 import java.time.Instant;
@@ -128,10 +129,12 @@ public class PostResponseDto {
         this.commentCount = commentCount;
     }
 
+    @JsonProperty("isLiked")
     public boolean isLiked() {
         return isLiked;
     }
 
+    @JsonProperty("isLiked")
     public void setLiked(boolean liked) {
         isLiked = liked;
     }

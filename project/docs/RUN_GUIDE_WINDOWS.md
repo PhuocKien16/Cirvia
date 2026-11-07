@@ -127,7 +127,7 @@ cd E:\HOCTAP\26-27\DACS4\Cirvia\mobile
 - **Chế độ API thật (Máy ảo Android Emulator)**:
   *(Máy ảo Android ánh xạ localhost máy tính qua địa chỉ `10.0.2.2`)*:
   ```powershell
-  flutter run --dart-define=DATA_MODE=api --dart-define=API_BASE_URL=http://10.0.2.2:8080/api/v1
+  flutter run --dart-define=DATA_MODE=api --dart-define=API_BASE_URL=http://10.0.2.2:8888/api/v1
   ```
 - **Chế độ API thật (Thiết bị thật kết nối qua Wi-Fi)**:
   *(Thay IP máy tính của bạn, ví dụ `192.168.1.15`)*:

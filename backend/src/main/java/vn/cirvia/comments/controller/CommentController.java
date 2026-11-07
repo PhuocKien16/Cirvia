@@ -34,8 +34,25 @@ public class CommentController {
             @Valid @RequestBody CreateCommentRequest request,
             @AuthenticationPrincipal UserPrincipal userPrincipal) {
 
+        if (userPrincipal == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
         CommentResponseDto created = commentService.createComment(userPrincipal.getId(), postId, request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
-}
 
+    @DeleteMapping("/{commentId}")
+    public ResponseEntity<Void> deleteComment(
+            @PathVariable Long postId,
+            @PathVariable Long commentId,
+            @AuthenticationPrincipal UserPrincipal userPrincipal) {
+
+        if (userPrincipal == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        commentService.deleteComment(postId, commentId, userPrincipal.getId());
+        return ResponseEntity.noContent().build();
+    }
+}
