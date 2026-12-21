@@ -1,6 +1,6 @@
 # Cirvia — Ứng dụng Mạng xã hội Tích hợp AI Hỗ trợ Kiểm duyệt Nội dung
 
-**Cirvia** là hệ thống mạng xã hội đa nền tảng được xây dựng trong khuôn khổ **Đồ án Cơ sở 4** (Khoa Khoa học máy tính — Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn, Đại học Đà Nẵng). Hệ thống kết hợp ứng dụng di động Flutter cho người dùng, cổng quản trị Web Admin cho quản trị viên, máy chủ Spring Boot REST/WebSocket, cơ sở dữ liệu MySQL (quản lý schema bằng Flyway), dịch vụ OpenAI Moderation API hỗ trợ phân loại nội dung vi phạm và Firebase Cloud Messaging (FCM) cho thông báo đẩy.
+**Cirvia** là hệ thống mạng xã hội đa nền tảng được xây dựng trong khuôn khổ **Đồ án Cơ sở 4** (Khoa Khoa học máy tính — Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn, Đại học Đà Nẵng). Hệ thống kết hợp ứng dụng di động Flutter cho người dùng, cổng quản trị Web Admin cho quản trị viên, máy chủ Spring Boot REST/WebSocket, cơ sở dữ liệu MySQL (quản lý schema bằng Flyway), dịch vụ OpenAI Moderation API hỗ trợ phân loại nội dung vi phạm.
 
 ---
 
