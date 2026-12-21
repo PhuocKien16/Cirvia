@@ -4,28 +4,38 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import jakarta.validation.Valid;
+import vn.cirvia.common.security.UserPrincipal;
+import vn.cirvia.users.dto.UpdateUserStatusRequest;
 import vn.cirvia.users.dto.UserDto;
-import vn.cirvia.users.repository.UserRepository;
+import vn.cirvia.users.service.AdminUserService;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v1/admin/users")
 public class AdminUserController {
 
-    private final UserRepository userRepository;
+    private final AdminUserService users;
 
-    public AdminUserController(UserRepository userRepository) {
-        this.userRepository = userRepository;
+    public AdminUserController(AdminUserService users) {
+        this.users = users;
     }
 
     @GetMapping
     public ResponseEntity<List<UserDto>> listUsers() {
-        List<UserDto> users = userRepository.findAll().stream()
-                .map(UserDto::fromEntity)
-                .collect(Collectors.toList());
-        return ResponseEntity.ok(users);
+        return ResponseEntity.ok(users.listUsers());
+    }
+
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<UserDto> updateStatus(@PathVariable Long id,
+            @AuthenticationPrincipal UserPrincipal principal,
+            @Valid @RequestBody UpdateUserStatusRequest request) {
+        return ResponseEntity.ok(users.updateStatus(principal.getId(), id, request.status()));
     }
 }
 

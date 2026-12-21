@@ -1,0 +1,1809 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Cirvia T31.9 enforcement and appeals",
+    "version": "1.0.0",
+    "description": "V19; no automatic enforcement or purge. All sensitive workflow responses private/no-store. Idempotency scoped by actor+UUID+fingerprint; one appeal per HIDE. ACCEPT atomically restores only current active HIDE with public parents. SOFT_DELETE requires >=30 days and no pending appeal."
+  },
+  "paths": {
+    "/api/v1/admin/posts/{id}/enforcement": {
+      "get": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/posts/{id}/enforcement/history": {
+      "get": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDecisionPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/posts/{postId}/comments/{id}/enforcement": {
+      "get": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Command"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/posts/{postId}/comments/{id}/enforcement/history": {
+      "get": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDecisionPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/me/enforcement-decisions": {
+      "get": {
+        "tags": [
+          "Owner content"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Authenticated owner/recipient only. Server derives identity from JWT.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerDecisionPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/me/enforcement-decisions/{id}": {
+      "get": {
+        "tags": [
+          "Owner content"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Authenticated owner/recipient only. Server derives identity from JWT.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerDecision"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/me/appeals": {
+      "get": {
+        "tags": [
+          "Owner content"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Authenticated owner/recipient only. Server derives identity from JWT.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DtoPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/me/appeals/{id}": {
+      "get": {
+        "tags": [
+          "Owner content"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Authenticated owner/recipient only. Server derives identity from JWT.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/appeals": {
+      "get": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUBMITTED",
+                "ACCEPTED",
+                "REJECTED"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDtoPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/appeals/{id}": {
+      "get": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/enforcement-decisions/{id}/appeals": {
+      "post": {
+        "tags": [
+          "Owner content"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Authenticated owner/recipient only. Server derives identity from JWT.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submit"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/appeals/{id}/review": {
+      "post": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/content": {
+      "get": {
+        "tags": [
+          "Owner content"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Authenticated owner/recipient only. Server derives identity from JWT.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContentNoticePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/content/{id}/read": {
+      "post": {
+        "tags": [
+          "Owner content"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Authenticated owner/recipient only. Server derives identity from JWT.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/content/unread-count": {
+      "get": {
+        "tags": [
+          "Owner content"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Authenticated owner/recipient only. Server derives identity from JWT.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unread"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/enforcement/status": {
+      "get": {
+        "tags": [
+          "Enforcement"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "ADMIN only.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Unauthorized role/session"
+          },
+          "404": {
+            "description": "Unavailable or not owned"
+          },
+          "409": {
+            "description": "Stale revision or command conflict"
+          },
+          "503": {
+            "description": "Workflow unavailable; retry same UUID after recovery"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "CaseDto": {
+        "type": "object",
+        "required": [
+          "caseId",
+          "targetType",
+          "targetId",
+          "postId",
+          "ownVisibility",
+          "effectiveVisibility",
+          "revision",
+          "activeHideDecisionId",
+          "deletionState",
+          "deletionEligibleAt"
+        ],
+        "properties": {
+          "caseId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "targetType": {
+            "type": "string",
+            "nullable": true
+          },
+          "targetId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "postId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ownVisibility": {
+            "type": "string",
+            "nullable": true
+          },
+          "effectiveVisibility": {
+            "type": "string",
+            "nullable": true
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "activeHideDecisionId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "deletionState": {
+            "type": "string",
+            "nullable": true
+          },
+          "deletionEligibleAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "Decision": {
+        "type": "object",
+        "required": [
+          "id",
+          "caseId",
+          "caseRevision",
+          "actorId",
+          "commandKey",
+          "commandFingerprint",
+          "action",
+          "visibilityBefore",
+          "visibilityAfter",
+          "reason",
+          "privateNote",
+          "sourceReportId",
+          "relatedHideDecisionId",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "caseId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "caseRevision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "actorId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "commandKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "commandFingerprint": {
+            "type": "string",
+            "nullable": true
+          },
+          "action": {
+            "type": "string",
+            "nullable": true
+          },
+          "visibilityBefore": {
+            "type": "string",
+            "nullable": true
+          },
+          "visibilityAfter": {
+            "type": "string",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "privateNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "sourceReportId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "relatedHideDecisionId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "AdminDecision": {
+        "type": "object",
+        "required": [
+          "decision",
+          "targetType",
+          "targetId",
+          "postId",
+          "ownerId"
+        ],
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/Decision"
+          },
+          "targetType": {
+            "type": "string",
+            "nullable": true
+          },
+          "targetId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "postId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ownerId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "OwnerDecision": {
+        "type": "object",
+        "required": [
+          "id",
+          "targetType",
+          "targetId",
+          "postId",
+          "action",
+          "reason",
+          "createdAt",
+          "currentOwnVisibility",
+          "currentEffectiveVisibility",
+          "ownText",
+          "imageUrls",
+          "contentAvailable",
+          "eligibleForAppeal",
+          "appealId",
+          "appealStatus",
+          "deletionState",
+          "deletionEligibleAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "targetType": {
+            "type": "string",
+            "nullable": true
+          },
+          "targetId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "postId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "action": {
+            "type": "string",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "currentOwnVisibility": {
+            "type": "string",
+            "nullable": true
+          },
+          "currentEffectiveVisibility": {
+            "type": "string",
+            "nullable": true
+          },
+          "ownText": {
+            "type": "string",
+            "nullable": true
+          },
+          "imageUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contentAvailable": {
+            "type": "boolean"
+          },
+          "eligibleForAppeal": {
+            "type": "boolean"
+          },
+          "appealId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "appealStatus": {
+            "type": "string",
+            "nullable": true
+          },
+          "deletionState": {
+            "type": "string",
+            "nullable": true
+          },
+          "deletionEligibleAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "Receipt": {
+        "type": "object",
+        "required": [
+          "replayed"
+        ],
+        "properties": {
+          "replayed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "required": [
+          "id",
+          "appealId",
+          "revision",
+          "actorId",
+          "commandKey",
+          "fingerprint",
+          "before",
+          "after",
+          "reason",
+          "privateNote",
+          "restorationDecisionId",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "appealId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "actorId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "commandKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "fingerprint": {
+            "type": "string",
+            "nullable": true
+          },
+          "before": {
+            "type": "string",
+            "nullable": true
+          },
+          "after": {
+            "type": "string",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "privateNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "restorationDecisionId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "Dto": {
+        "type": "object",
+        "required": [
+          "id",
+          "decisionId",
+          "reason",
+          "status",
+          "revision",
+          "reviewReason",
+          "createdAt",
+          "reviewedAt",
+          "decision"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "decisionId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reviewReason": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "reviewedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "decision": {
+            "$ref": "#/components/schemas/OwnerDecision"
+          }
+        }
+      },
+      "AdminDto": {
+        "type": "object",
+        "required": [
+          "appeal",
+          "ownerId",
+          "reviewerId",
+          "events"
+        ],
+        "properties": {
+          "appeal": {
+            "$ref": "#/components/schemas/Dto"
+          },
+          "ownerId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reviewerId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            }
+          }
+        }
+      },
+      "Command": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "commandKey",
+          "action",
+          "expectedRevision",
+          "reason"
+        ],
+        "properties": {
+          "commandKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "HIDE",
+              "RESTORE",
+              "REQUEST_DELETE",
+              "CANCEL_DELETE",
+              "SOFT_DELETE"
+            ]
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "privateNote": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "sourceReportId": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "confirmation": {
+            "type": "string",
+            "enum": [
+              "SOFT_DELETE"
+            ]
+          }
+        }
+      },
+      "Submit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "commandKey",
+          "reason"
+        ],
+        "properties": {
+          "commandKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        }
+      },
+      "Review": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "commandKey",
+          "expectedRevision",
+          "outcome",
+          "reason"
+        ],
+        "properties": {
+          "commandKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "REJECTED"
+            ]
+          },
+          "privateNote": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      },
+      "ContentNotice": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": false
+          },
+          "type": {
+            "type": "string",
+            "nullable": false
+          },
+          "targetType": {
+            "type": "string",
+            "nullable": false
+          },
+          "targetId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": false
+          },
+          "decisionId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": false
+          },
+          "appealId": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "message": {
+            "type": "string",
+            "nullable": false
+          },
+          "createdAt": {
+            "type": "string",
+            "nullable": false
+          },
+          "readAt": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "AdminDecisionPage": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminDecision"
+            }
+          },
+          "totalElements": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "OwnerDecisionPage": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OwnerDecision"
+            }
+          },
+          "totalElements": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "DtoPage": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Dto"
+            }
+          },
+          "totalElements": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "AdminDtoPage": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminDto"
+            }
+          },
+          "totalElements": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "ContentNoticePage": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContentNotice"
+            }
+          },
+          "totalElements": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Unread": {
+        "type": "object",
+        "properties": {
+          "unreadCount": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "ready": {
+            "type": "boolean"
+          },
+          "observeOnlyAi": {
+            "type": "boolean"
+          },
+          "permanentDeleteEnabled": {
+            "type": "boolean"
+          },
+          "minimumDeleteDays": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,6 +10,10 @@ import vn.cirvia.reports.entity.ReportState;
 @Repository
 public interface ReportRepository extends JpaRepository<Report, Long> {
 
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("select r from Report r where r.id=:id")
+    java.util.Optional<Report> lockForReview(@org.springframework.data.repository.query.Param("id") Long id);
+
     boolean existsByReporterIdAndPostIdAndState(Long reporterId, Long postId, ReportState state);
 
     boolean existsByReporterIdAndCommentIdAndState(Long reporterId, Long commentId, ReportState state);

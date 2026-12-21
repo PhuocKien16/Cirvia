@@ -11,9 +11,10 @@ class CommentMapper {
       authorAvatarId: dto.authorAvatarId,
       text: dto.text,
       parentCommentId: dto.parentCommentId,
-      createdAt: dto.createdAt != null ? DateTime.tryParse(dto.createdAt!) : null,
+      createdAt:
+          dto.createdAt != null ? DateTime.tryParse(dto.createdAt!) : null,
       isAuthor: dto.isAuthor,
+      reactionSummary: dto.reactionSummary,
     );
   }
 }
-

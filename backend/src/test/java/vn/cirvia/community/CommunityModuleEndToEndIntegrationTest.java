@@ -107,11 +107,13 @@ public class CommunityModuleEndToEndIntegrationTest {
         // =========================================================================
         // Step 4: User A uploads one image and updates post
         // =========================================================================
+        var pngOutput = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(new java.awt.image.BufferedImage(2, 2, java.awt.image.BufferedImage.TYPE_INT_RGB), "png", pngOutput);
         MockMultipartFile imageFile = new MockMultipartFile(
                 "file",
-                "community_photo.jpg",
-                "image/jpeg",
-                "fake-jpeg-binary-content-for-cirvia".getBytes()
+                "community_photo.png",
+                "image/png",
+                pngOutput.toByteArray()
         );
 
         MvcResult resUpload = mockMvc.perform(multipart("/api/v1/media/upload")
@@ -121,6 +123,7 @@ public class CommunityModuleEndToEndIntegrationTest {
                 .andExpect(jsonPath("$.url").isString())
                 .andReturn();
         String uploadedUrl = objectMapper.readTree(resUpload.getResponse().getContentAsString()).get("url").asText();
+        new java.io.File("." + uploadedUrl).deleteOnExit();
         assertNotNull(uploadedUrl);
         assertTrue(uploadedUrl.startsWith("/uploads/"));
 
@@ -143,10 +146,7 @@ public class CommunityModuleEndToEndIntegrationTest {
         // =========================================================================
         String emailB = "user_b_" + UUID.randomUUID().toString().substring(0, 8) + "@cirvia.vn";
         RegisterRequest registerB = new RegisterRequest(emailB, "UserB@Cirvia2026!", "User B Tester");
-        mockMvc.perform(post("/api/v1/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(registerB)))
-                .andExpect(status().isCreated());
+        vn.cirvia.auth.RegistrationTestSupport.verified(mockMvc, objectMapper, registerB);
 
         LoginRequest loginB = new LoginRequest(emailB, "UserB@Cirvia2026!");
         MvcResult resLoginB = mockMvc.perform(post("/api/v1/auth/login")

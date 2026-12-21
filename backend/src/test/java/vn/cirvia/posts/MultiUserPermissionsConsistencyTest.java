@@ -75,10 +75,7 @@ public class MultiUserPermissionsConsistencyTest {
 
         // Step 5: User B registers & logs in
         RegisterRequest regB = new RegisterRequest("multi_user_b@cirvia.vn", "UserB@Cirvia2026!", "User B Tester");
-        mockMvc.perform(post("/api/v1/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(regB)))
-                .andExpect(status().isCreated());
+        vn.cirvia.auth.RegistrationTestSupport.verified(mockMvc, objectMapper, regB);
 
         LoginRequest loginB = new LoginRequest("multi_user_b@cirvia.vn", "UserB@Cirvia2026!");
         MvcResult resLoginB = mockMvc.perform(post("/api/v1/auth/login")

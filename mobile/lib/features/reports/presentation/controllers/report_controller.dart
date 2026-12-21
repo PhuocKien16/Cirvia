@@ -9,6 +9,9 @@ class ReportController extends ChangeNotifier {
 
   bool _isSubmitting = false;
   String? _errorMessage;
+  int _session = 0;
+  bool _disposed = false;
+  bool _current(int session) => !_disposed && session == _session;
 
   ReportController(this._reportRepository);
 
@@ -16,6 +19,8 @@ class ReportController extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
 
   void resetState() {
+    if (_disposed) return;
+    _session++;
     _isSubmitting = false;
     _errorMessage = null;
     notifyListeners();
@@ -28,6 +33,7 @@ class ReportController extends ChangeNotifier {
     String? detail,
   }) async {
     if (_isSubmitting) return null;
+    final session = _session;
 
     _isSubmitting = true;
     _errorMessage = null;
@@ -40,15 +46,23 @@ class ReportController extends ChangeNotifier {
         reason: reason,
         detail: detail,
       );
+      if (!_current(session)) return null;
       _isSubmitting = false;
       notifyListeners();
       return report;
     } catch (e) {
+      if (!_current(session)) return null;
       _errorMessage = e.toString();
       _isSubmitting = false;
       notifyListeners();
       rethrow;
     }
   }
-}
 
+  @override
+  void dispose() {
+    _disposed = true;
+    _session++;
+    super.dispose();
+  }
+}

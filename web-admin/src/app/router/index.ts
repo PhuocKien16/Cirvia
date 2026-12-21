@@ -26,6 +26,26 @@ const router = createRouter({
           path: 'dashboard',
           name: 'dashboard',
           component: DashboardView
+        },
+        {
+          path: 'users',
+          name: 'users',
+          component: () => import('@/features/users/presentation/views/UsersView.vue')
+        },
+        {
+          path: 'posts', name: 'posts', component: () => import('@/features/posts/presentation/views/PostsView.vue')
+        },
+        {
+          path: 'comments', name: 'comments', component: () => import('@/features/comments/presentation/views/CommentsView.vue')
+        },
+        {
+          path: 'reports', name: 'reports', component: () => import('@/features/reports/presentation/views/ReportsView.vue')
+        },
+        {
+          path: 'appeals', name: 'appeals', component: () => import('@/features/appeals/presentation/views/AppealsView.vue')
+        },
+        {
+          path: 'moderation', name: 'moderation', component: () => import('@/features/moderation/presentation/views/ModerationView.vue')
         }
       ]
     },

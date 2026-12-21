@@ -1,0 +1,490 @@
+{
+  "actualHttp": true,
+  "mainDatabaseWrites": 0,
+  "schema": "cirvia_t32_emulator_20261121_001",
+  "command": "audit",
+  "at": "2026-11-21T15:39:52.477604+00:00",
+  "sourceTrigger": "real authorized REST API fixture",
+  "result": {
+    "restoredPostVisibleToPeer": true,
+    "rejectedPostNotVisibleToPeer": true,
+    "eventOwnershipAndResolution": [
+      {
+        "eventId": 1,
+        "recipient": "B",
+        "resolved": {
+          "code": "NOT_FOUND",
+          "message": "Thông báo không còn khả dụng.",
+          "fieldErrors": null,
+          "requestId": null
+        }
+      },
+      {
+        "eventId": 2,
+        "recipient": "A",
+        "resolved": {
+          "kind": "NOTIFICATIONS",
+          "referenceId": 2,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 3,
+        "recipient": "B",
+        "resolved": {
+          "kind": "POST",
+          "referenceId": 1,
+          "postId": 1,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 4,
+        "recipient": "B",
+        "resolved": {
+          "kind": "CHAT",
+          "referenceId": 1,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 5,
+        "recipient": "B",
+        "resolved": {
+          "kind": "DECISION",
+          "referenceId": 1,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 6,
+        "recipient": "B",
+        "resolved": {
+          "kind": "DECISION",
+          "referenceId": 1,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 7,
+        "recipient": "B",
+        "resolved": {
+          "kind": "DECISION",
+          "referenceId": 3,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 8,
+        "recipient": "B",
+        "resolved": {
+          "kind": "DECISION",
+          "referenceId": 3,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 9,
+        "recipient": "B",
+        "resolved": {
+          "kind": "CHAT",
+          "referenceId": 1,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 10,
+        "recipient": "B",
+        "resolved": {
+          "kind": "CHAT",
+          "referenceId": 1,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 11,
+        "recipient": "B",
+        "resolved": {
+          "kind": "CHAT",
+          "referenceId": 1,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 12,
+        "recipient": "A",
+        "resolved": {
+          "kind": "CHAT",
+          "referenceId": 1,
+          "postId": null,
+          "commentId": null
+        }
+      },
+      {
+        "eventId": 13,
+        "recipient": "A",
+        "resolved": {
+          "kind": "CHAT",
+          "referenceId": 1,
+          "postId": null,
+          "commentId": null
+        }
+      }
+    ],
+    "contentInbox": {
+      "content": [
+        {
+          "id": 6,
+          "type": "APPEAL_REJECTED",
+          "targetType": "POST",
+          "targetId": 3,
+          "decisionId": 3,
+          "appealId": 2,
+          "message": "Khiếu nại của bạn đã bị từ chối. Xem chi tiết xử lý.",
+          "createdAt": "2026-11-21T13:54:16Z",
+          "readAt": null
+        },
+        {
+          "id": 5,
+          "type": "APPEAL_RECEIVED",
+          "targetType": "POST",
+          "targetId": 3,
+          "decisionId": 3,
+          "appealId": 2,
+          "message": "Đã nhận khiếu nại của bạn.",
+          "createdAt": "2026-11-21T13:54:00Z",
+          "readAt": null
+        },
+        {
+          "id": 4,
+          "type": "CONTENT_HIDDEN",
+          "targetType": "POST",
+          "targetId": 3,
+          "decisionId": 3,
+          "appealId": null,
+          "message": "Bài viết của bạn đã được ẩn. Bạn có thể xem lý do và gửi khiếu nại.",
+          "createdAt": "2026-11-21T13:54:00Z",
+          "readAt": null
+        },
+        {
+          "id": 3,
+          "type": "APPEAL_ACCEPTED",
+          "targetType": "POST",
+          "targetId": 2,
+          "decisionId": 1,
+          "appealId": 1,
+          "message": "Khiếu nại đã được chấp nhận; nội dung gốc đã được khôi phục.",
+          "createdAt": "2026-11-21T13:52:44Z",
+          "readAt": null
+        },
+        {
+          "id": 2,
+          "type": "APPEAL_RECEIVED",
+          "targetType": "POST",
+          "targetId": 2,
+          "decisionId": 1,
+          "appealId": 1,
+          "message": "Đã nhận khiếu nại của bạn.",
+          "createdAt": "2026-11-21T13:52:23Z",
+          "readAt": null
+        },
+        {
+          "id": 1,
+          "type": "CONTENT_HIDDEN",
+          "targetType": "POST",
+          "targetId": 2,
+          "decisionId": 1,
+          "appealId": null,
+          "message": "Bài viết của bạn đã được ẩn. Bạn có thể xem lý do và gửi khiếu nại.",
+          "createdAt": "2026-11-21T13:52:23Z",
+          "readAt": null
+        }
+      ],
+      "totalElements": 6,
+      "totalPages": 1,
+      "number": 0,
+      "size": 20
+    }
+  },
+  "httpTrace": [
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/posts/2",
+      "actor": "A",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/posts/3",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/1",
+      "actor": "B",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/1",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/1",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/2",
+      "actor": "A",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/2",
+      "actor": "B",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/2",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/3",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/3",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/3",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/4",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/4",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/4",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/5",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/5",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/5",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/6",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/6",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/6",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/7",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/7",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/7",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/8",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/8",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/8",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/9",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/9",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/9",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/10",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/10",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/10",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/11",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/11",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/11",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/12",
+      "actor": "A",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/12",
+      "actor": "B",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/12",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/13",
+      "actor": "A",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/13",
+      "actor": "B",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/push/events/13",
+      "actor": "Admin",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/notifications/content?size=20",
+      "actor": "B",
+      "http": 200
+    }
+  ]
+}

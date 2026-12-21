@@ -42,9 +42,10 @@ public class PostFlowTest {
         String token = loginJson.get("token").asText();
 
         // 2. Create a new post
+        String uploadedImage = vn.cirvia.media.MediaTestSupport.upload(mockMvc, objectMapper, token);
         CreatePostRequest postReq = new CreatePostRequest(
                 "Chiều hoàng hôn bên bờ biển Mỹ Khê thật bình yên.",
-                "/uploads/sunset.jpg",
+                uploadedImage,
                 "Bãi biển Mỹ Khê"
         );
         MvcResult createPostResult = mockMvc.perform(post("/api/v1/posts")

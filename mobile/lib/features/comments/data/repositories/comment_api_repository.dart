@@ -1,3 +1,4 @@
+import '../../../reactions/domain/reaction.dart';
 import '../../../../core/network/api_client.dart';
 import '../../domain/models/comment_model.dart';
 import '../../domain/repositories/comment_repository.dart';
@@ -7,16 +8,26 @@ import '../mappers/comment_mapper.dart';
 class CommentApiRepository implements CommentRepository {
   final ApiClient _apiClient;
 
-  CommentApiRepository(this._apiClient);
+  final ReactionReadObserver? reactions;
+  CommentApiRepository(this._apiClient, {this.reactions});
+  CommentModel _comment(dynamic value, ReactionReadStamp? stamp) {
+    final model = CommentMapper.toDomain(
+        CommentDto.fromJson(value as Map<String, dynamic>));
+    if (stamp != null) {
+      reactions?.acceptRead(
+          ReactionTarget(model.postId, model.id), model.reactionSummary, stamp);
+    }
+    return model;
+  }
 
   @override
   Future<List<CommentModel>> getComments(int postId) async {
+    final stamp = reactions?.beginRead();
     final response = await _apiClient.get('/posts/$postId/comments');
     if (response == null) return [];
     final list = response as List<dynamic>;
     return list.map((item) {
-      final dto = CommentDto.fromJson(item as Map<String, dynamic>);
-      return CommentMapper.toDomain(dto);
+      return _comment(item, stamp);
     }).toList();
   }
 
@@ -26,6 +37,7 @@ class CommentApiRepository implements CommentRepository {
     required String text,
     int? parentCommentId,
   }) async {
+    final stamp = reactions?.beginRead();
     final response = await _apiClient.post(
       '/posts/$postId/comments',
       body: {
@@ -33,8 +45,7 @@ class CommentApiRepository implements CommentRepository {
         'parentCommentId': parentCommentId,
       },
     );
-    final dto = CommentDto.fromJson(response as Map<String, dynamic>);
-    return CommentMapper.toDomain(dto);
+    return _comment(response, stamp);
   }
 
   @override
@@ -45,4 +56,3 @@ class CommentApiRepository implements CommentRepository {
     await _apiClient.delete('/posts/$postId/comments/$commentId');
   }
 }
-

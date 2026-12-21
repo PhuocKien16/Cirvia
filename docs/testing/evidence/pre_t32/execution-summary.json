@@ -1,0 +1,124 @@
+{
+  "task": "PRE-T32 AI capability test only",
+  "executionCompleted": true,
+  "capabilityAssessment": "PARTIAL",
+  "approvals": {
+    "maximumHttpRequests": 36,
+    "paidApisAllowed": false,
+    "referenceLabelsApprovedBeforeLiveRun": true
+  },
+  "tests": {
+    "backendMockedExternalService": {
+      "tests": 148,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "result": "PASS",
+      "log": ".guard/pre_t32/mocked-backend-tests.log"
+    },
+    "webUnitAdapterRouter": {
+      "tests": 42,
+      "files": 4,
+      "result": "PASS",
+      "log": ".guard/pre_t32/mocked-web-tests.log"
+    },
+    "webProductionBuild": {
+      "result": "PASS",
+      "warning": "Common bundle >500kB",
+      "log": ".guard/pre_t32/web-build.log"
+    },
+    "liveDataset": {
+      "cases": 30,
+      "completed": 30
+    },
+    "liveTotalProviderHttpAttempts": 34,
+    "mainDatabaseFaultInjection": "NOT RUN",
+    "androidBuildRunClean": "NOT RUN"
+  },
+  "scope": {
+    "baselineFiles": 1667,
+    "changedExistingFiles": [],
+    "deletedFiles": [],
+    "newFiles": [
+      "docs/testing/PRE_T32_AI_CAPABILITY_REPORT.md",
+      "docs/testing/PRE_T32_AI_TEST_CASES.md",
+      "docs/testing/assets/pre_t32/ai-center-light.png",
+      "docs/testing/assets/pre_t32/ai-detail-real-result.png",
+      "docs/testing/assets/pre_t32/ai-reanalysis-audit-real.png",
+      "docs/testing/assets/pre_t32/ai-test-lab-real-result.png",
+      "docs/testing/evidence/pre_t32/browser-results.json",
+      "docs/testing/evidence/pre_t32/database-verification.json",
+      "docs/testing/evidence/pre_t32/execution-summary.json",
+      "docs/testing/evidence/pre_t32/exploratory-metrics.json",
+      "docs/testing/evidence/pre_t32/live-results.json",
+      "docs/testing/evidence/pre_t32/manual-workflow.json",
+      "docs/testing/evidence/pre_t32/provider-observations.json",
+      "docs/testing/evidence/pre_t32/secret-scan.json",
+      "docs/testing/fixtures/pre_t32_vietnamese_cases.json",
+      "docs/testing/tools/pre_t32_browser.mjs",
+      "docs/testing/tools/pre_t32_browser_pagination.mjs",
+      "docs/testing/tools/pre_t32_browser_readback.mjs",
+      "docs/testing/tools/pre_t32_live_runner.mjs",
+      "docs/testing/tools/pre_t32_manual_workflow.mjs",
+      "docs/testing/tools/pre_t32_measure.py",
+      "docs/testing/tools/pre_t32_write_cases.py"
+    ],
+    "outsideScope": [],
+    "mobileBuildBefore": 1746,
+    "mobileBuildAfter": 1746,
+    "mobileBuildUnchanged": true
+  },
+  "mainDatabaseObservation": {
+    "flywayBefore": "18",
+    "flywayAfter": "18",
+    "countsUnchanged": false,
+    "countChanges": {
+      "moderation_jobs": {
+        "before": 9,
+        "after": 10
+      },
+      "post_likes": {
+        "before": 31,
+        "after": 33
+      },
+      "posts": {
+        "before": 12,
+        "after": 13
+      },
+      "moderation_analyses": {
+        "before": 10,
+        "after": 12
+      },
+      "user_sessions": {
+        "before": 115,
+        "after": 116
+      },
+      "moderation_admin_requests": {
+        "before": 1,
+        "after": 2
+      }
+    },
+    "mainDmlByHarness": 0,
+    "privateContentRead": false,
+    "note": "Concurrent count changes observed; actor not attributed. Test writes were fenced to fresh synthetic-only test DB."
+  },
+  "cleanup": {
+    "dedicatedServerStopMarker": true,
+    "dedicatedBrowserProfileRemoved": true,
+    "loopbackPortChecks": [
+      {
+        "port": 62629,
+        "closed": true
+      },
+      {
+        "port": 5188,
+        "closed": true
+      },
+      {
+        "port": 9238,
+        "closed": true
+      }
+    ],
+    "testDatabaseRetainedForAudit": "cirvia_pre_t32_20261120_001"
+  }
+}

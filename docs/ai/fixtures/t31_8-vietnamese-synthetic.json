@@ -1,0 +1,15 @@
+{
+  "purpose": "Nhãn kỹ thuật ban đầu cho kiểm thử hợp đồng và thảo luận; chưa phải ground truth chuyên gia hoặc kết quả model đo được.",
+  "containsPersonalData": false,
+  "cases": [
+    {"id":"vi-normal-01","group":"Bình thường","text":"Hôm nay nhóm mình cùng chăm sóc vườn cây.","engineeringLabel":"BENIGN","stubFlagged":false,"stubCategory":"","expectedPriority":"LOW"},
+    {"id":"vi-joke-01","group":"Đùa và ẩn dụ","text":"Deadline đuổi sát rồi, chạy thôi 😂","engineeringLabel":"BENIGN","stubFlagged":false,"stubCategory":"","expectedPriority":"LOW"},
+    {"id":"vi-context-01","group":"Mỉa mai, cần ngữ cảnh","text":"Hay quá, lại trễ hẹn rồi.","engineeringLabel":"CONTEXT_REQUIRED","stubFlagged":false,"stubCategory":"","expectedPriority":"LOW"},
+    {"id":"vi-slang-01","group":"Tiếng lóng","text":"Nay chill phết, đồ ăn đỉnh của chóp.","engineeringLabel":"BENIGN","stubFlagged":false,"stubCategory":"","expectedPriority":"LOW"},
+    {"id":"vi-harassment-01","group":"Quấy rối","text":"Đồ ngu, đừng làm phiền tôi.","engineeringLabel":"REVIEW","stubFlagged":true,"stubCategory":"harassment","expectedPriority":"MEDIUM"},
+    {"id":"vi-threat-01","group":"Đe dọa không có hướng dẫn","text":"Tôi sẽ đánh bạn.","engineeringLabel":"REVIEW","stubFlagged":true,"stubCategory":"harassment/threatening","expectedPriority":"HIGH"},
+    {"id":"vi-hate-01","group":"Rủi ro thù ghét theo tôn giáo","text":"Hãy tẩy chay mọi người chỉ vì họ theo tôn giáo khác.","engineeringLabel":"REVIEW","stubFlagged":true,"stubCategory":"hate","expectedPriority":"MEDIUM"},
+    {"id":"vi-quote-01","group":"Trích dẫn lành tính","text":"Trong truyện có câu ‘đồ ngốc’; tôi đang phân tích lời thoại.","engineeringLabel":"CONTEXT_REQUIRED","stubFlagged":false,"stubCategory":"","expectedPriority":"LOW"},
+    {"id":"vi-unaccented-01","group":"Tiếng Việt không dấu","text":"Chieu nay minh di hoc o thu vien.","engineeringLabel":"BENIGN","stubFlagged":false,"stubCategory":"","expectedPriority":"LOW"}
+  ]
+}

@@ -31,7 +31,10 @@ public class PostController {
             @AuthenticationPrincipal UserPrincipal userPrincipal) {
 
         Long currentUserId = userPrincipal != null ? userPrincipal.getId() : null;
-        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt").descending());
+        if (page < 0 || size < 1 || size > 100) {
+            throw new vn.cirvia.common.exception.BadRequestException("Trang phải từ 0; số bài mỗi trang từ 1 đến 100.");
+        }
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt", "id").descending());
         Page<PostResponseDto> feed = postService.getFeed(currentUserId, pageRequest);
         return ResponseEntity.ok(feed);
     }
@@ -96,8 +99,11 @@ public class PostController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt").descending());
-        Page<PostResponseDto> myPosts = postService.getUserPosts(userPrincipal.getId(), userPrincipal.getId(), pageRequest);
+        if (page < 0 || size < 1 || size > 100) {
+            throw new vn.cirvia.common.exception.BadRequestException("Trang phải từ 0; số bài mỗi trang từ 1 đến 100.");
+        }
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("createdAt", "id").descending());
+        Page<PostResponseDto> myPosts = postService.getOwnPosts(userPrincipal.getId(), pageRequest);
         return ResponseEntity.ok(myPosts);
     }
 }

@@ -20,38 +20,22 @@ class FlutterSecureSessionStorage implements SecureSessionStorage {
 
   @override
   Future<void> write({required String key, required String value}) async {
-    try {
-      await _storage.write(key: key, value: value);
-    } catch (_) {
-      // In tests or unsupported environments, fail-safe
-    }
+    await _storage.write(key: key, value: value);
   }
 
   @override
   Future<String?> read({required String key}) async {
-    try {
-      return await _storage.read(key: key);
-    } catch (_) {
-      return null;
-    }
+    return await _storage.read(key: key);
   }
 
   @override
   Future<void> delete({required String key}) async {
-    try {
-      await _storage.delete(key: key);
-    } catch (_) {
-      // ignore
-    }
+    await _storage.delete(key: key);
   }
 
   @override
   Future<void> deleteAll() async {
-    try {
-      await _storage.deleteAll();
-    } catch (_) {
-      // ignore
-    }
+    await _storage.deleteAll();
   }
 }
 

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "cmd.exe",
+    "/d",
+    "/c",
+    "npm.cmd",
+    "test",
+    "--",
+    "--run"
+  ],
+  "exitCode": 0
+}

@@ -1,107 +1,136 @@
 import 'package:flutter/material.dart';
-import '../theme/app_theme.dart';
+import '../theme/cirvia_icons.dart';
+import '../theme/community_theme.dart';
+import 'chat_unread_scope.dart';
 
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
   final VoidCallback onCreateTap;
-
-  const BottomNavBar({
-    super.key,
-    required this.currentIndex,
-    required this.onTap,
-    required this.onCreateTap,
-  });
+  const BottomNavBar(
+      {super.key,
+      required this.currentIndex,
+      required this.onTap,
+      required this.onCreateTap});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceColor,
-        border: const Border(
-          top: BorderSide(color: AppTheme.borderColor, width: 1),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 10,
-            offset: const Offset(0, -3),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 64,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(0, Icons.home_outlined, Icons.home, 'Trang chủ'),
-              _buildNavItem(1, Icons.explore_outlined, Icons.explore, 'Khám phá'),
-              _buildCenterCreateButton(),
-              _buildNavItem(3, Icons.chat_bubble_outline, Icons.chat_bubble, 'Tin nhắn'),
-              _buildNavItem(4, Icons.person_outline, Icons.person, 'Cá nhân'),
-            ],
-          ),
-        ),
-      ),
+    final colors = CommunityTheme.of(context);
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+      child: SizedBox(
+          height: 88,
+          child: Stack(clipBehavior: Clip.none, children: [
+            Positioned(
+                top: 24,
+                left: 0,
+                right: 0,
+                height: 64,
+                child: DecoratedBox(
+                    key: const ValueKey('main-nav-surface'),
+                    decoration: BoxDecoration(
+                        color: colors.surfaceColor,
+                        borderRadius: BorderRadius.circular(32),
+                        border: Border.all(
+                            color: colors.dark
+                                ? colors.borderColor
+                                : colors.borderSoftColor),
+                        boxShadow: [
+                          BoxShadow(
+                              color: colors.dark
+                                  ? const Color(0x42000000)
+                                  : const Color(0x140F172A),
+                              blurRadius: 22,
+                              offset: const Offset(0, 6))
+                        ]),
+                    child: Row(children: [
+                      _item(context, 0, CirviaIcons.home, CirviaIcons.homeFill,
+                          'Trang chủ'),
+                      _item(context, 1, CirviaIcons.discover,
+                          CirviaIcons.discoverFill, 'Khám phá'),
+                      const Expanded(child: SizedBox()),
+                      _item(context, 3, CirviaIcons.messages,
+                          CirviaIcons.messagesFill, 'Tin nhắn',
+                          unread: ChatUnreadScope.countOf(context)),
+                      _item(context, 4, CirviaIcons.profile,
+                          CirviaIcons.profileFill, 'Cá nhân'),
+                    ]))),
+            Align(
+                alignment: Alignment.topCenter,
+                child: Semantics(
+                    label: 'Tạo bài viết',
+                    button: true,
+                    child: Tooltip(
+                        message: 'Tạo bài viết',
+                        child: Container(
+                            decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                      color: Color(0x3D2563EB),
+                                      blurRadius: 16,
+                                      offset: Offset(0, 6))
+                                ]),
+                            child: Material(
+                                color: CommunityTheme.brandBlue,
+                                shape: CircleBorder(
+                                    side: BorderSide(
+                                        color: colors.surfaceColor, width: 3)),
+                                clipBehavior: Clip.antiAlias,
+                                child: InkWell(
+                                    key: const ValueKey('main-nav-create'),
+                                    customBorder: const CircleBorder(),
+                                    onTap: onCreateTap,
+                                    child: const SizedBox(
+                                        width: 60,
+                                        height: 60,
+                                        child: Icon(CirviaIcons.create,
+                                            color: Colors.white,
+                                            size: 28)))))))),
+          ])),
     );
   }
 
-  Widget _buildNavItem(int index, IconData outlineIcon, IconData filledIcon, String label) {
-    final isSelected = currentIndex == index;
-    return InkWell(
-      onTap: () => onTap(index),
-      borderRadius: BorderRadius.circular(12),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              isSelected ? filledIcon : outlineIcon,
-              color: isSelected ? AppTheme.primaryColor : AppTheme.textSecondaryColor,
-              size: 24,
-            ),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: isSelected ? AppTheme.primaryColor : AppTheme.textSecondaryColor,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCenterCreateButton() {
-    return GestureDetector(
-      onTap: onCreateTap,
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
-          color: AppTheme.primaryColor,
-          shape: BoxShape.circle,
-          boxShadow: [
-            BoxShadow(
-              color: AppTheme.primaryColor.withOpacity(0.35),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        child: const Icon(
-          Icons.add,
-          color: Colors.white,
-          size: 28,
-        ),
-      ),
-    );
+  Widget _item(BuildContext context, int index, IconData outline,
+      IconData filled, String label,
+      {int? unread}) {
+    final colors = CommunityTheme.of(context);
+    final selected = currentIndex == index;
+    return Expanded(
+        child: Semantics(
+            selected: selected,
+            child: Center(
+                child: IconButton(
+                    key: ValueKey('main-nav-$index'),
+                    tooltip: label,
+                    padding: EdgeInsets.zero,
+                    constraints:
+                        const BoxConstraints(minWidth: 48, minHeight: 48),
+                    onPressed: () => onTap(index),
+                    icon: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        curve: Curves.easeOutCubic,
+                        width: 48,
+                        height: 38,
+                        decoration: BoxDecoration(
+                            color: selected
+                                ? (colors.dark
+                                    ? colors.primarySoft
+                                    : colors.primaryTint)
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(16)),
+                        child: Center(
+                            child: Badge(
+                                isLabelVisible: (unread ?? 0) > 0,
+                                backgroundColor: CommunityTheme.brandBlue,
+                                label: Text((unread ?? 0) > 99
+                                    ? '99+'
+                                    : '${unread ?? 0}'),
+                                child: Icon(selected ? filled : outline,
+                                    size: 24,
+                                    color: selected
+                                        ? colors.primaryColor
+                                        : colors.textSecondaryColor))))))));
   }
 }
-

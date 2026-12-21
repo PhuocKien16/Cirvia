@@ -1,0 +1,13 @@
+import { describe,it,expect,vi } from 'vitest'
+import {effectScope,ref} from 'vue'
+import {createWorkflowState} from '../src/features/enforcement/application/workflow-state'
+import type {EnforcementRepository,Case,Target} from '../src/features/enforcement/domain/enforcement'
+const t:Target={type:'POST',id:123,postId:123}
+const current:Case={ownVisibility:'PUBLISHED',effectiveVisibility:'PUBLISHED',revision:0,activeHideDecisionId:null,deletionState:'NONE',deletionEligibleAt:null}
+function setup(){const repo:EnforcementRepository={current:vi.fn().mockResolvedValue(current),history:vi.fn().mockResolvedValue({content:[],totalElements:0,totalPages:0,number:0,size:10}),act:vi.fn().mockResolvedValue({}),appeals:vi.fn(),review:vi.fn()};const session=ref<string|null>('admin-session');const scope=effectScope();const s=scope.run(()=>createWorkflowState(repo,session))!;return {repo,session,s,scope}}
+describe('T31.9 real workflow state (mocked repository)',()=>{
+ it('does not invent a decision before source authorization succeeds',async()=>{const {s,repo,scope}=setup();vi.mocked(repo.current).mockRejectedValueOnce(new Error('offline'));await s.open(t);expect(s.current.value).toBeNull();expect(s.error.value).not.toBe('');scope.stop()})
+ it('retries identical intent using same UUID, changed reason uses new UUID',async()=>{const {s,repo,scope}=setup();await s.open(t);s.action.value='HIDE';s.reason.value='Context';vi.mocked(repo.act).mockRejectedValue(new Error('timeout'));await s.submit();await s.submit();expect(vi.mocked(repo.act).mock.calls[0][1].commandKey).toBe(vi.mocked(repo.act).mock.calls[1][1].commandKey);s.reason.value='Different context';await s.submit();expect(vi.mocked(repo.act).mock.calls[2][1].commandKey).not.toBe(vi.mocked(repo.act).mock.calls[0][1].commandKey);scope.stop()})
+ it('drops late source details after session changes',async()=>{const {s,repo,session,scope}=setup();let resolve!:(c:Case)=>void;vi.mocked(repo.current).mockImplementationOnce(()=>new Promise(r=>resolve=r));const load=s.open(t);session.value=null;resolve(current);await load;expect(s.target.value).toBeNull();expect(s.current.value).toBeNull();scope.stop()})
+ it('sends backend revision and report context with a required public reason',async()=>{const {s,repo,scope}=setup();await s.open({...t,reportId:42});s.action.value='HIDE';expect(await s.submit()).toBe(false);expect(repo.act).not.toHaveBeenCalled();s.reason.value='  Confirmed reason  ';await s.submit();expect(vi.mocked(repo.act).mock.calls[0][1]).toMatchObject({expectedRevision:0,sourceReportId:42,reason:'Confirmed reason'});scope.stop()})
+})

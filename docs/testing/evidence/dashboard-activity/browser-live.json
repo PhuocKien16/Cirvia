@@ -1,0 +1,103 @@
+{
+  "status": "LIVE_BROWSER_PASS",
+  "modes": [
+    {
+      "mode": "Ngày",
+      "buckets": 24,
+      "series": [
+        "Bài viết mới",
+        "Báo cáo mới",
+        "Báo cáo đã xử lý"
+      ],
+      "positiveBars": 0,
+      "placeholderPresent": false
+    },
+    {
+      "mode": "Tháng",
+      "buckets": 30,
+      "series": [
+        "Bài viết mới",
+        "Báo cáo mới",
+        "Báo cáo đã xử lý"
+      ],
+      "positiveBars": 13,
+      "placeholderPresent": false
+    },
+    {
+      "mode": "Năm",
+      "buckets": 12,
+      "series": [
+        "Bài viết mới",
+        "Báo cáo mới",
+        "Báo cáo đã xử lý"
+      ],
+      "positiveBars": 3,
+      "placeholderPresent": false
+    }
+  ],
+  "tooltipIncludesAllMetrics": true,
+  "modeChangesReloadedDocument": false,
+  "consoleErrors": [],
+  "theme": {
+    "class": "",
+    "theme": null,
+    "buttons": []
+  },
+  "consoleErrorScope": "Uncaught Runtime exceptions; controlled offline network failures expected",
+  "historicalDay": "2026-11-21",
+  "futureZeroYear": true,
+  "controlledOfflineRetry": true,
+  "responsive": {
+    "width": 390,
+    "documentWidth": 375,
+    "chartScroll": 564,
+    "chartWidth": 341
+  },
+  "darkPreference": "OS dark emulated; existing Web Admin darkModeSelector=false preserved; no global dark switch added",
+  "network": [
+    {
+      "url": "http://localhost:8888/api/v1/admin/dashboard/activity?mode=DAY&period=2026-11-22",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8888/api/v1/admin/dashboard/activity?mode=MONTH&period=2026-11",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8888/api/v1/admin/dashboard/activity?mode=YEAR&period=2026",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8888/api/v1/admin/dashboard/activity?mode=DAY&period=2026-11-22",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8888/api/v1/admin/dashboard/activity?mode=DAY&period=2026-11-21",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8888/api/v1/admin/dashboard/activity?mode=YEAR&period=2026",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8888/api/v1/admin/dashboard/activity?mode=YEAR&period=2099",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8888/api/v1/admin/dashboard/activity?mode=MONTH&period=2026-11",
+      "status": 200
+    }
+  ],
+  "screenshots": [
+    "chart-day.png",
+    "chart-day-data.png",
+    "chart-month.png",
+    "chart-year.png",
+    "chart-tooltip.png",
+    "chart-future-zero.png",
+    "chart-offline.png",
+    "chart-dark-preference.png",
+    "chart-mobile.png"
+  ],
+  "secretsExported": false
+}

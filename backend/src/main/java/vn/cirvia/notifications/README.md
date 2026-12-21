@@ -1,2 +1,4 @@
 # notifications
-Module nghiệp vụ. Thêm controller, dto, service, entity, repository khi triển khai chức năng cụ thể; không sinh class rỗng chỉ để đủ cây. Service module khác là ranh giới truy cập. Kiểm tra quyền phía server. Test đặt cùng package dưới src/test/java.
+Task 10A triển khai thông báo trong ứng dụng cho lời mời và chấp nhận kết bạn. Không push/email hoặc loại thông báo khác. FriendRequestService gọi FriendNotificationService trong cùng transaction; mỗi lượt mời có request ID + version, unique theo request/version/type. Resolve tự đánh dấu đã đọc lời mời cũ. DTO actionable tính từ quan hệ hiện tại, không từ nội dung thông báo cũ.
+
+REST nằm trong /api/v1/friends/notifications để dùng chính sách JWT/401 hiện có; inbox/count/read luôn lấy recipient từ principal. Chỉ trả public actor DTO; read idempotent và không cho người ngoài xem hoặc cập nhật. Migration V7 thêm bảng và backfill PENDING; đã được duyệt chỉ cho database kiểm thử riêng, chưa triển khai database chính. Quyết định 0008 và báo cáo Task 10A ghi kết quả thực chạy. Tests tại src/test/java/vn/cirvia/notifications.

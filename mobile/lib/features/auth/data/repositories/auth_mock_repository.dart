@@ -1,9 +1,10 @@
 import '../../../../core/network/api_exception.dart';
 import '../../domain/models/user_model.dart';
+import '../../domain/models/registration_challenge.dart';
 import '../../domain/repositories/auth_repository.dart';
 
 class AuthMockRepository implements AuthRepository {
-  UserModel _currentUser = UserModel(
+  final UserModel _currentUser = UserModel(
     id: 1,
     email: 'user@cirvia.vn',
     displayName: 'Nguyễn Văn A',
@@ -15,24 +16,21 @@ class AuthMockRepository implements AuthRepository {
   );
 
   @override
-  Future<UserModel> register({
-    required String email,
-    required String password,
-    required String displayName,
-  }) async {
-    await Future.delayed(const Duration(milliseconds: 300));
-    _currentUser = UserModel(
-      id: 2,
-      email: email.trim().toLowerCase(),
-      displayName: displayName.trim(),
-      bio: null,
-      avatarId: null,
-      role: UserRole.user,
-      status: UserStatus.active,
-      createdAt: DateTime.now(),
-    );
-    return _currentUser;
-  }
+  Future<RegistrationChallenge> register(
+          {required String email,
+          required String password,
+          required String displayName}) async =>
+      throw ApiException('Xác thực email chỉ hoạt động với API thật.');
+
+  @override
+  Future<void> verifyRegistration(
+          {required String registrationId, required String otp}) async =>
+      throw ApiException('Xác thực email chỉ hoạt động với API thật.');
+
+  @override
+  Future<RegistrationChallenge> resendRegistrationOtp(
+          String registrationId) async =>
+      throw ApiException('Xác thực email chỉ hoạt động với API thật.');
 
   @override
   Future<AuthSessionModel> login({

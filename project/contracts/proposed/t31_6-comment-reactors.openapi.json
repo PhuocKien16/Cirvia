@@ -1,0 +1,86 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "PROPOSED Cirvia T31.6 Comment Reactor List",
+    "version": "0.1.0-proposed",
+    "description": "Historical comment-only review draft. Owner approved ADR 0041 on 2026-11-20 and requested BOTH Post/Comment endpoints with flat userId/displayName/avatarUrl/reactionType fields. Implemented contract is ../reactions.openapi.json, referenced by root OpenAPI. This older nested-user draft is superseded and must not be used as the runtime contract. No schema or Flyway change was needed."
+  },
+  "x-approval-status": "APPROVED_SUPERSEDED_BY_ACTIVE_CONTRACT",
+  "security": [{"bearerAuth": []}],
+  "paths": {
+    "/api/v1/posts/{postId}/comments/{commentId}/reactions/users": {
+      "get": {
+        "operationId": "listVisibleCommentReactors",
+        "summary": "PROPOSED: list authorized, visible comment reactors",
+        "description": "Authorize target/post/root on every request using T31 read policy. Filter inactive/deleted users and blocks in either direction before counts and pagination. Fixed userId ASC ordering. No email, private status, or hidden-user details. Offset pages may shift under concurrent mutations; clients deduplicate by userId and refresh after mutations. Existing T31 mutation/summary/legacy Like contracts remain unchanged.",
+        "parameters": [
+          {"name": "postId", "in": "path", "required": true, "schema": {"type": "integer", "format": "int64", "minimum": 1}},
+          {"name": "commentId", "in": "path", "required": true, "schema": {"type": "integer", "format": "int64", "minimum": 1}},
+          {"name": "type", "in": "query", "required": false, "description": "Omit for All. Case-sensitive canonical T31 type.", "schema": {"$ref": "#/components/schemas/ReactionType"}},
+          {"name": "page", "in": "query", "schema": {"type": "integer", "minimum": 0, "default": 0}},
+          {"name": "size", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 50, "default": 20}}
+        ],
+        "responses": {
+          "200": {
+            "description": "One page and counts from the same request's authorized visible user set. Empty pages return items=[]; no fabricated user rows.",
+            "headers": {"Cache-Control": {"description": "Must contain private and no-store.", "schema": {"type": "string"}}},
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CommentReactorPage"}}}
+          },
+          "400": {"description": "Invalid ID, canonical type, page or size."},
+          "403": {"description": "Authentication required by the existing security entrypoint; preserve the project's current authentication error policy."},
+          "404": {"description": "Post/comment/root unavailable, mismatched IDs, hidden/deleted content or access denied under existing T31 policy. No counts or identities returned."}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"bearerAuth": {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}},
+    "schemas": {
+      "ReactionType": {"type": "string", "enum": ["LIKE", "LOVE", "CARE", "HAHA", "WOW", "SAD", "ANGRY"]},
+      "PublicReactor": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "displayName", "avatarId"],
+        "properties": {
+          "id": {"type": "integer", "format": "int64", "minimum": 1},
+          "displayName": {"type": "string", "description": "Current authorized public display name, using the existing User projection."},
+          "avatarId": {"type": "string", "nullable": true, "description": "Existing public avatar identifier/path accepted by ProfileAvatar. No credential or private media URL."}
+        }
+      },
+      "CommentReactor": {
+        "type": "object", "additionalProperties": false,
+        "required": ["user", "reactionType"],
+        "properties": {"user": {"$ref": "#/components/schemas/PublicReactor"}, "reactionType": {"$ref": "#/components/schemas/ReactionType"}}
+      },
+      "VisibleReactionCounts": {
+        "type": "object", "additionalProperties": false,
+        "required": ["LIKE", "LOVE", "CARE", "HAHA", "WOW", "SAD", "ANGRY"],
+        "properties": {
+          "LIKE": {"type": "integer", "format": "int64", "minimum": 0},
+          "LOVE": {"type": "integer", "format": "int64", "minimum": 0},
+          "CARE": {"type": "integer", "format": "int64", "minimum": 0},
+          "HAHA": {"type": "integer", "format": "int64", "minimum": 0},
+          "WOW": {"type": "integer", "format": "int64", "minimum": 0},
+          "SAD": {"type": "integer", "format": "int64", "minimum": 0},
+          "ANGRY": {"type": "integer", "format": "int64", "minimum": 0}
+        }
+      },
+      "VisibleReactionSummary": {
+        "type": "object", "additionalProperties": false,
+        "description": "Counts over all seven types after account/block filtering, before optional type filter. totalCount equals sum(counts). Can be lower than the existing T31 aggregate; never infer missing identities.",
+        "required": ["totalCount", "counts"],
+        "properties": {"totalCount": {"type": "integer", "format": "int64", "minimum": 0}, "counts": {"$ref": "#/components/schemas/VisibleReactionCounts"}}
+      },
+      "CommentReactorPage": {
+        "type": "object", "additionalProperties": false,
+        "required": ["items", "totalElements", "totalPages", "currentPage", "visibleSummary"],
+        "properties": {
+          "items": {"type": "array", "maxItems": 50, "items": {"$ref": "#/components/schemas/CommentReactor"}},
+          "totalElements": {"type": "integer", "format": "int64", "minimum": 0, "description": "Count of authorized visible rows matching the current type filter."},
+          "totalPages": {"type": "integer", "minimum": 0},
+          "currentPage": {"type": "integer", "minimum": 0},
+          "visibleSummary": {"$ref": "#/components/schemas/VisibleReactionSummary"}
+        }
+      }
+    }
+  }
+}

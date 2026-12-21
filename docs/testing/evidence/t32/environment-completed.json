@@ -1,0 +1,71 @@
+{
+  "checkedAt": "2026-11-21T17:24:11.149488+07:00",
+  "freeGiB": {
+    "C": 99.091,
+    "D": 82.114,
+    "E": 4.625
+  },
+  "androidFirebase": {
+    "configExists": true,
+    "projectId": "cirvia-a8f59",
+    "packageMatches": true
+  },
+  "backendSources": [
+    {
+      "source": ".env.local",
+      "enabled": false,
+      "projectIdMatchesAndroid": false,
+      "projectIdIsPlaceholder": false,
+      "credentialsPathConfigured": false,
+      "credentialsFileExists": false
+    },
+    {
+      "source": "backend/.env.local",
+      "enabled": true,
+      "projectIdMatchesAndroid": true,
+      "projectIdIsPlaceholder": false,
+      "credentialsPathConfigured": true,
+      "credentialsFileExists": false
+    },
+    {
+      "source": "agentEnvironment",
+      "enabled": false,
+      "projectIdMatchesAndroid": false,
+      "projectIdIsPlaceholder": false,
+      "credentialsPathConfigured": false,
+      "credentialsFileExists": false
+    },
+    {
+      "source": "IDE_cirvia",
+      "enabled": false,
+      "projectIdMatchesAndroid": false,
+      "projectIdIsPlaceholder": false,
+      "credentialsPathConfigured": false,
+      "credentialsFileExists": false
+    }
+  ],
+  "adbDevices": [
+    [
+      "emulator-5556",
+      "offline"
+    ]
+  ],
+  "backendHttp": [
+    {
+      "path": "/api/v1/health",
+      "status": 200
+    }
+  ],
+  "apk": {
+    "bytes": 167312547,
+    "mtime": 1795255734.0485833,
+    "sha256": "e7e100227bb9c2c624a845632a23028a6669329a6c960479b0faa8ca0a72d33d",
+    "firebaseMessagingPlugin": true,
+    "firebaseMessagingNative": true,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ]
+  }
+}

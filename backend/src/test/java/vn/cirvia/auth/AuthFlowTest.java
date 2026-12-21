@@ -40,10 +40,7 @@ public class AuthFlowTest {
     public void testCompleteAuthSessionAndRevocationFlow() throws Exception {
         // 1. Register new USER
         RegisterRequest registerReq = new RegisterRequest("newuser@cirvia.vn", "Password123!", "New User");
-        mockMvc.perform(post("/api/v1/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(registerReq)))
-                .andExpect(status().isCreated())
+        vn.cirvia.auth.RegistrationTestSupport.verified(mockMvc, objectMapper, registerReq)
                 .andExpect(jsonPath("$.email").value("newuser@cirvia.vn"))
                 .andExpect(jsonPath("$.role").value("USER"));
 

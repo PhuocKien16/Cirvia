@@ -1,6 +1,7 @@
 package vn.cirvia.auth.controller;
 
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -9,6 +10,7 @@ import vn.cirvia.auth.dto.AuthResponse;
 import vn.cirvia.auth.dto.LoginRequest;
 import vn.cirvia.auth.dto.RegisterRequest;
 import vn.cirvia.auth.service.AuthService;
+import vn.cirvia.auth.registration.*;
 import vn.cirvia.common.security.UserPrincipal;
 import vn.cirvia.users.dto.UserDto;
 
@@ -17,15 +19,26 @@ import vn.cirvia.users.dto.UserDto;
 public class AuthController {
 
     private final AuthService authService;
+    private final RegistrationService registrationService;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, RegistrationService registrationService) {
         this.authService = authService;
+        this.registrationService = registrationService;
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserDto> register(@Valid @RequestBody RegisterRequest request) {
-        UserDto userDto = authService.register(request);
-        return ResponseEntity.status(HttpStatus.CREATED).body(userDto);
+    public ResponseEntity<RegistrationReceipt> register(@Valid @RequestBody RegisterRequest request, HttpServletRequest http) {
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(registrationService.register(request, http.getRemoteAddr()));
+    }
+
+    @PostMapping("/register/verify")
+    public UserDto verify(@Valid @RequestBody VerifyRegistrationRequest request) {
+        return registrationService.verify(request.registrationId(), request.otp());
+    }
+
+    @PostMapping("/register/resend-otp")
+    public RegistrationReceipt resend(@Valid @RequestBody ResendRegistrationRequest request, HttpServletRequest http) {
+        return registrationService.resend(request.registrationId(), http.getRemoteAddr());
     }
 
     @PostMapping("/login")

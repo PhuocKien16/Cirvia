@@ -1,0 +1,20 @@
+{
+  "schema": "cirvia_t32_emulator_20261121_001",
+  "mainDatabaseWrites": 0,
+  "devices": [
+    {
+      "fingerprint": "f9c81e8d6e62",
+      "ownerId": 1,
+      "generation": 1,
+      "enabled": true
+    },
+    {
+      "fingerprint": "eda06a229b0d",
+      "ownerId": 2,
+      "generation": 1,
+      "enabled": true
+    }
+  ],
+  "events": [],
+  "deliveries": []
+}

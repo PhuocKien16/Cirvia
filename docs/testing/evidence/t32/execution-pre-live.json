@@ -1,0 +1,131 @@
+{
+  "checkedAt": "2026-11-21T17:26:37.209801+07:00",
+  "task": "T32",
+  "status": "PARTIAL",
+  "t33Started": false,
+  "backendFullBeforeFinalWireTimePatch": {
+    "tests": 448,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 18
+  },
+  "focusedWithReportPrivacyBeforeFinalWireTimePatch": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "h2PushFinal": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mariadbPushFinal": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mariadbInitialFailure": {
+    "tests": 31,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeMediaHost": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "flutter": {
+    "passed": 751,
+    "skipped": 1,
+    "failed": 0,
+    "fcmMockCases": 16
+  },
+  "flutterAnalyze": {
+    "exitCode": 1,
+    "errors": 0,
+    "warnings": 0,
+    "info": 8
+  },
+  "web": {
+    "testsPassed": 119,
+    "testFiles": 12,
+    "buildExitCode": 0,
+    "largeChunkWarning": true
+  },
+  "androidDebugBuildAttempts": 1,
+  "apkBuild": {
+    "status": "PASS",
+    "exitCode": 0,
+    "stopReason": null,
+    "freeBytesBefore": 5055504384,
+    "freeBytesAfter": 4979007488,
+    "elapsedSeconds": 90.4,
+    "command": [
+      "build",
+      "apk",
+      "--debug",
+      "--no-pub",
+      "--target-platform",
+      "android-x64",
+      "--dart-define=DATA_MODE=api",
+      "--dart-define=FCM_ENABLED=true",
+      "--dart-define=API_BASE_URL=http://10.0.2.2:8888/api/v1",
+      "-v"
+    ],
+    "stacktrace": "--full-stacktrace --info from Flutter verbose mode"
+  },
+  "apk": {
+    "bytes": 167312547,
+    "sha256": "e7e100227bb9c2c624a845632a23028a6669329a6c960479b0faa8ca0a72d33d",
+    "zipIntegrity": true,
+    "dartOptInMethodPresent": true,
+    "dartBackendStatusMethodPresent": true,
+    "dartOptInTextPresent": true,
+    "nativeChannelPresent": true,
+    "manifestChannelPresent": true,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ]
+  },
+  "androidInstalls": 0,
+  "firebaseLiveSendCalls": 0,
+  "liveAndroidReceipts": 0,
+  "liveFcm": {
+    "friendRequest": "BLOCKED",
+    "postReaction": "BLOCKED",
+    "chatAtoB": "BLOCKED",
+    "chatBtoA": "BLOCKED",
+    "appealAccepted": "BLOCKED",
+    "appealRejected": "BLOCKED"
+  },
+  "blockers": [
+    "No existing service-account file at configured path",
+    "No two online adb devices",
+    "No real device registrations/Android receipts"
+  ],
+  "databaseMain": {
+    "checkedAt": "2026-11-21T17:24:11.945919500+07:00",
+    "databaseWrites": false,
+    "duplicateInstallations": 0,
+    "duplicateTokenHashes": 0,
+    "enabledRegistrations": 0,
+    "latestMigration": "20",
+    "latestMigrationSuccess": true,
+    "pushTableRowCounts": {
+      "push_deliveries": 0,
+      "push_device_tokens": 0,
+      "push_events": 3
+    },
+    "readOnlyCheck": "PASS",
+    "vendorVersion": "5.5.5-10.11.16-MariaDB"
+  },
+  "logsDirectory": ".guard/t32",
+  "logsPublished": false
+}

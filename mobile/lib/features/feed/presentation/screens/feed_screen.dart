@@ -1,6 +1,14 @@
 import 'package:flutter/material.dart';
-import '../../../../shared/theme/app_theme.dart';
+import '../../../notices/presentation/controllers/friend_notification_controller.dart';
+import '../../../notices/presentation/widgets/notification_bell.dart';
+import '../../../../shared/widgets/profile_avatar.dart';
+import '../../../../shared/theme/cirvia_icons.dart';
+import '../../../../shared/theme/community_theme.dart';
+import '../../../../shared/widgets/cirvia_skeleton.dart';
+import '../../../../shared/widgets/cirvia_wordmark.dart';
 import '../../../../shared/widgets/bottom_nav_bar.dart';
+import '../../../stories/presentation/controllers/stories_controller.dart';
+import '../../../stories/presentation/widgets/story_rail.dart';
 import 'package:cirvia_mobile/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:cirvia_mobile/features/posts/domain/models/post_model.dart';
 import 'package:cirvia_mobile/features/posts/presentation/controllers/post_controller.dart';
@@ -9,39 +17,63 @@ import 'package:cirvia_mobile/features/posts/presentation/widgets/post_card_widg
 class FeedScreen extends StatefulWidget {
   final AuthController authController;
   final PostController postController;
+  final FriendNotificationController notificationController;
+  final StoriesController? stories;
 
   const FeedScreen({
     super.key,
     required this.authController,
     required this.postController,
+    required this.notificationController,
+    this.stories,
   });
 
   @override
   State<FeedScreen> createState() => _FeedScreenState();
 }
 
-class _FeedScreenState extends State<FeedScreen> {
+class _FeedScreenState extends State<FeedScreen> with WidgetsBindingObserver {
   int _currentNavIndex = 0;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       widget.postController.loadFeed(refresh: true);
+      widget.stories?.load();
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed &&
+        widget.authController.isAuthenticated &&
+        (ModalRoute.of(context)?.isCurrent ?? false)) {
+      widget.postController.loadFeed(refresh: true);
+      widget.stories?.load();
+    }
   }
 
   void _onNavTap(int index) {
     if (index == 4) {
-      Navigator.of(context).pushNamed('/profile');
+      Navigator.of(context)
+          .pushNamed('/profile', arguments: 'feed-tab')
+          .then((_) {
+        if (mounted && widget.authController.isAuthenticated) {
+          widget.postController.loadFeed(refresh: true);
+        }
+      });
     } else if (index == 1) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tính năng Khám phá đang được phát triển')),
-      );
+      Navigator.of(context).pushNamed('/search');
     } else if (index == 3) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tính năng Tin nhắn đang được phát triển')),
-      );
+      Navigator.of(context).pushNamed('/chat');
     } else {
       setState(() => _currentNavIndex = index);
     }
@@ -52,6 +84,15 @@ class _FeedScreenState extends State<FeedScreen> {
       // Refresh feed when returning from Create Post
       widget.postController.loadFeed(refresh: true);
     });
+  }
+
+  Future<void> _handleLike(PostModel post) async {
+    final success = await widget.postController.toggleLike(post);
+    if (!success && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(widget.postController.errorMessage ??
+              'Không thể cập nhật lượt thích. Vui lòng thử lại.')));
+    }
   }
 
   void _navigateToEditPost(PostModel post) {
@@ -66,16 +107,21 @@ class _FeedScreenState extends State<FeedScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Xác nhận xóa', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-        content: const Text('Bạn có chắc chắn muốn xóa bài viết này không? Hành động này không thể hoàn tác.'),
+        title: const Text('Xác nhận xóa',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        content: const Text(
+            'Bạn có chắc chắn muốn xóa bài viết này không? Hành động này không thể hoàn tác.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Hủy', style: TextStyle(color: AppTheme.textSecondaryColor)),
+            child: Text('Hủy',
+                style: TextStyle(
+                    color: CommunityTheme.of(context).textSecondaryColor)),
           ),
           ElevatedButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFEF4444)),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFEF4444)),
             child: const Text('Xóa', style: TextStyle(color: Colors.white)),
           ),
         ],
@@ -91,7 +137,8 @@ class _FeedScreenState extends State<FeedScreen> {
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Xóa bài viết thất bại: ${widget.postController.errorMessage ?? "Lỗi không xác định"}'),
+            content: Text(
+                'Xóa bài viết thất bại: ${widget.postController.errorMessage ?? "Lỗi không xác định"}'),
             backgroundColor: const Color(0xFFEF4444),
           ),
         );
@@ -100,337 +147,204 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: widget.authController,
+        builder: (context, _) => _build(context),
+      );
+
+  Widget _build(BuildContext context) {
     final user = widget.authController.currentUser;
 
-    return Scaffold(
-      backgroundColor: AppTheme.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: AppTheme.surfaceColor,
-        elevation: 0,
-        automaticallyImplyLeading: false,
-        titleSpacing: 16,
-        title: Row(
-          children: [
-            Container(
-              width: 28,
-              height: 28,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: AppTheme.primaryColor, width: 2.5),
-              ),
-              child: const Center(
-                child: Text(
-                  'C',
-                  style: TextStyle(
-                    color: AppTheme.primaryColor,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 16,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            const Text(
-              'Cirvia',
-              style: TextStyle(
-                color: AppTheme.textPrimaryColor,
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.5,
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          // Notification Bell with red badge dot
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              IconButton(
-                icon: const Icon(Icons.notifications_none_outlined, color: AppTheme.textPrimaryColor, size: 24),
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Tính năng Thông báo đang được phát triển')),
-                  );
-                },
-              ),
-              Positioned(
-                top: 12,
-                right: 12,
-                child: Container(
-                  width: 8,
-                  height: 8,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFEF4444),
-                    shape: BoxShape.circle,
-                  ),
-                ),
-              ),
+    return Theme(
+        data: CommunityTheme.scoped(Theme.of(context)),
+        child: Scaffold(
+          backgroundColor: CommunityTheme.of(context).backgroundColor,
+          appBar: AppBar(
+            centerTitle: false,
+            scrolledUnderElevation: 0,
+            surfaceTintColor: Colors.transparent,
+            backgroundColor: CommunityTheme.of(context).surfaceColor,
+            elevation: 0,
+            automaticallyImplyLeading: false,
+            titleSpacing: 16,
+            title: const CirviaWordmark(),
+            actions: [
+              Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: NotificationBell(
+                      controller: widget.notificationController,
+                      foregroundColor:
+                          CommunityTheme.of(context).textPrimaryColor)),
             ],
           ),
-          IconButton(
-            icon: const Icon(Icons.chat_bubble_outline, color: AppTheme.textPrimaryColor, size: 22),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Tính năng Tin nhắn đang được phát triển')),
-              );
+          bottomNavigationBar: BottomNavBar(
+            currentIndex: _currentNavIndex,
+            onTap: _onNavTap,
+            onCreateTap: _navigateToCreatePost,
+          ),
+          body: RefreshIndicator(
+            color: CommunityTheme.of(context).primaryColor,
+            onRefresh: () async {
+              await Future.wait([
+                widget.postController.loadFeed(refresh: true),
+                widget.notificationController.loadCount(),
+                if (widget.stories != null) widget.stories!.load(),
+              ]);
             },
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16, left: 4),
-            child: GestureDetector(
-              onTap: () => Navigator.of(context).pushNamed('/profile'),
-              child: CircleAvatar(
-                radius: 17,
-                backgroundColor: AppTheme.mintBackground,
-                child: Text(
-                  (user?.displayName.isNotEmpty ?? false)
-                      ? user!.displayName[0].toUpperCase()
-                      : 'U',
-                  style: const TextStyle(
-                    color: AppTheme.primaryColor,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: BottomNavBar(
-        currentIndex: _currentNavIndex,
-        onTap: _onNavTap,
-        onCreateTap: _navigateToCreatePost,
-      ),
-      body: RefreshIndicator(
-        color: AppTheme.primaryColor,
-        onRefresh: () => widget.postController.loadFeed(refresh: true),
-        child: ListenableBuilder(
-          listenable: widget.postController,
-          builder: (context, _) {
-            final posts = widget.postController.posts;
-            final isLoading = widget.postController.isLoading;
-            final errorMessage = widget.postController.errorMessage;
+            child: ListenableBuilder(
+              listenable: widget.postController,
+              builder: (context, _) {
+                final posts = widget.postController.posts;
+                final isLoading = widget.postController.isLoading;
+                final errorMessage = widget.postController.errorMessage;
 
-            return ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              children: [
-                // 1. Community Authors Bar (Real active users from feed)
-                _buildStoriesBar(user?.displayName, posts),
+                return ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  children: [
+                    if (widget.stories != null)
+                      StoryRail(
+                          controller: widget.stories!,
+                          ownName: user?.displayName ?? '',
+                          ownAvatar: user?.avatarId),
 
-                // 2. Quick Create Post Banner
-                _buildQuickCreateBanner(user?.displayName),
+                    // 2. Quick Create Post Banner
+                    _buildQuickCreateBanner(user?.displayName),
 
-                // 3. Error Banner (if any)
-                if (errorMessage != null && posts.isEmpty)
-                  Container(
-                    margin: const EdgeInsets.all(16),
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFEF2F2),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFF87171)),
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.error_outline, color: Color(0xFFB91C1C)),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            'Lỗi kết nối: $errorMessage',
-                            style: const TextStyle(color: Color(0xFFB91C1C), fontSize: 13),
-                          ),
+                    // 3. Error Banner (if any)
+                    if (errorMessage != null && posts.isEmpty)
+                      Container(
+                        margin: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color:
+                              CommunityTheme.of(context).errorBackgroundColor,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                              color:
+                                  CommunityTheme.of(context).errorBorderColor),
                         ),
-                        TextButton(
-                          onPressed: () => widget.postController.loadFeed(refresh: true),
-                          child: const Text('Thử lại', style: TextStyle(color: AppTheme.primaryColor)),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                // 4. Loading indicator or Posts List or Empty State
-                if (isLoading && posts.isEmpty)
-                  _buildLoadingSkeleton()
-                else if (posts.isEmpty && errorMessage == null)
-                  _buildEmptyState()
-                else
-                  ...posts.map(
-                    (post) => PostCardWidget(
-                      post: post,
-                      currentUserId: user?.id,
-                      onEditTap: () => _navigateToEditPost(post),
-                      onDeleteTap: () => _confirmDeletePost(post),
-                      onLikeTap: () => widget.postController.toggleLike(post),
-                      onCommentTap: () {
-                        Navigator.of(context).pushNamed(
-                          '/comments',
-                          arguments: post,
-                        );
-                      },
-                      onPostTap: () {
-                        Navigator.of(context).pushNamed(
-                          '/post-detail',
-                          arguments: post,
-                        ).then((_) {
-                          widget.postController.loadFeed(refresh: true);
-                        });
-                      },
-                    ),
-                  ),
-
-                const SizedBox(height: 16),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _buildStoriesBar(String? userName, List<dynamic> posts) {
-    final seen = <int>{};
-    final distinctAuthors = [];
-    for (final p in posts) {
-      if (!seen.contains(p.authorId)) {
-        seen.add(p.authorId);
-        distinctAuthors.add(p);
-      }
-    }
-
-    return Container(
-      height: 94,
-      margin: const EdgeInsets.symmetric(vertical: 6),
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        children: [
-          // Current User Action
-          GestureDetector(
-            onTap: _navigateToCreatePost,
-            child: Padding(
-              padding: const EdgeInsets.only(right: 14),
-              child: Column(
-                children: [
-                  Stack(
-                    children: [
-                      CircleAvatar(
-                        radius: 27,
-                        backgroundColor: AppTheme.mintBackground,
-                        child: Text(
-                          (userName?.isNotEmpty ?? false) ? userName![0].toUpperCase() : 'U',
-                          style: const TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.bold),
+                        child: Row(
+                          children: [
+                            Icon(Icons.error_outline,
+                                color: CommunityTheme.of(context)
+                                    .destructiveColor),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                'Lỗi kết nối: $errorMessage',
+                                style: TextStyle(
+                                    color: CommunityTheme.of(context)
+                                        .destructiveColor,
+                                    fontSize: 13),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () =>
+                                  widget.postController.loadFeed(refresh: true),
+                              child: Text('Thử lại',
+                                  style: TextStyle(
+                                      color: CommunityTheme.of(context)
+                                          .primaryColor)),
+                            ),
+                          ],
                         ),
                       ),
-                      Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: Container(
-                          padding: const EdgeInsets.all(2),
-                          decoration: const BoxDecoration(
-                            color: AppTheme.primaryColor,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(Icons.add, size: 14, color: Colors.white),
+
+                    // 4. Loading indicator or Posts List or Empty State
+                    if (isLoading && posts.isEmpty)
+                      _buildLoadingSkeleton()
+                    else if (posts.isEmpty && errorMessage == null)
+                      _buildEmptyState()
+                    else
+                      ...posts.map(
+                        (post) => PostCardWidget(
+                          bookmarkController: widget.postController.savedPosts,
+                          post: post,
+                          authController: widget.authController,
+                          currentUserId: user?.id,
+                          onEditTap: () => _navigateToEditPost(post),
+                          onDeleteTap: () => _confirmDeletePost(post),
+                          onLikeTap: () => _handleLike(post),
+                          onCommentTap: () {
+                            Navigator.of(context).pushNamed(
+                              '/post-detail',
+                              arguments: (post: post, showComments: true),
+                            );
+                          },
+                          onPostTap: () {
+                            Navigator.of(context)
+                                .pushNamed(
+                              '/post-detail',
+                              arguments: post,
+                            )
+                                .then((_) {
+                              widget.postController.loadFeed(refresh: true);
+                            });
+                          },
                         ),
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  const Text(
-                    'Tạo bài viết',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.textPrimaryColor),
-                  ),
-                ],
-              ),
+
+                    const SizedBox(height: 24),
+                  ],
+                );
+              },
             ),
           ),
-          ...distinctAuthors.map(
-            (authorPost) => Padding(
-              padding: const EdgeInsets.only(right: 14),
-              child: Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(2.5),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: AppTheme.primaryColor, width: 2),
-                    ),
-                    child: CircleAvatar(
-                      radius: 24.5,
-                      backgroundColor: const Color(0xFFE2E8F0),
-                      child: Text(
-                        authorPost.authorDisplayName.isNotEmpty ? authorPost.authorDisplayName[0].toUpperCase() : 'U',
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppTheme.textSecondaryColor),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  SizedBox(
-                    width: 58,
-                    child: Text(
-                      authorPost.authorDisplayName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontSize: 12, color: AppTheme.textSecondaryColor),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+        ));
   }
 
   Widget _buildQuickCreateBanner(String? userName) {
+    final colors = CommunityTheme.of(context);
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: AppTheme.surfaceColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.borderColor),
+        color: colors.surfaceColor,
+        border: Border(
+          bottom: BorderSide(color: colors.borderSoftColor, width: 0.8),
+        ),
       ),
       child: Row(
         children: [
-          CircleAvatar(
-            radius: 18,
-            backgroundColor: AppTheme.mintBackground,
-            child: Text(
-              (userName?.isNotEmpty ?? false) ? userName![0].toUpperCase() : 'U',
-              style: const TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.bold),
-            ),
-          ),
+          ProfileAvatar(
+              backgroundColor: colors.primarySoft,
+              foregroundColor: colors.primaryColor,
+              displayName: widget.authController.currentUser?.displayName ?? '',
+              avatarId: widget.authController.currentUser?.avatarId,
+              radius: 20),
           const SizedBox(width: 12),
           Expanded(
             child: GestureDetector(
+              key: const ValueKey('feed-composer'),
               onTap: _navigateToCreatePost,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
                 decoration: BoxDecoration(
-                  color: AppTheme.backgroundColor,
+                  color: colors.elevatedSurfaceColor,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: const Color(0xFFCBD5E1), style: BorderStyle.solid),
                 ),
-                child: const Text(
+                child: Text(
                   'Bạn đang nghĩ gì?',
                   style: TextStyle(
-                    fontSize: 13.5,
-                    color: AppTheme.textSecondaryColor,
+                    fontSize: 14,
+                    color: colors.textSecondaryColor,
                   ),
                 ),
               ),
             ),
           ),
           const SizedBox(width: 8),
-          IconButton(
-            icon: const Icon(Icons.image_outlined, color: AppTheme.primaryColor, size: 24),
-            onPressed: _navigateToCreatePost,
+          Material(
+            color: colors.primaryTint,
+            shape: const CircleBorder(),
+            clipBehavior: Clip.antiAlias,
+            child: IconButton(
+              tooltip: 'Thêm ảnh vào bài viết',
+              icon:
+                  Icon(CirviaIcons.image, color: colors.primaryColor, size: 20),
+              onPressed: _navigateToCreatePost,
+            ),
           ),
         ],
       ),
@@ -442,31 +356,38 @@ class _FeedScreenState extends State<FeedScreen> {
       margin: const EdgeInsets.all(32),
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: AppTheme.surfaceColor,
+        color: CommunityTheme.of(context).surfaceColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.borderColor),
+        border: Border.all(color: CommunityTheme.of(context).borderColor),
       ),
       child: Column(
         children: [
           Container(
             width: 64,
             height: 64,
-            decoration: const BoxDecoration(
-              color: AppTheme.mintBackground,
+            decoration: BoxDecoration(
+              color: CommunityTheme.of(context).primarySoft,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.feed_outlined, size: 32, color: AppTheme.primaryColor),
+            child: Icon(Icons.feed_outlined,
+                size: 32, color: CommunityTheme.of(context).primaryColor),
           ),
           const SizedBox(height: 16),
-          const Text(
+          Text(
             'Chưa có bài viết nào.',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.textPrimaryColor),
+            style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: CommunityTheme.of(context).textPrimaryColor),
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             'Hãy là người đầu tiên chia sẻ khoảnh khắc với cộng đồng Cirvia!',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 13, color: AppTheme.textSecondaryColor, height: 1.4),
+            style: TextStyle(
+                fontSize: 13,
+                color: CommunityTheme.of(context).textSecondaryColor,
+                height: 1.4),
           ),
           const SizedBox(height: 20),
           ElevatedButton.icon(
@@ -480,25 +401,14 @@ class _FeedScreenState extends State<FeedScreen> {
   }
 
   Widget _buildLoadingSkeleton() {
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: List.generate(
-          3,
-          (index) => Container(
-            margin: const EdgeInsets.only(bottom: 16),
-            height: 180,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppTheme.borderColor),
-            ),
-            child: const Center(
-              child: CircularProgressIndicator(color: AppTheme.primaryColor, strokeWidth: 2),
-            ),
-          ),
-        ),
-      ),
+    return const Column(
+      children: [
+        CirviaPostSkeleton(),
+        SizedBox(height: 8),
+        CirviaPostSkeleton(),
+        SizedBox(height: 8),
+        CirviaPostSkeleton(),
+      ],
     );
   }
 }

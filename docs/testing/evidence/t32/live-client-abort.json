@@ -1,0 +1,20 @@
+{
+  "status": "LIVE_NETWORK_PASS",
+  "schema": "cirvia_t32_emulator_20261121_001",
+  "mainDatabaseWrites": 0,
+  "routeTemplate": "/uploads/{filename}",
+  "requestId": "567c9642-4bd2-4303-b597-09dd9af63f13",
+  "normalHttp": 200,
+  "headHttp": 200,
+  "rangeHttp": 206,
+  "anonymousHttp": 404,
+  "mediaBytes": 3147775,
+  "mediaType": "image/png",
+  "cacheControl": "private, no-store, max-age=0, must-revalidate",
+  "cancelMode": "TCP_RST_after_response_headers",
+  "cancelledAfterAtMostBytes": 1024,
+  "healthAfterHttp": 200,
+  "rangeAfterHttp": 206,
+  "androidEmulatorCancellation": false,
+  "tokenAndMediaUrlPrinted": false
+}

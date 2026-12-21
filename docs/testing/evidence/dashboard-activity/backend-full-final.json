@@ -1,0 +1,31 @@
+{
+  "totals": {
+    "tests": 459,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 18
+  },
+  "failedCases": [
+    "vn.cirvia.auth.EmailOtpRegistrationIntegrationTest.simultaneousRegistrationsCreateOnePendingRequest"
+  ],
+  "skippedCases": [
+    "vn.cirvia.auth.PasswordRecoveryMigrationMySqlTest.v11PreservesAllExistingUserAndSessionData",
+    "vn.cirvia.auth.RegistrationMigrationMySqlTest.additiveV10PreservesLegacyAccountsAndFlywayHistory",
+    "vn.cirvia.blocking.UserBlockingIntegrationTest.mysqlV8ForeignKeysUniqueAndNoSelfBlockConstraints",
+    "vn.cirvia.chat.ChatAudioIntegrationTest.expiredReadyAndAlreadyClaimedAttachmentsCannotBeSentAgain",
+    "vn.cirvia.chat.ChatAudioIntegrationTest.v16ChecksRejectFakeDimensionsMissingCodecDurationAndVoiceCaption",
+    "vn.cirvia.chat.ChatAudioIntegrationTest.audioUploadRejectsActualVideoAndMp3TracksEvenInsideMp4Containers",
+    "vn.cirvia.chat.ChatAudioIntegrationTest.invalidDeclarationsCorruptAudioAndMessageShapesNeverCreateVoiceMessages",
+    "vn.cirvia.chat.ChatAudioIntegrationTest.realAudioPersistsAndReplaysOnceWithPrivateRangeReadUnreadAndHistory",
+    "vn.cirvia.chat.ChatRestartPersistenceTest.writeThenCloseAllApplicationPersistenceResources",
+    "vn.cirvia.chat.ChatRestartPersistenceTest.newApplicationContextReadsPersistedHistoryAndSessionAfterRestart",
+    "vn.cirvia.chat.ChatRestIntegrationTest.actualMp4ProbeDecodeUploadAndProtectedPlayback",
+    "vn.cirvia.chat.realtime.ChatWebSocketIntegrationTest.audioUsesRealHttpAndSocketWithPrivateHeadRangeAndIdempotentReconnect",
+    "vn.cirvia.chat.realtime.ChatWebSocketIntegrationTest.imageAndVideoEventsContainOnlyActualProtectedMetadata",
+    "vn.cirvia.friends.FriendRequestIntegrationTest.mysqlMigrationEnforcesCanonicalPairForeignKeysAndChecks",
+    "vn.cirvia.friends.FriendsManagementIntegrationTest.mysqlV6AcceptsRemovedAndPreservesOtherConstraints",
+    "vn.cirvia.posts.AdminContentBrowserBridgeTest.browserDeletionMustOnlyTouchH2",
+    "vn.cirvia.posts.MultipleImagesMigrationMySqlTest.additiveV12PreservesLegacyDataWithoutBackfill",
+    "vn.cirvia.reports.ReportReviewBrowserBridgeTest.actualBrowserReviewOnlyUsesH2AndNeverPunishesTarget"
+  ]
+}

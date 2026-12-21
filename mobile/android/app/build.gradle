@@ -4,6 +4,11 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+// Firebase config is supplied locally by the owner; keep unconfigured builds usable.
+if (file("google-services.json").exists()) {
+    apply plugin: "com.google.gms.google-services"
+}
+
 android {
     namespace = "vn.cirvia.cirvia_mobile"
     compileSdk = 36
@@ -20,6 +25,9 @@ android {
 
     defaultConfig {
         applicationId = "vn.cirvia.cirvia_mobile"
+        if (project.findProperty("task20Benchmark")?.toString() == "true") {
+            applicationIdSuffix = ".benchmark"
+        }
         minSdk = 24
         targetSdk = 35
         versionCode = 1

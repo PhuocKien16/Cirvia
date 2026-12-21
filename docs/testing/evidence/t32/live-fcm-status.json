@@ -1,0 +1,182 @@
+{
+  "checkedAt": "2026-11-21T15:42:58.623496+00:00",
+  "schema": "cirvia_t32_emulator_20261121_001",
+  "gatewayMocked": false,
+  "mainDatabaseWrites": 0,
+  "cases": [
+    {
+      "scenario": "friendRequest",
+      "status": "LIVE_PASS",
+      "eventId": 1,
+      "recipientSerial": "emulator-5556",
+      "appStateAtReceipt": "Home/background",
+      "firebase": {
+        "at": "2026-11-21T20:48:14.324+07:00",
+        "eventId": 1,
+        "kind": "FRIEND",
+        "result": "ACCEPTED"
+      },
+      "android": {
+        "section": "Notification List:",
+        "tag": "cirvia-1",
+        "channel": "cirvia_activity",
+        "importance": 4
+      },
+      "receivedAt": "2026-11-21T13:48:36.922502+00:00",
+      "permissionGranted": true,
+      "observedTapDestination": "Lời mời kết bạn; T32 QA A",
+      "osScreenshot": "friendRequest-os.png",
+      "tapScreenshot": "friendRequest-tap.png",
+      "sourceTrigger": "actual REST by synthetic A/B/Admin; recipient and taps via native Android UI"
+    },
+    {
+      "scenario": "postReaction",
+      "status": "LIVE_PASS",
+      "eventId": 3,
+      "recipientSerial": "emulator-5556",
+      "appStateAtReceipt": "Home/background",
+      "firebase": {
+        "at": "2026-11-21T20:50:03.631+07:00",
+        "eventId": 3,
+        "kind": "POST_REACTION",
+        "result": "ACCEPTED"
+      },
+      "android": {
+        "section": "Notification List:",
+        "tag": "cirvia-3",
+        "channel": "cirvia_activity",
+        "importance": 4
+      },
+      "receivedAt": "2026-11-21T13:50:13.817394+00:00",
+      "permissionGranted": true,
+      "observedTapDestination": "Post #1; Cirvia T32 QA reaction fixture",
+      "osScreenshot": "postReaction-os.png",
+      "tapScreenshot": "postReaction-tap.png",
+      "sourceTrigger": "actual REST by synthetic A/B/Admin; recipient and taps via native Android UI"
+    },
+    {
+      "scenario": "chatAtoB",
+      "status": "LIVE_PASS",
+      "eventId": 4,
+      "recipientSerial": "emulator-5556",
+      "appStateAtReceipt": "Home/background",
+      "firebase": {
+        "at": "2026-11-21T20:51:12.402+07:00",
+        "eventId": 4,
+        "kind": "CHAT",
+        "result": "ACCEPTED"
+      },
+      "android": {
+        "section": "Notification List:",
+        "tag": "cirvia-4",
+        "channel": "cirvia_activity",
+        "importance": 4
+      },
+      "receivedAt": "2026-11-21T13:51:16.240456+00:00",
+      "permissionGranted": true,
+      "observedTapDestination": "Conversation #1; T32 QA A",
+      "osScreenshot": "chatAtoB-os.png",
+      "tapScreenshot": "chatAtoB-tap.png",
+      "sourceTrigger": "actual REST by synthetic A/B/Admin; recipient and taps via native Android UI"
+    },
+    {
+      "scenario": "appealAccepted",
+      "status": "LIVE_PASS",
+      "eventId": 6,
+      "recipientSerial": "emulator-5556",
+      "appStateAtReceipt": "Home/background",
+      "firebase": {
+        "at": "2026-11-21T20:52:45.396+07:00",
+        "eventId": 6,
+        "kind": "CONTENT",
+        "result": "ACCEPTED"
+      },
+      "android": {
+        "section": "Notification List:",
+        "tag": "cirvia-6",
+        "channel": "cirvia_activity",
+        "importance": 4
+      },
+      "receivedAt": "2026-11-21T13:53:17.377368+00:00",
+      "permissionGranted": true,
+      "observedTapDestination": "Decision #1; appeal #1 accepted; post #2 PUBLISHED",
+      "osScreenshot": "appealAccepted-os.png",
+      "tapScreenshot": "appealAccepted-tap.png",
+      "sourceTrigger": "actual REST by synthetic A/B/Admin; recipient and taps via native Android UI"
+    },
+    {
+      "scenario": "appealRejected",
+      "status": "LIVE_PASS",
+      "eventId": 8,
+      "recipientSerial": "emulator-5556",
+      "appStateAtReceipt": "Home/background",
+      "firebase": {
+        "at": "2026-11-21T20:54:18.407+07:00",
+        "eventId": 8,
+        "kind": "CONTENT",
+        "result": "ACCEPTED"
+      },
+      "android": {
+        "section": "Notification List:",
+        "tag": "cirvia-8",
+        "channel": "cirvia_activity",
+        "importance": 4
+      },
+      "receivedAt": "2026-11-21T13:54:46.973404+00:00",
+      "permissionGranted": true,
+      "observedTapDestination": "Decision #3; appeal #2 rejected; post #3 HIDDEN",
+      "osScreenshot": "appealRejected-os.png",
+      "tapScreenshot": "appealRejected-tap.png",
+      "sourceTrigger": "actual REST by synthetic A/B/Admin; recipient and taps via native Android UI"
+    },
+    {
+      "scenario": "chatBtoA",
+      "status": "LIVE_PASS",
+      "eventId": 12,
+      "recipientSerial": "emulator-5554",
+      "appStateAtReceipt": "Home/background",
+      "firebase": {
+        "at": "2026-11-21T22:34:37.382+07:00",
+        "eventId": 12,
+        "kind": "CHAT",
+        "result": "ACCEPTED"
+      },
+      "android": {
+        "section": "Notification List:",
+        "tag": "cirvia-12",
+        "channel": "cirvia_activity",
+        "importance": 4
+      },
+      "receivedAt": "2026-11-21T15:35:08.527513+00:00",
+      "permissionGranted": true,
+      "observedTapDestination": "Conversation #1; T32 QA B",
+      "osScreenshot": "chatBtoA-os.png",
+      "tapScreenshot": "chatBtoA-tap.png",
+      "sourceTrigger": "actual REST by synthetic A/B/Admin; recipient and taps via native Android UI"
+    }
+  ],
+  "twoAvdsInstalled": true,
+  "execution": "Recipients tested sequentially because simultaneous AVDs caused system ANRs/memory pressure",
+  "coldStartB": "BLOCKED: emulator process disappeared after app process termination; no receipt/tap claimed",
+  "secretsExported": false,
+  "coldStartA": {
+    "status": "LIVE_PASS",
+    "eventId": 13,
+    "serial": "emulator-5554",
+    "processTermination": {
+      "at": "2026-11-21T15:36:13.545080+00:00",
+      "serial": "emulator-5554",
+      "method": "Home then am kill (background only)",
+      "processPresentBefore": true,
+      "processAbsentAfter": true,
+      "packageStoppedFlag": false,
+      "sameUidDebugProcessKillFallback": true,
+      "forceStopUsed": false,
+      "userdataWiped": false
+    },
+    "receivedAt": "2026-11-21T15:38:35.485153+00:00",
+    "tap": "Stored session restored; conversation #1 with T32 QA B",
+    "osScreenshot": "coldStartA-os.png",
+    "tapScreenshot": "coldStartA-tap.png"
+  }
+}

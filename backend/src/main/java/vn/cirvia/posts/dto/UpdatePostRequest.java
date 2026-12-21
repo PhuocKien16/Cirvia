@@ -11,6 +11,12 @@ public class UpdatePostRequest {
 
     private String imageUrl;
 
+    @Size(max = 5, message = "Mỗi bài viết tối đa 5 ảnh.")
+    private java.util.List<String> imageUrls;
+
+    public java.util.List<String> getImageUrls() { return imageUrls; }
+    public void setImageUrls(java.util.List<String> value) { imageUrls = value; }
+
     private String locationName;
 
     /**

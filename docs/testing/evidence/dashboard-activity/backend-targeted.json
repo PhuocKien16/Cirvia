@@ -1,0 +1,30 @@
+{
+  "totals": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes": [
+    {
+      "name": "vn.cirvia.auth.PasswordChangeIntegrationTest",
+      "tests": "11",
+      "failures": "0"
+    },
+    {
+      "name": "vn.cirvia.dashboard.DashboardActivityIntegrationTest",
+      "tests": "5",
+      "failures": "0"
+    },
+    {
+      "name": "vn.cirvia.dashboard.DashboardActivityServiceTest",
+      "tests": "4",
+      "failures": "0"
+    },
+    {
+      "name": "vn.cirvia.reports.AdminReportReviewIntegrationTest",
+      "tests": "10",
+      "failures": "0"
+    }
+  ]
+}

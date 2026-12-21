@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/di/service_locator.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../shared/theme/app_theme.dart';
+import '../../../../shared/theme/community_theme.dart';
 import '../../domain/models/report_reason.dart';
 import '../../domain/models/report_target_type.dart';
 
@@ -100,10 +101,11 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
               ),
             ],
           ),
-          backgroundColor: AppTheme.primaryDarkColor,
+          backgroundColor: CommunityTheme.brandDark,
           duration: const Duration(seconds: 4),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
       );
     } catch (e) {
@@ -130,9 +132,9 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
         maxHeight: MediaQuery.of(context).size.height * 0.88,
       ),
       margin: EdgeInsets.only(bottom: bottomInset),
-      decoration: const BoxDecoration(
-        color: AppTheme.surfaceColor,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      decoration: BoxDecoration(
+        color: AppTheme.of(context).surfaceColor,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
       ),
       child: SafeArea(
         top: false,
@@ -155,24 +157,28 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.flag_outlined,
-                    color: AppTheme.primaryColor,
+                    color: CommunityTheme.of(context).primaryColor,
                     size: 24,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: AppTheme.textPrimaryColor,
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.of(context).textPrimaryColor,
+                      ),
                     ),
                   ),
-                  const Spacer(),
                   IconButton(
-                    icon: const Icon(Icons.close, color: AppTheme.textSecondaryColor),
-                    onPressed: _isSubmitting ? null : () => Navigator.of(context).pop(),
+                    icon: Icon(Icons.close,
+                        color: AppTheme.of(context).textSecondaryColor),
+                    onPressed: _isSubmitting
+                        ? null
+                        : () => Navigator.of(context).pop(),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
                   ),
@@ -180,7 +186,7 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
               ),
             ),
 
-            const Divider(height: 1, color: AppTheme.dividerColor),
+            Divider(height: 1, color: AppTheme.of(context).dividerColor),
 
             // Scrollable Content
             Flexible(
@@ -194,9 +200,10 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: AppTheme.backgroundColor,
+                        color: AppTheme.of(context).backgroundColor,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppTheme.borderColor),
+                        border:
+                            Border.all(color: AppTheme.of(context).borderColor),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -204,18 +211,21 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                           Row(
                             children: [
                               Icon(
-                                isPost ? Icons.article_outlined : Icons.chat_bubble_outline,
+                                isPost
+                                    ? Icons.article_outlined
+                                    : Icons.chat_bubble_outline,
                                 size: 16,
-                                color: AppTheme.textSecondaryColor,
+                                color: AppTheme.of(context).textSecondaryColor,
                               ),
                               const SizedBox(width: 6),
                               Expanded(
                                 child: Text(
                                   'Tác giả: ${widget.targetAuthorName}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
-                                    color: AppTheme.textPrimaryColor,
+                                    color:
+                                        AppTheme.of(context).textPrimaryColor,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -228,9 +238,9 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                             const SizedBox(height: 6),
                             Text(
                               widget.targetSnippet!.trim(),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
-                                color: AppTheme.textSecondaryColor,
+                                color: AppTheme.of(context).textSecondaryColor,
                               ),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
@@ -243,20 +253,20 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                     const SizedBox(height: 16),
 
                     // Section Heading
-                    const Text(
+                    Text(
                       'Tại sao bạn muốn báo cáo nội dung này?',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: AppTheme.textPrimaryColor,
+                        color: AppTheme.of(context).textPrimaryColor,
                       ),
                     ),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       'Báo cáo của bạn sẽ được đội ngũ kiểm duyệt xử lý theo Tiêu chuẩn cộng đồng.',
                       style: TextStyle(
                         fontSize: 12,
-                        color: AppTheme.textSecondaryColor,
+                        color: AppTheme.of(context).textSecondaryColor,
                       ),
                     ),
 
@@ -269,24 +279,28 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                         padding: const EdgeInsets.all(12),
                         margin: const EdgeInsets.only(bottom: 12),
                         decoration: BoxDecoration(
-                          color: AppTheme.errorColor.withOpacity(0.08),
+                          color:
+                              AppTheme.of(context).errorColor.withOpacity(0.08),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: AppTheme.errorColor.withOpacity(0.3)),
+                          border: Border.all(
+                              color: AppTheme.of(context)
+                                  .errorColor
+                                  .withOpacity(0.3)),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(
+                            Icon(
                               Icons.error_outline,
-                              color: AppTheme.errorColor,
+                              color: AppTheme.of(context).errorColor,
                               size: 20,
                             ),
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
                                 _errorMessage!,
-                                style: const TextStyle(
-                                  color: AppTheme.errorColor,
+                                style: TextStyle(
+                                  color: AppTheme.of(context).errorColor,
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
                                 ),
@@ -311,10 +325,13 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                               },
                         borderRadius: BorderRadius.circular(10),
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 6),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? AppTheme.primaryColor.withOpacity(0.06)
+                                ? CommunityTheme.of(context)
+                                    .primaryColor
+                                    .withValues(alpha: 0.06)
                                 : Colors.transparent,
                             borderRadius: BorderRadius.circular(10),
                           ),
@@ -323,7 +340,8 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                               Radio<ReportReason>(
                                 value: reason,
                                 groupValue: _selectedReason,
-                                activeColor: AppTheme.primaryColor,
+                                activeColor:
+                                    CommunityTheme.of(context).primaryColor,
                                 onChanged: _isSubmitting
                                     ? null
                                     : (val) {
@@ -340,8 +358,11 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                                   reason.displayName,
                                   style: TextStyle(
                                     fontSize: 14,
-                                    fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                                    color: AppTheme.textPrimaryColor,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w600
+                                        : FontWeight.normal,
+                                    color:
+                                        AppTheme.of(context).textPrimaryColor,
                                   ),
                                 ),
                               ),
@@ -354,12 +375,12 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                     const SizedBox(height: 16),
 
                     // Additional Detail Input
-                    const Text(
+                    Text(
                       'Chi tiết bổ sung (tùy chọn)',
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
-                        color: AppTheme.textPrimaryColor,
+                        color: AppTheme.of(context).textPrimaryColor,
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -370,10 +391,22 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                       maxLength: 1000,
                       style: const TextStyle(fontSize: 14),
                       decoration: InputDecoration(
-                        hintText: 'Cung cấp thêm chi tiết để giúp kiểm duyệt viên hiểu rõ hơn...',
-                        hintStyle: const TextStyle(fontSize: 13, color: AppTheme.textSecondaryColor),
-                        counterText: '${_detailController.text.length} / 1000 ký tự',
-                        counterStyle: const TextStyle(fontSize: 11, color: AppTheme.textSecondaryColor),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(
+                              color: CommunityTheme.of(context).primaryColor,
+                              width: 1.5),
+                        ),
+                        hintText:
+                            'Cung cấp thêm chi tiết để giúp kiểm duyệt viên hiểu rõ hơn...',
+                        hintStyle: TextStyle(
+                            fontSize: 13,
+                            color: AppTheme.of(context).textSecondaryColor),
+                        counterText:
+                            '${_detailController.text.length} / 1000 ký tự',
+                        counterStyle: TextStyle(
+                            fontSize: 11,
+                            color: AppTheme.of(context).textSecondaryColor),
                         contentPadding: const EdgeInsets.all(12),
                       ),
                     ),
@@ -382,7 +415,7 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
               ),
             ),
 
-            const Divider(height: 1, color: AppTheme.dividerColor),
+            Divider(height: 1, color: AppTheme.of(context).dividerColor),
 
             // Actions footer
             Padding(
@@ -391,10 +424,14 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                 children: [
                   Expanded(
                     child: OutlinedButton(
-                      onPressed: _isSubmitting ? null : () => Navigator.of(context).pop(),
+                      onPressed: _isSubmitting
+                          ? null
+                          : () => Navigator.of(context).pop(),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: AppTheme.textSecondaryColor,
-                        side: const BorderSide(color: AppTheme.borderColor),
+                        foregroundColor:
+                            AppTheme.of(context).textSecondaryColor,
+                        side:
+                            BorderSide(color: AppTheme.of(context).borderColor),
                         minimumSize: const Size.fromHeight(48),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(24),
@@ -408,7 +445,7 @@ class _ReportModalBottomSheetState extends State<ReportModalBottomSheet> {
                     child: ElevatedButton(
                       onPressed: _isSubmitting ? null : _handleSubmit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: AppTheme.primaryColor,
+                        backgroundColor: CommunityTheme.brandBlue,
                         foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(48),
                         shape: RoundedRectangleBorder(

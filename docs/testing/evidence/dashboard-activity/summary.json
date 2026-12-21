@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-11-22T02:14:14.325712+07:00",
+  "task": "Dashboard Activity Analytics",
+  "scopeStatus": "DONE",
+  "fullBackendRegression": "FAIL outside Dashboard (authentication concurrency)",
+  "modes": [
+    "DAY",
+    "MONTH",
+    "YEAR"
+  ],
+  "customImplemented": false,
+  "source": "real local database, no mock fallback",
+  "dashboardAndReportWorkflowTests": 19,
+  "targetedIncludingPasswordTests": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "backendFull": {
+    "tests": 459,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 18
+  },
+  "webPassed": 133,
+  "typecheckExit": 0,
+  "buildExit": 0,
+  "largeChunkWarning": true,
+  "liveHttp": "PASS",
+  "liveBrowser": "PASS",
+  "metricDataMutations": 0,
+  "fcmpreserved": true,
+  "t33Started": false
+}

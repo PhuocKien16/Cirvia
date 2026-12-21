@@ -1,0 +1,57 @@
+-- T31.10: additive, authorized by AUTO; apply after verified local backup.
+CREATE TABLE push_device_tokens (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ installation_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ token_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ raw_token VARCHAR(4096) NOT NULL,
+ user_id BIGINT NOT NULL,
+ session_hash CHAR(64) NOT NULL,
+ session_expires_at TIMESTAMP(6) NOT NULL,
+ generation BIGINT NOT NULL DEFAULT 1,
+ enabled BOOLEAN NOT NULL DEFAULT TRUE,
+ registered_at TIMESTAMP(6) NOT NULL,
+ created_at TIMESTAMP(6) NOT NULL,
+ CONSTRAINT uq_push_installation UNIQUE(installation_id),
+ CONSTRAINT uq_push_token_hash UNIQUE(token_hash),
+ CONSTRAINT fk_push_token_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE RESTRICT,
+ CONSTRAINT ck_push_generation CHECK(generation>0),
+ INDEX idx_push_token_owner(user_id,enabled)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE push_events (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ event_key CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+ kind VARCHAR(24) NOT NULL,
+ recipient_id BIGINT NOT NULL,
+ actor_id BIGINT NULL,
+ source_id BIGINT NOT NULL,
+ post_id BIGINT NULL,
+ comment_id BIGINT NULL,
+ conversation_id BIGINT NULL,
+ created_at TIMESTAMP(6) NOT NULL,
+ expanded BOOLEAN NOT NULL DEFAULT FALSE,
+ read_at TIMESTAMP(6) NULL,
+ CONSTRAINT uq_push_event UNIQUE(event_key),
+ CONSTRAINT fk_push_event_recipient FOREIGN KEY(recipient_id) REFERENCES users(id) ON DELETE RESTRICT,
+ CONSTRAINT fk_push_event_actor FOREIGN KEY(actor_id) REFERENCES users(id) ON DELETE RESTRICT,
+ CONSTRAINT ck_push_event_kind CHECK(kind IN ('CHAT','FRIEND','CONTENT','COMMENT','POST_REACTION','COMMENT_REACTION')),
+ CONSTRAINT ck_push_event_self CHECK(actor_id IS NULL OR actor_id<>recipient_id),
+ INDEX idx_push_expand(expanded,id),
+ INDEX idx_push_inbox(recipient_id,kind,created_at,id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE push_deliveries (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ event_id BIGINT NOT NULL,
+ token_id BIGINT NOT NULL,
+ token_generation BIGINT NOT NULL,
+ status VARCHAR(16) NOT NULL DEFAULT 'PENDING',
+ attempts INT NOT NULL DEFAULT 0,
+ next_at TIMESTAMP(6) NOT NULL,
+ lease_until TIMESTAMP(6) NULL,
+ last_code VARCHAR(32) NULL,
+ CONSTRAINT uq_push_delivery UNIQUE(event_id,token_id,token_generation),
+ CONSTRAINT fk_push_delivery_event FOREIGN KEY(event_id) REFERENCES push_events(id) ON DELETE RESTRICT,
+ CONSTRAINT fk_push_delivery_token FOREIGN KEY(token_id) REFERENCES push_device_tokens(id) ON DELETE RESTRICT,
+ CONSTRAINT ck_push_delivery_status CHECK(status IN ('PENDING','SENDING','SENT','DROPPED','DEAD')),
+ CONSTRAINT ck_push_attempts CHECK(attempts>=0 AND attempts<=5),
+ INDEX idx_push_due(status,next_at,lease_until)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

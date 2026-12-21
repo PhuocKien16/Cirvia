@@ -1,0 +1,593 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Cirvia Android FCM integration",
+    "version": "1.0.0",
+    "description": "JWT/session ownership; write-only device tokens. In-app unread remains REST authoritative. Private media and message text never occur in FCM data. Missing Firebase config leaves delivery disabled."
+  },
+  "paths": {
+    "/api/v1/push/status": {
+      "get": {
+        "tags": [
+          "Push"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "private, no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unknown registration fields"
+          },
+          "401": {
+            "description": "Invalid or expired active session"
+          },
+          "403": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Not current owner/recipient or source unavailable"
+          },
+          "409": {
+            "description": "Concurrent token registration; retry"
+          },
+          "503": {
+            "description": "Schema/database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/push/devices/{installation}": {
+      "put": {
+        "tags": [
+          "Push"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "installation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "private, no-store"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unknown registration fields"
+          },
+          "401": {
+            "description": "Invalid or expired active session"
+          },
+          "403": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Not current owner/recipient or source unavailable"
+          },
+          "409": {
+            "description": "Concurrent token registration; retry"
+          },
+          "503": {
+            "description": "Schema/database unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Registration"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Push"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "installation",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "private, no-store"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unknown registration fields"
+          },
+          "401": {
+            "description": "Invalid or expired active session"
+          },
+          "403": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Not current owner/recipient or source unavailable"
+          },
+          "409": {
+            "description": "Concurrent token registration; retry"
+          },
+          "503": {
+            "description": "Schema/database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/push/events/{id}": {
+      "get": {
+        "tags": [
+          "Push"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "private, no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Route"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unknown registration fields"
+          },
+          "401": {
+            "description": "Invalid or expired active session"
+          },
+          "403": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Not current owner/recipient or source unavailable"
+          },
+          "409": {
+            "description": "Concurrent token registration; retry"
+          },
+          "503": {
+            "description": "Schema/database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/activity": {
+      "get": {
+        "tags": [
+          "Push"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "private, no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unknown registration fields"
+          },
+          "401": {
+            "description": "Invalid or expired active session"
+          },
+          "403": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Not current owner/recipient or source unavailable"
+          },
+          "409": {
+            "description": "Concurrent token registration; retry"
+          },
+          "503": {
+            "description": "Schema/database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/activity/unread-count": {
+      "get": {
+        "tags": [
+          "Push"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "private, no-store"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Unread"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unknown registration fields"
+          },
+          "401": {
+            "description": "Invalid or expired active session"
+          },
+          "403": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Not current owner/recipient or source unavailable"
+          },
+          "409": {
+            "description": "Concurrent token registration; retry"
+          },
+          "503": {
+            "description": "Schema/database unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/activity/{id}/read": {
+      "post": {
+        "tags": [
+          "Push"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Success",
+            "headers": {
+              "Cache-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "private, no-store"
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unknown registration fields"
+          },
+          "401": {
+            "description": "Invalid or expired active session"
+          },
+          "403": {
+            "description": "Authentication required"
+          },
+          "404": {
+            "description": "Not current owner/recipient or source unavailable"
+          },
+          "409": {
+            "description": "Concurrent token registration; retry"
+          },
+          "503": {
+            "description": "Schema/database unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Registration": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 4096,
+            "pattern": "^[A-Za-z0-9_:.\\-]+$",
+            "writeOnly": true
+          }
+        }
+      },
+      "Status": {
+        "type": "object",
+        "required": [
+          "schemaReady",
+          "deliveryConfigured"
+        ],
+        "properties": {
+          "schemaReady": {
+            "type": "boolean"
+          },
+          "deliveryConfigured": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Route": {
+        "type": "object",
+        "required": [
+          "kind",
+          "referenceId",
+          "postId",
+          "commentId"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "CHAT",
+              "NOTIFICATIONS",
+              "DECISION",
+              "POST"
+            ]
+          },
+          "referenceId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "postId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "nullable": true
+          },
+          "commentId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "nullable": true
+          }
+        }
+      },
+      "ActivityNotice": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "message",
+          "postId",
+          "commentId",
+          "createdAt",
+          "readAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "COMMENT",
+              "POST_REACTION",
+              "COMMENT_REACTION"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "postId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "commentId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "readAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        }
+      },
+      "Unread": {
+        "type": "object",
+        "required": [
+          "unreadCount"
+        ],
+        "properties": {
+          "unreadCount": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "ActivityPage": {
+        "type": "object",
+        "required": [
+          "content",
+          "totalElements",
+          "totalPages",
+          "number",
+          "size"
+        ],
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityNotice"
+            }
+          },
+          "totalElements": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

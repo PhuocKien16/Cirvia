@@ -1,0 +1,160 @@
+{
+  "checkedAt": "2026-11-21T15:42:58.623496+00:00",
+  "task": "T32",
+  "status": "DONE",
+  "t33Started": false,
+  "backendFullBeforeFinalWireTimePatch": {
+    "tests": 448,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 18
+  },
+  "focusedWithReportPrivacyBeforeFinalWireTimePatch": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "h2PushFinal": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mariadbPushFinal": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "mariadbInitialFailure": {
+    "tests": 31,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "nativeMediaHost": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "flutter": {
+    "passed": 751,
+    "skipped": 1,
+    "failed": 0,
+    "fcmMockCases": 16
+  },
+  "flutterAnalyze": {
+    "exitCode": 1,
+    "errors": 0,
+    "warnings": 0,
+    "info": 8
+  },
+  "web": {
+    "testsPassed": 119,
+    "testFiles": 12,
+    "buildExitCode": 0,
+    "largeChunkWarning": true
+  },
+  "androidDebugBuildAttempts": 1,
+  "apkBuild": {
+    "status": "PASS",
+    "exitCode": 0,
+    "stopReason": null,
+    "freeBytesBefore": 5055504384,
+    "freeBytesAfter": 4979007488,
+    "elapsedSeconds": 90.4,
+    "command": [
+      "build",
+      "apk",
+      "--debug",
+      "--no-pub",
+      "--target-platform",
+      "android-x64",
+      "--dart-define=DATA_MODE=api",
+      "--dart-define=FCM_ENABLED=true",
+      "--dart-define=API_BASE_URL=http://10.0.2.2:8888/api/v1",
+      "-v"
+    ],
+    "stacktrace": "--full-stacktrace --info from Flutter verbose mode"
+  },
+  "apk": {
+    "bytes": 167312547,
+    "sha256": "e7e100227bb9c2c624a845632a23028a6669329a6c960479b0faa8ca0a72d33d",
+    "zipIntegrity": true,
+    "dartOptInMethodPresent": true,
+    "dartBackendStatusMethodPresent": true,
+    "dartOptInTextPresent": true,
+    "nativeChannelPresent": true,
+    "manifestChannelPresent": true,
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ]
+  },
+  "androidInstalls": 2,
+  "firebaseLiveSendCalls": 13,
+  "liveAndroidReceipts": 6,
+  "liveFcm": {
+    "friendRequest": "LIVE_PASS",
+    "postReaction": "LIVE_PASS",
+    "chatAtoB": "LIVE_PASS",
+    "appealAccepted": "LIVE_PASS",
+    "appealRejected": "LIVE_PASS",
+    "chatBtoA": "LIVE_PASS"
+  },
+  "blockers": [],
+  "databaseMain": {
+    "checkedAt": "2026-11-21T22:41:21.659547900+07:00",
+    "databaseWrites": false,
+    "duplicateInstallations": 0,
+    "duplicateTokenHashes": 0,
+    "enabledRegistrations": 0,
+    "latestMigration": "20",
+    "latestMigrationSuccess": true,
+    "pushTableRowCounts": {
+      "push_deliveries": 0,
+      "push_device_tokens": 0,
+      "push_events": 3
+    },
+    "readOnlyCheck": "PASS",
+    "vendorVersion": "5.5.5-10.11.16-MariaDB"
+  },
+  "logsDirectory": [
+    ".guard/t32",
+    ".guard/t32_resume"
+  ],
+  "logsPublished": false,
+  "receiptCountScope": "mandatory event scenarios only",
+  "liveEvidence": "live-fcm-status.json",
+  "credentialsConfiguredAndAuthorized": true,
+  "coldStartA": {
+    "status": "LIVE_PASS",
+    "eventId": 13,
+    "serial": "emulator-5554",
+    "processTermination": {
+      "at": "2026-11-21T15:36:13.545080+00:00",
+      "serial": "emulator-5554",
+      "method": "Home then am kill (background only)",
+      "processPresentBefore": true,
+      "processAbsentAfter": true,
+      "packageStoppedFlag": false,
+      "sameUidDebugProcessKillFallback": true,
+      "forceStopUsed": false,
+      "userdataWiped": false
+    },
+    "receivedAt": "2026-11-21T15:38:35.485153+00:00",
+    "tap": "Stored session restored; conversation #1 with T32 QA B",
+    "osScreenshot": "coldStartA-os.png",
+    "tapScreenshot": "coldStartA-tap.png"
+  },
+  "qaLimits": [
+    "Two AVDs tested sequentially; concurrent system ANRs/memory pressure",
+    "Native logout/switch/multi-device, denied/offline and full media/Story playback not rerun; automated/host evidence only",
+    "MySQL 8 vendor/restart not available; MariaDB fixture is separate",
+    "Flutter analyze has 8 info (exit 1); Vite large-chunk warning; historical skips retained"
+  ],
+  "productionReleaseApproved": false
+}

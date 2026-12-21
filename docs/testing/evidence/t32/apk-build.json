@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "stopReason": null,
+  "freeBytesBefore": 5055504384,
+  "freeBytesAfter": 4979007488,
+  "elapsedSeconds": 90.4,
+  "command": [
+    "build",
+    "apk",
+    "--debug",
+    "--no-pub",
+    "--target-platform",
+    "android-x64",
+    "--dart-define=DATA_MODE=api",
+    "--dart-define=FCM_ENABLED=true",
+    "--dart-define=API_BASE_URL=http://10.0.2.2:8888/api/v1",
+    "-v"
+  ],
+  "stacktrace": "--full-stacktrace --info from Flutter verbose mode"
+}

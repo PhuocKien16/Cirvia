@@ -25,6 +25,28 @@ class UserModel {
 
   bool get isAdmin => role == UserRole.admin;
   bool get isActive => status == UserStatus.active;
+
+  UserModel copyWith({
+    int? id,
+    String? email,
+    String? displayName,
+    String? bio,
+    String? avatarId,
+    UserRole? role,
+    UserStatus? status,
+    DateTime? createdAt,
+  }) {
+    return UserModel(
+      id: id ?? this.id,
+      email: email ?? this.email,
+      displayName: displayName ?? this.displayName,
+      bio: bio ?? this.bio,
+      avatarId: avatarId ?? this.avatarId,
+      role: role ?? this.role,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+    );
+  }
 }
 
 class AuthSessionModel {

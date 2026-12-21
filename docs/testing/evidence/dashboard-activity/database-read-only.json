@@ -1,0 +1,603 @@
+{
+  "databaseWrites": 0,
+  "mocked": false,
+  "vendor": "5.5.5-10.11.16-MariaDB",
+  "timezone": {
+    "sessionTimezone": "SYSTEM",
+    "systemTimezone": "Asia/Bangkok"
+  },
+  "sourceCounts": {
+    "posts": 14,
+    "reports": 3
+  },
+  "reportStates": [
+    {
+      "state": "RESOLVED",
+      "total": 3,
+      "missingReviewTime": 0
+    }
+  ],
+  "postIndexes": [
+    {
+      "name": "PRIMARY",
+      "column": "id"
+    },
+    {
+      "name": "idx_posts_author",
+      "column": "author_id"
+    },
+    {
+      "name": "idx_posts_created_at",
+      "column": "created_at"
+    }
+  ],
+  "reportIndexes": [
+    {
+      "name": "PRIMARY",
+      "column": "id"
+    },
+    {
+      "name": "uq_report_reporter_post_state",
+      "column": "reporter_id"
+    },
+    {
+      "name": "uq_report_reporter_post_state",
+      "column": "post_id"
+    },
+    {
+      "name": "uq_report_reporter_post_state",
+      "column": "state"
+    },
+    {
+      "name": "uq_report_reporter_comment_state",
+      "column": "reporter_id"
+    },
+    {
+      "name": "uq_report_reporter_comment_state",
+      "column": "comment_id"
+    },
+    {
+      "name": "uq_report_reporter_comment_state",
+      "column": "state"
+    },
+    {
+      "name": "fk_reports_reviewer",
+      "column": "reviewed_by"
+    },
+    {
+      "name": "idx_reports_reporter",
+      "column": "reporter_id"
+    },
+    {
+      "name": "idx_reports_post",
+      "column": "post_id"
+    },
+    {
+      "name": "idx_reports_comment",
+      "column": "comment_id"
+    },
+    {
+      "name": "idx_reports_state",
+      "column": "state"
+    },
+    {
+      "name": "idx_reports_created",
+      "column": "created_at"
+    }
+  ],
+  "checks": [
+    {
+      "elapsedMs": 149,
+      "mode": "DAY",
+      "status": "READ_ONLY_SQL_PASS",
+      "response": {
+        "mode": "DAY",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "startInclusive": "2026-11-21T17:00:00Z",
+        "endExclusive": "2026-11-22T17:00:00Z",
+        "granularity": "HOUR",
+        "resolvedReportsComplete": true,
+        "unbucketedResolvedReports": 0,
+        "buckets": [
+          {
+            "start": "2026-11-21T17:00:00Z",
+            "label": "00:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-21T18:00:00Z",
+            "label": "01:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-21T19:00:00Z",
+            "label": "02:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-21T20:00:00Z",
+            "label": "03:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-21T21:00:00Z",
+            "label": "04:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-21T22:00:00Z",
+            "label": "05:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-21T23:00:00Z",
+            "label": "06:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T00:00:00Z",
+            "label": "07:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T01:00:00Z",
+            "label": "08:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T02:00:00Z",
+            "label": "09:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T03:00:00Z",
+            "label": "10:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T04:00:00Z",
+            "label": "11:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T05:00:00Z",
+            "label": "12:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T06:00:00Z",
+            "label": "13:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T07:00:00Z",
+            "label": "14:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T08:00:00Z",
+            "label": "15:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T09:00:00Z",
+            "label": "16:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T10:00:00Z",
+            "label": "17:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T11:00:00Z",
+            "label": "18:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T12:00:00Z",
+            "label": "19:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T13:00:00Z",
+            "label": "20:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T14:00:00Z",
+            "label": "21:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T15:00:00Z",
+            "label": "22:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T16:00:00Z",
+            "label": "23:00",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          }
+        ]
+      },
+      "period": "2026-11-22"
+    },
+    {
+      "elapsedMs": 9,
+      "mode": "MONTH",
+      "status": "READ_ONLY_SQL_PASS",
+      "response": {
+        "mode": "MONTH",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "startInclusive": "2026-10-31T17:00:00Z",
+        "endExclusive": "2026-11-30T17:00:00Z",
+        "granularity": "DAY",
+        "resolvedReportsComplete": true,
+        "unbucketedResolvedReports": 0,
+        "buckets": [
+          {
+            "start": "2026-10-31T17:00:00Z",
+            "label": "01/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-01T17:00:00Z",
+            "label": "02/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-02T17:00:00Z",
+            "label": "03/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-03T17:00:00Z",
+            "label": "04/11",
+            "newPosts": 1,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-04T17:00:00Z",
+            "label": "05/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-05T17:00:00Z",
+            "label": "06/11",
+            "newPosts": 2,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-06T17:00:00Z",
+            "label": "07/11",
+            "newPosts": 1,
+            "newReports": 1,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-07T17:00:00Z",
+            "label": "08/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-08T17:00:00Z",
+            "label": "09/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-09T17:00:00Z",
+            "label": "10/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-10T17:00:00Z",
+            "label": "11/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-11T17:00:00Z",
+            "label": "12/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-12T17:00:00Z",
+            "label": "13/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-13T17:00:00Z",
+            "label": "14/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-14T17:00:00Z",
+            "label": "15/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-15T17:00:00Z",
+            "label": "16/11",
+            "newPosts": 1,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-16T17:00:00Z",
+            "label": "17/11",
+            "newPosts": 3,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-17T17:00:00Z",
+            "label": "18/11",
+            "newPosts": 4,
+            "newReports": 1,
+            "resolvedReports": 2
+          },
+          {
+            "start": "2026-11-18T17:00:00Z",
+            "label": "19/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-19T17:00:00Z",
+            "label": "20/11",
+            "newPosts": 1,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-20T17:00:00Z",
+            "label": "21/11",
+            "newPosts": 1,
+            "newReports": 1,
+            "resolvedReports": 1
+          },
+          {
+            "start": "2026-11-21T17:00:00Z",
+            "label": "22/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-22T17:00:00Z",
+            "label": "23/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-23T17:00:00Z",
+            "label": "24/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-24T17:00:00Z",
+            "label": "25/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-25T17:00:00Z",
+            "label": "26/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-26T17:00:00Z",
+            "label": "27/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-27T17:00:00Z",
+            "label": "28/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-28T17:00:00Z",
+            "label": "29/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-11-29T17:00:00Z",
+            "label": "30/11",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          }
+        ]
+      },
+      "period": "2026-11"
+    },
+    {
+      "elapsedMs": 11,
+      "mode": "YEAR",
+      "status": "READ_ONLY_SQL_PASS",
+      "response": {
+        "mode": "YEAR",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "startInclusive": "2025-12-31T17:00:00Z",
+        "endExclusive": "2026-12-31T17:00:00Z",
+        "granularity": "MONTH",
+        "resolvedReportsComplete": true,
+        "unbucketedResolvedReports": 0,
+        "buckets": [
+          {
+            "start": "2025-12-31T17:00:00Z",
+            "label": "01/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-01-31T17:00:00Z",
+            "label": "02/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-02-28T17:00:00Z",
+            "label": "03/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-03-31T17:00:00Z",
+            "label": "04/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-04-30T17:00:00Z",
+            "label": "05/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-05-31T17:00:00Z",
+            "label": "06/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-06-30T17:00:00Z",
+            "label": "07/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-07-31T17:00:00Z",
+            "label": "08/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-08-31T17:00:00Z",
+            "label": "09/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-09-30T17:00:00Z",
+            "label": "10/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          },
+          {
+            "start": "2026-10-31T17:00:00Z",
+            "label": "11/2026",
+            "newPosts": 14,
+            "newReports": 3,
+            "resolvedReports": 3
+          },
+          {
+            "start": "2026-11-30T17:00:00Z",
+            "label": "12/2026",
+            "newPosts": 0,
+            "newReports": 0,
+            "resolvedReports": 0
+          }
+        ]
+      },
+      "period": "2026"
+    }
+  ]
+}

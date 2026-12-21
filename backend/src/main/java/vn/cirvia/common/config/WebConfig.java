@@ -6,11 +6,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 
@@ -19,17 +16,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Value("${app.cors.allowed-origins:http://localhost:5173}")
     private String allowedOrigins;
-
-    @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        Path uploadDir = Paths.get("uploads").toAbsolutePath().normalize();
-        String uploadUri = uploadDir.toUri().toString();
-        if (!uploadUri.endsWith("/")) {
-            uploadUri += "/";
-        }
-        registry.addResourceHandler("/uploads/**")
-                .addResourceLocations(uploadUri);
-    }
+    // /uploads is served by MediaReadController, after reference visibility checks.
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
@@ -43,6 +30,18 @@ public class WebConfig implements WebMvcConfigurer {
         configuration.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        // Private Chat media only. Preserve the existing origins and all legacy endpoint CORS policies.
+        CorsConfiguration chat = new CorsConfiguration(configuration);
+        chat.setAllowedMethods(Arrays.asList("GET", "HEAD", "POST", "PUT", "PATCH", "OPTIONS"));
+        chat.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "X-Requested-With", "Accept", "Origin",
+                "Range", "If-Range", "Content-Length", "X-Content-SHA256"));
+        chat.setExposedHeaders(Arrays.asList("Accept-Ranges", "Content-Range", "Content-Length", "Content-Disposition"));
+        source.registerCorsConfiguration("/api/v1/conversations/**", chat);
+        CorsConfiguration media = new CorsConfiguration(configuration);
+        media.setAllowedMethods(Arrays.asList("GET", "HEAD", "OPTIONS"));
+        media.setAllowedHeaders(Arrays.asList("Authorization", "Accept", "Origin", "Range", "If-Range", "If-None-Match", "If-Modified-Since"));
+        media.setExposedHeaders(Arrays.asList("Accept-Ranges", "Content-Range", "Content-Length"));
+        source.registerCorsConfiguration("/uploads/**", media);
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }

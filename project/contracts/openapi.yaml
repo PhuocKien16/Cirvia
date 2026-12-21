@@ -2,8 +2,395 @@ openapi: 3.0.3
 info:
   title: Cirvia Core API
   version: 0.2.0
-  description: Cirvia Core API with Health, Auth, Posts, Likes, Comments, and Media Upload.
+  description: Cirvia Core API with Health, Auth, Posts, Likes, Comments, Media, Profiles, User Search, Friend Requests, and private Chat REST.
 paths:
+  /api/v1/push/status:
+    $ref: "./push.openapi.json#/paths/~1api~1v1~1push~1status"
+  /api/v1/push/devices/{installation}:
+    $ref: "./push.openapi.json#/paths/~1api~1v1~1push~1devices~1{installation}"
+  /api/v1/push/events/{id}:
+    $ref: "./push.openapi.json#/paths/~1api~1v1~1push~1events~1{id}"
+  /api/v1/notifications/activity:
+    $ref: "./push.openapi.json#/paths/~1api~1v1~1notifications~1activity"
+  /api/v1/notifications/activity/unread-count:
+    $ref: "./push.openapi.json#/paths/~1api~1v1~1notifications~1activity~1unread-count"
+  /api/v1/notifications/activity/{id}/read:
+    $ref: "./push.openapi.json#/paths/~1api~1v1~1notifications~1activity~1{id}~1read"
+  /api/v1/admin/posts/{id}/enforcement:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1admin~1posts~1{id}~1enforcement"
+  /api/v1/admin/posts/{id}/enforcement/history:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1admin~1posts~1{id}~1enforcement~1history"
+  /api/v1/admin/posts/{postId}/comments/{id}/enforcement:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1admin~1posts~1{postId}~1comments~1{id}~1enforcement"
+  /api/v1/admin/posts/{postId}/comments/{id}/enforcement/history:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1admin~1posts~1{postId}~1comments~1{id}~1enforcement~1history"
+  /api/v1/me/enforcement-decisions:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1me~1enforcement-decisions"
+  /api/v1/me/enforcement-decisions/{id}:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1me~1enforcement-decisions~1{id}"
+  /api/v1/me/appeals:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1me~1appeals"
+  /api/v1/me/appeals/{id}:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1me~1appeals~1{id}"
+  /api/v1/admin/appeals:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1admin~1appeals"
+  /api/v1/admin/appeals/{id}:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1admin~1appeals~1{id}"
+  /api/v1/enforcement-decisions/{id}/appeals:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1enforcement-decisions~1{id}~1appeals"
+  /api/v1/admin/appeals/{id}/review:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1admin~1appeals~1{id}~1review"
+  /api/v1/notifications/content:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1notifications~1content"
+  /api/v1/notifications/content/{id}/read:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1notifications~1content~1{id}~1read"
+  /api/v1/notifications/content/unread-count:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1notifications~1content~1unread-count"
+  /api/v1/admin/enforcement/status:
+    $ref: "./enforcement.openapi.json#/paths/~1api~1v1~1admin~1enforcement~1status"
+  /api/v1/admin/moderation/jobs:
+    $ref: './moderation.openapi.json#/paths/~1api~1v1~1admin~1moderation~1jobs'
+  /api/v1/admin/moderation/test-lab:
+    $ref: './moderation.openapi.json#/paths/~1api~1v1~1admin~1moderation~1test-lab'
+  /api/v1/admin/moderation/jobs/{id}/retry:
+    $ref: './moderation.openapi.json#/paths/~1api~1v1~1admin~1moderation~1jobs~1{id}~1retry'
+  /api/v1/admin/moderation/jobs/{id}/requests:
+    $ref: './moderation.openapi.json#/paths/~1api~1v1~1admin~1moderation~1jobs~1{id}~1requests'
+  /api/v1/conversations/{id}/story-replies:
+    $ref: './chat.openapi.json#/paths/~1api~1v1~1conversations~1{id}~1story-replies'
+  /api/v1/stories/uploads:
+    $ref: './stories.openapi.json#/paths/~1api~1v1~1stories~1uploads'
+  /api/v1/stories/uploads/{id}/content:
+    $ref: './stories.openapi.json#/paths/~1api~1v1~1stories~1uploads~1{id}~1content'
+  /api/v1/stories/uploads/{id}:
+    $ref: './stories.openapi.json#/paths/~1api~1v1~1stories~1uploads~1{id}'
+  /api/v1/stories:
+    $ref: './stories.openapi.json#/paths/~1api~1v1~1stories'
+  /api/v1/stories/feed:
+    $ref: './stories.openapi.json#/paths/~1api~1v1~1stories~1feed'
+  /api/v1/stories/{id}:
+    $ref: './stories.openapi.json#/paths/~1api~1v1~1stories~1{id}'
+  /api/v1/stories/{id}/views:
+    $ref: './stories.openapi.json#/paths/~1api~1v1~1stories~1{id}~1views'
+  /api/v1/stories/{id}/replies:
+    $ref: './stories.openapi.json#/paths/~1api~1v1~1stories~1{id}~1replies'
+  /api/v1/stories/{id}/content:
+    $ref: './stories.openapi.json#/paths/~1api~1v1~1stories~1{id}~1content'
+  /api/v1/posts/{postId}/reactions/users:
+    $ref: './reactions.openapi.json#/paths/~1api~1v1~1posts~1{postId}~1reactions~1users'
+  /api/v1/posts/{postId}/comments/{commentId}/reactions/users:
+    $ref: './reactions.openapi.json#/paths/~1api~1v1~1posts~1{postId}~1comments~1{commentId}~1reactions~1users'
+  /api/v1/posts/{postId}/reaction:
+    $ref: './reactions.openapi.json#/paths/~1api~1v1~1posts~1{postId}~1reaction'
+  /api/v1/posts/{postId}/reactions:
+    $ref: './reactions.openapi.json#/paths/~1api~1v1~1posts~1{postId}~1reactions'
+  /api/v1/posts/{postId}/comments/{commentId}/reaction:
+    $ref: './reactions.openapi.json#/paths/~1api~1v1~1posts~1{postId}~1comments~1{commentId}~1reaction'
+  /api/v1/posts/{postId}/comments/{commentId}/reactions:
+    $ref: './reactions.openapi.json#/paths/~1api~1v1~1posts~1{postId}~1comments~1{commentId}~1reactions'
+  /api/v1/conversations:
+    $ref: './chat.openapi.json#/paths/~1api~1v1~1conversations'
+  /api/v1/conversations/{id}:
+    $ref: './chat.openapi.json#/paths/~1api~1v1~1conversations~1{id}'
+  /api/v1/conversations/{id}/shared-posts:
+    $ref: ./chat.openapi.json#/paths/~1api~1v1~1conversations~1{id}~1shared-posts
+  /api/v1/conversations/{id}/messages:
+    $ref: './chat.openapi.json#/paths/~1api~1v1~1conversations~1{id}~1messages'
+  /api/v1/conversations/{id}/read:
+    $ref: './chat.openapi.json#/paths/~1api~1v1~1conversations~1{id}~1read'
+  /api/v1/conversations/{id}/attachments:
+    $ref: './chat.openapi.json#/paths/~1api~1v1~1conversations~1{id}~1attachments'
+  /api/v1/conversations/{id}/attachments/{attachmentId}:
+    $ref: './chat.openapi.json#/paths/~1api~1v1~1conversations~1{id}~1attachments~1{attachmentId}'
+  /api/v1/conversations/{id}/attachments/{attachmentId}/content:
+    $ref: './chat.openapi.json#/paths/~1api~1v1~1conversations~1{id}~1attachments~1{attachmentId}~1content'
+  /api/v1/admin/moderation/status:
+    get:
+      summary: ADMIN runtime AI configuration and durable storage readiness
+      description: Bound Spring configuration only; no live OpenAI probe, secret, token or upstream error body. Observe-only.
+      security: [{bearerAuth: []}]
+      responses:
+        '200':
+          description: Runtime booleans and verified storage state
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ModerationStatus'}
+        '403': {description: Invalid session or non-ADMIN}
+  /api/v1/admin/moderation/analyses:
+    get:
+      summary: ADMIN durable analysis history with server filtering and pagination
+      description: 'Current view selects latest attempt per non-SUPERSEDED job. History includes all persisted attempts. No fake ALLOW for queued/failed scans. Content text is supplied only when the source exists, is not deleted and matches the stored fingerprint. Search covers exact source ID, provider request ID or reason-code substring; not full-text content search. Numeric Risk Score remains null until ranking configuration is supplied.'
+      security: [{bearerAuth: []}]
+      parameters: &moderationFilters
+        - {name: page, in: query, schema: {type: integer, minimum: 0, maximum: 1000000, default: 0}}
+        - {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 50, default: 10}}
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: targetType, in: query, schema: {type: string, enum: [POST, COMMENT]}}
+        - {name: analysisStatus, in: query, schema: {type: string, enum: [COMPLETED, FAILED, UNAVAILABLE]}}
+        - {name: priorityLevel, in: query, schema: {type: string, enum: [LOW, MEDIUM, HIGH]}}
+        - {name: recommendedAction, in: query, schema: {type: string, enum: [ALLOW, WARNING, REVIEW]}}
+        - {name: flagged, in: query, description: Null failed/unavailable flags do not match false, schema: {type: boolean}}
+        - {name: category, in: query, description: Exact supported category whose flag is true, schema: {type: string, enum: [harassment, harassment/threatening, hate, hate/threatening, illicit, illicit/violent, self-harm, self-harm/instructions, self-harm/intent, sexual, sexual/minors, violence, violence/graphic]}}
+        - {name: model, in: query, description: Exact returned or configured model, schema: {type: string, maxLength: 200, pattern: '^[A-Za-z0-9._:-]+$'}}
+        - {name: view, in: query, schema: {type: string, enum: [current, history], default: current}}
+        - {name: order, in: query, schema: {type: string, enum: [PRIORITY_DESC, EVALUATED_AT_DESC], default: PRIORITY_DESC}}
+        - {name: from, in: query, description: Inclusive evaluatedAt lower bound with UTC offset; must precede to, schema: {type: string, format: date-time}}
+        - {name: to, in: query, description: Exclusive evaluatedAt upper bound with UTC offset, schema: {type: string, format: date-time}}
+      responses:
+        '200':
+          description: Real database page; empty content with totalElements zero is valid
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ModerationPage'}
+        '400': {description: Invalid ID/filter/order/pagination/date range}
+        '403': {description: Invalid session or non-ADMIN}
+        '503': {description: Safe code SCHEMA_MISSING or DATABASE_UNAVAILABLE or MODERATION_READ_FAILED}
+  /api/v1/admin/moderation/analyses/{id}:
+    get:
+      summary: ADMIN persisted analysis detail and current authorized source context
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, format: int64, minimum: 1}}
+      responses:
+        '200':
+          description: Stored flags/scores and policy outcome; stale or deleted source text is null
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ModerationDetail'}
+        '400': {description: Invalid analysis ID}
+        '403': {description: Invalid session or non-ADMIN}
+        '404': {description: Analysis not found}
+        '503': {description: Safe storage/read error}
+  /api/v1/admin/moderation/statistics:
+    get:
+      summary: ADMIN aggregates over the full filtered database result
+      description: Same current/history and filtering semantics as analyses; page/size are validated but never restrict aggregates. No trends or calibration metrics are inferred.
+      security: [{bearerAuth: []}]
+      parameters: *moderationFilters
+      responses:
+        '200':
+          description: Full-result counts computed in the database
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ModerationStatistics'}
+        '400': {description: Invalid filter}
+        '403': {description: Invalid session or non-ADMIN}
+        '503': {description: Safe storage/read error}
+  /api/v1/admin/reports/{id}:
+    get:
+      summary: ADMIN report detail with real target context
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, format: int64, minimum: 1}}
+      responses:
+        '200':
+          description: Existing report fields and authorized target context; targetText is null if unavailable/deleted
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminReportDetailDto'}
+        '400': {description: Invalid report ID}
+        '403': {description: Invalid session or non-ADMIN}
+        '404': {description: Report not found}
+  /api/v1/admin/reports/{id}/review:
+    patch:
+      summary: ADMIN review of a report, independently of content moderation
+      description: 'Approved T24 policy: PENDING to REVIEWED/DISMISSED; REVIEWED to RESOLVED/DISMISSED. Terminal states cannot reopen. Locks report, compares expectedState; reviewer and time are server-derived. Updates only report state/latest audit fields. No delete/hide/ban side effects; no full audit history. Existing reporter-target-state uniqueness is preserved.'
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer, format: int64, minimum: 1}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [expectedState, state]
+              properties:
+                expectedState: {$ref: '#/components/schemas/ReportState'}
+                state: {type: string, enum: [REVIEWED, RESOLVED, DISMISSED]}
+                resolutionNote: {type: string, maxLength: 1000, nullable: true, description: Omitted/null preserves existing note; blank clears it}
+      responses:
+        '200':
+          description: Confirmed persisted report and target context
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminReportDetailDto'}
+        '400': {description: Invalid/missing input or unsupported lifecycle transition}
+        '403': {description: Invalid session or non-ADMIN}
+        '404': {description: Report not found}
+        '409': {description: Stale expectedState or existing reporter-target-state conflict; original data remains intact}
+  /api/v1/admin/posts:
+    get:
+      summary: ADMIN content list across all visibility states, with server paging and literal substring search
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: page, in: query, schema: {type: integer, minimum: 0, default: 0}}
+        - {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 10}}
+        - {name: q, in: query, description: Text or author display name; percent/underscore are literal, schema: {type: string, maxLength: 120}}
+        - {name: visibility, in: query, schema: {type: string, enum: [PUBLISHED, HIDDEN, DELETED]}}
+      responses:
+        '200':
+          description: Complete server metadata for this page, ordered createdAt DESC then id DESC
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PostPage'}
+        '400': {description: Invalid parameters}
+        '403': {description: Invalid session or non-ADMIN}
+  /api/v1/admin/posts/{id}:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: integer, format: int64, minimum: 1}}
+    get:
+      summary: ADMIN post detail, including hidden/deleted posts and ordered D6A or legacy media
+      security: [{bearerAuth: []}]
+      responses:
+        '200':
+          description: Existing safe post DTO
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PostResponseDto'}
+        '400': {description: Invalid ID}
+        '403': {description: Invalid session or non-ADMIN}
+        '404': {description: Post not found}
+    delete:
+      summary: ADMIN soft-delete a post (idempotent)
+      description: Sets DELETED/deletedAt without physical deletion. T31.9 active HIDE/hold requires the enforcement workflow and returns 409 here; untracked content retains the T23 soft-delete behavior.
+      security: [{bearerAuth: []}]
+      responses:
+        '204': {description: Confirmed deleted state, including already-deleted target}
+        '400': {description: Invalid ID}
+        '403': {description: Invalid session or non-ADMIN}
+        '404': {description: Post not found}
+        '409': {description: Active moderation hold; use the enforcement and appeal workflow}
+  /api/v1/admin/comments:
+    get:
+      summary: ADMIN global comments and replies with server paging and search
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: page, in: query, schema: {type: integer, minimum: 0, default: 0}}
+        - {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 10}}
+        - {name: q, in: query, description: Literal substring of text or author display name, schema: {type: string, maxLength: 120}}
+        - {name: visibility, in: query, schema: {type: string, enum: [PUBLISHED, HIDDEN, DELETED]}}
+        - {name: postId, in: query, schema: {type: integer, format: int64, minimum: 1}}
+      responses:
+        '200':
+          description: Ordered createdAt DESC then id DESC; includes real post/parent references
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/AdminCommentPage'}
+        '400': {description: Invalid parameters}
+        '403': {description: Invalid session or non-ADMIN}
+  /api/v1/admin/posts/{postId}/comments/{commentId}:
+    delete:
+      summary: ADMIN soft-delete a comment and published direct replies (idempotent)
+      description: Approved T23 policy. Verifies post ownership of the comment before any change; never physically deletes data or unrelated comments.
+      security: [{bearerAuth: []}]
+      parameters:
+        - {name: postId, in: path, required: true, schema: {type: integer, format: int64, minimum: 1}}
+        - {name: commentId, in: path, required: true, schema: {type: integer, format: int64, minimum: 1}}
+      responses:
+        '204': {description: Confirmed deleted state, including already-deleted target}
+        '400': {description: Invalid ID or comment does not belong to post}
+        '403': {description: Invalid session or non-ADMIN}
+        '404': {description: Comment not found}
+        '409': {description: Active moderation hold; use the enforcement and appeal workflow}
+  /api/v1/admin/users:
+    get:
+      summary: List all accounts for ADMIN (complete list, not a paginated page)
+      security: [{bearerAuth: []}]
+      responses:
+        '200':
+          description: All accounts with safe administrative profile fields
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: '#/components/schemas/UserDto'}
+        '403': {description: Missing/invalid session or non-ADMIN}
+  /api/v1/admin/users/{id}/status:
+    patch:
+      summary: Change a USER account status (ADMIN only; self and ADMIN targets protected)
+      description: Approved T22 policy. Both suspend and unlock revoke previous sessions; unlocking never restores an old token. Repeating the current status succeeds without another change. No role/email/password changes.
+      security: [{bearerAuth: []}]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, format: int64, minimum: 1}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: {type: string, enum: [ACTIVE, SUSPENDED]}
+      responses:
+        '200':
+          description: Confirmed account state, safe existing UserDto
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UserDto'}
+        '400': {description: Invalid ID or missing/invalid status}
+        '403': {description: Non-ADMIN, invalid session or protected ADMIN/self target}
+        '404': {description: Account not found}
+  /api/v1/posts/{postId}/save:
+    parameters:
+      - name: postId
+        in: path
+        required: true
+        schema: {type: integer, format: int64, minimum: 1}
+    post:
+      summary: Save an eligible post for the JWT viewer (idempotent)
+      operationId: savePost
+      security: [{bearerAuth: []}]
+      description: Published, non-deleted post from an active author; a block in either direction denies saving. Client userId is never trusted. Duplicate and concurrent saves retain one relation and its original timestamp.
+      responses:
+        '200':
+          description: Confirmed saved state
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/BookmarkStateDto'}
+        '400': {description: Invalid post ID}
+        '401': {description: Missing or invalid JWT}
+        '403': {description: Blocked interaction}
+        '404': {description: Post or active author unavailable}
+    delete:
+      summary: Unsave an eligible post for the JWT viewer (idempotent)
+      operationId: unsavePost
+      security: [{bearerAuth: []}]
+      description: Same eligibility and block checks as saving; absent relation succeeds with isSaved false. Inaccessible references are retained and never exposed.
+      responses:
+        '200':
+          description: Confirmed unsaved state
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/BookmarkStateDto'}
+        '400': {description: Invalid post ID}
+        '401': {description: Missing or invalid JWT}
+        '403': {description: Blocked interaction}
+        '404': {description: Post or active author unavailable}
+  /api/v1/posts/saved:
+    get:
+      summary: Private saved posts of the JWT viewer
+      operationId: getSavedPosts
+      security: [{bearerAuth: []}]
+      description: Database pagination by saved created_at DESC and relation id DESC. Filters publication, deletion, active author and two-way blocks before pagination/count. No other user's saves, saver IDs, author email or public save counter. Literal route takes precedence over /posts/{id}. Feed and detail also deny posts between blocked users.
+      parameters:
+        - name: page
+          in: query
+          schema: {type: integer, default: 0, minimum: 0, maximum: 10000}
+        - name: size
+          in: query
+          schema: {type: integer, default: 10, minimum: 1, maximum: 50}
+      responses:
+        '200':
+          description: Eligible saved posts with isSaved and canSave true
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PublicPostPage'}
+        '400': {description: Invalid pagination}
+        '401': {description: Missing or invalid JWT}
   /api/v1/health:
     get:
       summary: Health check probe
@@ -19,7 +406,7 @@ paths:
 
   /api/v1/auth/register:
     post:
-      summary: Register a new community user
+      summary: Request email OTP registration (no user or JWT before verification)
       operationId: register
       security: []
       requestBody:
@@ -29,12 +416,181 @@ paths:
             schema:
               $ref: '#/components/schemas/RegisterRequest'
       responses:
-        '201':
-          description: User registered successfully
+        '202':
+          description: Generic acknowledgement. Eligible new emails receive an OTP; existing/pending owners receive a notice. No account existence flag or active request ID is disclosed. TTL 300s; resend 60s. SMTP failure returns 503.
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/UserDto'
+                $ref: '#/components/schemas/RegistrationReceipt'
+        '429':
+          description: Email or peer-IP hourly quota exceeded. Retry-After contains seconds.
+        '503':
+          description: Registration disabled, OTP secret missing, or email could not be accepted by SMTP.
+
+  /api/v1/auth/register/verify:
+    post:
+      summary: Verify one six-digit OTP and create an ACTIVE user atomically
+      operationId: verifyRegistration
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [registrationId, otp]
+              properties:
+                registrationId: {type: string, format: uuid}
+                otp: {type: string, pattern: '^[0-9]{6}$'}
+      responses:
+        '200':
+          description: Verified. No JWT issued; continue to Login. Response is the verified owner's private account only.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UserDto'}
+        '400': {description: Invalid, expired or already consumed request/code}
+        '429': {description: Five failed attempts reached; request a new code after cooldown}
+        '503': {description: Registration unavailable}
+
+  /api/v1/auth/register/resend-otp:
+    post:
+      summary: Replace the pending request OTP within server-enforced quotas
+      operationId: resendRegistrationOtp
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [registrationId]
+              properties:
+                registrationId: {type: string, format: uuid}
+      responses:
+        '200':
+          description: New OTP accepted by SMTP; old code invalidated; attempts reset; TTL 300s and cooldown 60s restarted.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/RegistrationReceipt'}
+        '400': {description: Unknown or consumed request}
+        '429': {description: Cooldown or email/IP quota; Retry-After contains seconds}
+        '503': {description: Email unavailable; previous successfully sent code remains unchanged}
+
+  /api/v1/auth/password/forgot:
+    post:
+      summary: Accept a neutral email password-recovery request
+      operationId: requestPasswordRecovery
+      security: []
+      description: Same receipt and cooldown for eligible, unknown and inactive emails; only eligible ACTIVE accounts are mailed. 202 means accepted, not sent. A persisted delivery job generates the six-digit OTP in memory, sends it through existing SMTP, and stores only its purpose-bound HMAC. No user or login JWT is created. Five email and twenty peer-IP requests/hour; resend cooldown 60 seconds.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: {type: string, format: email, maxLength: 255}
+      responses:
+        '202':
+          description: Neutral request acceptance; SMTP failure is not represented as delivery success or account existence. Check inbox/spam and retry after cooldown.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PasswordRecoveryReceipt'}
+        '400': {description: Invalid email input}
+        '429': {description: Hourly quota; Retry-After contains seconds}
+        '503': {description: 'Global recovery feature, crypto or SMTP configuration unavailable for all emails'}
+
+  /api/v1/auth/password/forgot/resend:
+    post:
+      summary: Queue another recovery OTP within server cooldown and quotas
+      operationId: resendPasswordRecoveryOtp
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [requestId]
+              properties:
+                requestId: {type: string, format: uuid}
+      responses:
+        '202':
+          description: Request accepted, not proof of sending. Old code remains valid until new code is successfully delivered and committed; failed SMTP preserves the previous code.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PasswordRecoveryReceipt'}
+        '400': {description: Unknown or consumed request}
+        '429': {description: Cooldown or hourly quota; Retry-After contains seconds}
+        '503': {description: Global recovery configuration unavailable}
+
+  /api/v1/auth/password/forgot/verify:
+    post:
+      summary: Consume a recovery OTP and issue a short-lived single-use reset grant
+      operationId: verifyPasswordRecoveryOtp
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [requestId, otp]
+              properties:
+                requestId: {type: string, format: uuid}
+                otp: {type: string, pattern: '^[0-9]{6}$'}
+      responses:
+        '200':
+          description: OTP consumed. Grant expires in 300s, authorizes only password reset, and is not a login JWT. No user identity or plaintext hash is returned.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PasswordResetGrant'}
+        '400': {description: 'Invalid, expired, undelivered, ineligible or consumed code/request; registration OTP is not accepted'}
+        '429': {description: Five incorrect attempts reached}
+        '503': {description: Recovery unavailable}
+
+  /api/v1/auth/password/reset:
+    post:
+      summary: Consume an opaque reset grant and revoke all old sessions atomically
+      operationId: resetPassword
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [resetToken, newPassword]
+              properties:
+                resetToken: {type: string, pattern: '^pr_[A-Za-z0-9_-]{43}$'}
+                newPassword: {$ref: '#/components/schemas/UpdatedPassword'}
+      responses:
+        '204': {description: Password updated; grant and other reset state consumed; every previous user session revoked server-side. Sign in again; no automatic JWT.}
+        '400': {description: 'Invalid/expired/replayed grant, weak or unchanged password; ordinary JWT cannot replace the grant'}
+        '503': {description: Recovery unavailable}
+
+  /api/v1/auth/password/change:
+    post:
+      summary: Change the authenticated user's password and require a fresh login
+      operationId: changePassword
+      security: [{bearerAuth: []}]
+      description: Identity comes exclusively from the JWT principal. Verify current password under the same user lock as login/reset, reject unchanged new password, update BCrypt hash, invalidate reset state and revoke all user sessions in one transaction. SMTP availability is not required.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [currentPassword, newPassword]
+              properties:
+                currentPassword: {type: string, minLength: 1, maxLength: 128, writeOnly: true}
+                newPassword: {$ref: '#/components/schemas/UpdatedPassword'}
+      responses:
+        '204': {description: 'Changed and all previous sessions revoked, including this bearer; sign in again'}
+        '400': {description: Invalid current password or new password policy; existing hash/session remain unchanged}
+        '401': {description: 'Missing, expired, forged or revoked JWT or inactive account'}
+        '503': {description: Password management feature not enabled}
 
   /api/v1/auth/login:
     post:
@@ -193,7 +749,7 @@ paths:
 
   /api/v1/posts/me:
     get:
-      summary: Get posts authored by the current user
+      summary: Get nondeleted own posts including hidden posts, ordered by createdAt and id descending
       operationId: getMyPosts
       security:
         - bearerAuth: []
@@ -327,7 +883,7 @@ paths:
 
   /api/v1/media/upload:
     post:
-      summary: Upload an image (Max 5 MiB)
+      summary: Upload JPEG, PNG or WebP (Max 5 MiB); decoded images max 20 megapixels
       operationId: uploadImage
       security:
         - bearerAuth: []
@@ -351,7 +907,28 @@ paths:
                 properties:
                   url:
                     type: string
-                    example: /uploads/abc-123.jpg
+                    example: /uploads/42-8aeff4c7-2734-4db2-b2a6-6087903fedc1.jpg
+
+  /api/v1/media/uploads/{storageKey}:
+    delete:
+      summary: Discard an unused upload created after D6A
+      description: Authenticated owner only. Refuses files referenced by any post or avatar. Legacy files without upload metadata are never deleted. Safe to repeat after successful cleanup.
+      operationId: discardUnusedUpload
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: storageKey
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Unused upload removed, or no tracked upload exists
+        '400':
+          description: Invalid or foreign storage key, referenced upload, or storage failure
+        '401':
+          description: Authentication required
 
   /api/v1/reports:
     post:
@@ -412,6 +989,566 @@ paths:
         '403':
           description: Forbidden - Requires ADMIN role
 
+  /api/v1/users/me:
+    patch:
+      summary: Update current authenticated user profile
+      operationId: updateMyProfile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+      responses:
+        '200':
+          description: Profile updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDto'
+        '400':
+          description: Invalid profile data
+        '401':
+          description: Unauthorized
+
+  /api/v1/users/search:
+    get:
+      summary: Search active users by display name
+      description: Case-insensitive literal substring search, ordered by lower(displayName) then ID. Excludes the caller and suspended accounts. No username field exists. Whitespace is trimmed; blank input returns an empty page without running a user search query.
+      operationId: searchUsers
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          description: Empty or 2–50 UTF-16 code units after trimming. SQL wildcard characters are treated literally.
+          schema:
+            type: string
+            default: ''
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+            maximum: 10000
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 50
+      responses:
+        '200':
+          description: Paginated public user summaries
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSearchPage'
+        '400':
+          description: Invalid keyword or pagination
+        '401':
+          description: Missing authentication principal
+        '403':
+          description: Anonymous, invalid session or suspended caller rejected by existing security filter
+
+  /api/v1/users/{id}:
+    get:
+      summary: Get public profile of another user
+      operationId: getPublicProfile
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Public user profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicUserProfileDto'
+        '401':
+          description: Unauthorized
+        '404':
+          description: User not found
+
+  /api/v1/users/{id}/posts:
+    get:
+      summary: Get published posts of a user with pagination
+      operationId: getUserPosts
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Paginated posts by user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicPostPage'
+        '400':
+          description: Invalid pagination
+        '401':
+          description: Unauthorized
+        '404':
+          description: User not found
+
+  /api/v1/users/{id}/friends:
+    get:
+      summary: View an authorized user's accepted friends
+      description: Owner or an ACTIVE accepted friend of the owner only; a block in either direction denies access. Authorization always uses the JWT principal. Same database pagination, literal name search and public projection as my friends. Results/counts exclude inactive users and pairs blocked with either owner or viewer. totalFriends is independent of q. Rechecked on every request, including later pages; pending/rejected/canceled/removed never grant access.
+      operationId: getUserFriends
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - name: q
+          in: query
+          schema:
+            type: string
+            default: ''
+            maxLength: 50
+        - $ref: '#/components/parameters/FriendPage'
+        - $ref: '#/components/parameters/FriendSize'
+      responses:
+        '200':
+          description: Authorized friends page and count
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FriendsPageDto'
+        '400':
+          description: Invalid query or pagination
+        '401':
+          description: Unauthorized
+        '403':
+          description: Unauthenticated (existing users-path entry point), or not an accepted friend/owner; no count or items returned
+        '404':
+          description: Owner not found or blocked; no count or items returned
+
+  /api/v1/friends:
+    get:
+      summary: List or search my accepted friends
+      description: Only ACTIVE accepted friends of the JWT principal, in either participant role. Literal case-insensitive display-name substring search; no username field exists. Order is friendsSince descending then canonical row ID descending. Public projection with database pagination; totalFriends is the unfiltered visible accepted count, independent of q and loaded rows.
+      operationId: getMyFriends
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: q
+          in: query
+          description: Trimmed keyword; empty lists all friends, otherwise 2–50 UTF-16 code units. !, percent and underscore are literal.
+          schema:
+            type: string
+            default: ''
+        - $ref: '#/components/parameters/FriendPage'
+        - $ref: '#/components/parameters/FriendSize'
+      responses:
+        '200':
+          description: Accepted friends page and real unfiltered count
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FriendsPageDto'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Authentication required; invalid/revoked sessions and suspended callers cannot authenticate
+
+  /api/v1/friends/{friendUserId}:
+    delete:
+      summary: Unfriend an accepted friend as the authenticated participant
+      description: Canonical pair is derived from principal and friendUserId. Requires the accepted row version to protect a later re-established friendship. ACCEPTED transitions to REMOVED without deleting the relationship, users or posts. Preserves acceptance timestamp; updatedAt records removal. A future request can reuse the row in either direction, requiring a new explicit acceptance.
+      operationId: unfriendUser
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: friendUserId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+        - name: version
+          in: query
+          required: true
+          description: Version from FriendDto or FRIENDS RelationshipDto
+          schema:
+            type: integer
+            format: int64
+            minimum: 0
+      responses:
+        '200':
+          $ref: '#/components/responses/FriendRelationship'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Authentication required
+        '404':
+          $ref: '#/components/responses/FriendNotFound'
+        '409':
+          description: Not currently accepted, stale version or concurrent change; reload relationship and list before retrying
+
+  /api/v1/friends/requests:
+    post:
+      summary: Send a friend request as the authenticated user
+      description: One unordered pair has one persistent row. REJECTED/CANCELED/REMOVED can be sent again in either direction using that row with a newer version. PENDING/ACCEPTED, including reverse pending sends, return 409 and are never auto-accepted. Only ACTIVE accounts can interact.
+      operationId: sendFriendRequest
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendFriendRequest'
+      responses:
+        '201':
+          description: A new pending invitation, including a resend on the existing pair row
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RelationshipDto'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Missing authentication principal
+        '403':
+          $ref: '#/components/responses/FriendForbidden'
+        '404':
+          $ref: '#/components/responses/FriendNotFound'
+        '409':
+          $ref: '#/components/responses/FriendConflict'
+
+  /api/v1/friends/requests/incoming:
+    get:
+      summary: Get incoming pending requests for the authenticated user
+      description: Both participants must be ACTIVE. Database pagination ordered by updatedAt descending then ID descending.
+      operationId: incomingFriendRequests
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendPage'
+        - $ref: '#/components/parameters/FriendSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/FriendPendingPage'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Missing authentication principal
+        '403':
+          $ref: '#/components/responses/FriendForbidden'
+
+  /api/v1/friends/requests/outgoing:
+    get:
+      summary: Get outgoing pending requests for the authenticated user
+      description: Both participants must be ACTIVE. Database pagination ordered by updatedAt descending then ID descending.
+      operationId: outgoingFriendRequests
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendPage'
+        - $ref: '#/components/parameters/FriendSize'
+      responses:
+        '200':
+          $ref: '#/components/responses/FriendPendingPage'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Missing authentication principal
+        '403':
+          $ref: '#/components/responses/FriendForbidden'
+
+  /api/v1/friends/requests/{id}/accept:
+    post:
+      summary: Accept a current pending invitation as its recipient
+      operationId: acceptFriendRequest
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendRequestId'
+      requestBody:
+        $ref: '#/components/requestBodies/FriendVersion'
+      responses:
+        '200':
+          $ref: '#/components/responses/FriendRelationship'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Missing authentication principal
+        '403':
+          $ref: '#/components/responses/FriendForbidden'
+        '404':
+          $ref: '#/components/responses/FriendNotFound'
+        '409':
+          $ref: '#/components/responses/FriendConflict'
+
+  /api/v1/friends/requests/{id}/reject:
+    post:
+      summary: Reject a current pending invitation as its recipient
+      operationId: rejectFriendRequest
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendRequestId'
+      requestBody:
+        $ref: '#/components/requestBodies/FriendVersion'
+      responses:
+        '200':
+          $ref: '#/components/responses/FriendRelationship'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Missing authentication principal
+        '403':
+          $ref: '#/components/responses/FriendForbidden'
+        '404':
+          $ref: '#/components/responses/FriendNotFound'
+        '409':
+          $ref: '#/components/responses/FriendConflict'
+
+  /api/v1/friends/requests/{id}:
+    get:
+      summary: Open a current incoming invitation by its actual ID
+      description: Only the JWT recipient can retrieve this invitation. Other accounts receive 404. A processed invitation returns 409. Clients must compare version with the notification requestVersion before presenting actions, since a canonical row can be reused.
+      operationId: getIncomingFriendRequest
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendRequestId'
+      responses:
+        '200':
+          description: Current incoming pending invitation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FriendRequestDto'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Authentication required
+        '404':
+          $ref: '#/components/responses/FriendNotFound'
+        '409':
+          $ref: '#/components/responses/FriendConflict'
+    delete:
+      summary: Cancel a current pending invitation as its sender
+      description: Transitions to CANCELED; the canonical relationship record is preserved.
+      operationId: cancelFriendRequest
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendRequestId'
+        - name: version
+          in: query
+          required: true
+          description: Version received from the pending invitation; stale versions return 409.
+          schema:
+            type: integer
+            format: int64
+            minimum: 0
+      responses:
+        '200':
+          $ref: '#/components/responses/FriendRelationship'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Missing authentication principal
+        '403':
+          $ref: '#/components/responses/FriendForbidden'
+        '404':
+          $ref: '#/components/responses/FriendNotFound'
+        '409':
+          $ref: '#/components/responses/FriendConflict'
+
+  /api/v1/friends/relationship/{userId}:
+    get:
+      summary: Get the caller's relationship to another active user
+      operationId: getFriendRelationship
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '200':
+          $ref: '#/components/responses/FriendRelationship'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Missing authentication principal
+        '403':
+          $ref: '#/components/responses/FriendForbidden'
+        '404':
+          $ref: '#/components/responses/FriendNotFound'
+
+  /api/v1/friends/notifications:
+    get:
+      summary: List my persisted friend request and acceptance notifications
+      description: Recipient is always the JWT principal; no recipient filter is accepted. Only public actor fields are exposed and suspended actors are omitted. Newest first by createdAt and ID, database pagination. actionable reflects the current request version, status and participants; a historical invitation must never act on a later resend.
+      operationId: getFriendNotifications
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendPage'
+        - $ref: '#/components/parameters/FriendSize'
+      responses:
+        '200':
+          description: Notification page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FriendNotificationPage'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Authentication required
+
+  /api/v1/friends/notifications/unread-count:
+    get:
+      summary: Count my unread visible friend notifications
+      operationId: getFriendNotificationUnreadCount
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Real persisted unread count, independent of loaded pages
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [unreadCount]
+                properties:
+                  unreadCount:
+                    type: integer
+                    format: int64
+                    minimum: 0
+        '401':
+          description: Authentication required
+
+  /api/v1/friends/notifications/{id}/read:
+    post:
+      summary: Mark my notification read idempotently
+      description: Only the recipient may mark read. Repeated reads preserve the first read timestamp. Accept, reject and cancel automatically resolve the original pending notification in the same transaction.
+      operationId: markFriendNotificationRead
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+      responses:
+        '204':
+          description: Read persisted, including already-read notifications
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: Authentication required
+        '404':
+          description: Notification does not exist or belongs to another recipient
+
+  /api/v1/users/{userId}/block:
+    post:
+      summary: Block another active user as the JWT principal
+      description: Directional, idempotent 200. Locks both users in increasing ID order, creates or confirms the caller's block, cancels PENDING friendship requests, removes ACCEPTED friendship and resolves pending notifications atomically. Existing content, likes, reports and notification history remain intact. Never accepts blockerId from the body. Blocking either direction prevents requests, ordinary search/friend visibility, full profile access and new direct likes/comments/replies. Task 14 user clarification also denies viewing each other's posts in feed/detail and saving; stored content and saved references are retained.
+      operationId: blockUser
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/BlockTargetId'
+      responses:
+        '200':
+          $ref: '#/components/responses/FriendRelationship'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: JWT authentication required
+        '404':
+          description: Target missing or inactive
+        '409':
+          description: Concurrent update; refresh before retrying
+    delete:
+      summary: Remove only the authenticated caller's directional block
+      description: Idempotent. Never removes another actor's block or restores friendship/pending requests. The target may have become suspended since blocking. A reverse block continues to restrict interactions. A subsequent relationship GET may return 404 for an inactive target; the successful DELETE still confirms removal of the caller's block.
+      operationId: unblockUser
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/BlockTargetId'
+      responses:
+        '204':
+          description: Own directional block removed or already absent
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: JWT authentication required
+        '404':
+          description: Target does not exist
+        '409':
+          description: Concurrent update; refresh before retrying
+
+  /api/v1/users/me/blocked:
+    get:
+      summary: List only my blocked accounts
+      description: Principal-scoped database pagination, createdAt descending then block ID descending. Includes the caller's blocked targets even if later suspended so the caller can unblock them. Only safe identification is returned, with no email, status, role, reason or reverse block details.
+      operationId: getMyBlockedUsers
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/FriendPage'
+        - $ref: '#/components/parameters/FriendSize'
+      responses:
+        '200':
+          description: My blocked accounts page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockedUserPage'
+        '400':
+          $ref: '#/components/responses/FriendBadRequest'
+        '401':
+          description: JWT authentication required
+
 components:
   securitySchemes:
     bearerAuth:
@@ -419,7 +1556,381 @@ components:
       scheme: bearer
       bearerFormat: JWT
 
+  parameters:
+    BlockTargetId:
+      name: userId
+      in: path
+      required: true
+      description: Target account ID; must differ from the JWT principal
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    FriendPage:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 10000
+        default: 0
+    FriendSize:
+      name: size
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 50
+        default: 20
+    FriendRequestId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+  requestBodies:
+    FriendVersion:
+      required: true
+      description: Version received from a pending invitation. Prevents acting on an older invitation after cancel/reject and resend on the same row.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/RespondFriendRequest'
+  responses:
+    FriendRelationship:
+      description: Server-confirmed relationship from the caller's perspective
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/RelationshipDto'
+    FriendPendingPage:
+      description: Paginated pending invitations with public participant summaries only
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/FriendRequestPage'
+    FriendBadRequest:
+      description: Invalid input, self relationship, missing version or invalid pagination
+    FriendForbidden:
+      description: Authenticated participant has the wrong role for the action. Anonymous, revoked/invalid sessions and suspended callers cannot authenticate and receive 401 on friend endpoints.
+    FriendNotFound:
+      description: Missing/inaccessible request or missing/suspended user; nonparticipants cannot probe request IDs
+    FriendConflict:
+      description: Duplicate/reverse pending request, accepted friendship, nonpending invitation, stale version or concurrent update; reload relationship before retrying
+
   schemas:
+    ModerationStatus:
+      type: object
+      required: [enabled, keyConfigured, model, storageState, observeOnly, rankingEnabled, ruleVersion, pendingInProcess, persistencePending, retrySupported]
+      properties:
+        enabled: {type: boolean}
+        keyConfigured: {type: boolean, description: Nonblank bound key; does not assert upstream validity}
+        model: {type: string}
+        storageState: {type: string, enum: [READY, SCHEMA_MISSING, DATABASE_UNAVAILABLE]}
+        observeOnly: {type: boolean, enum: [true]}
+        rankingEnabled: {type: boolean}
+        ruleVersion: {type: string}
+        pendingInProcess: {type: integer, minimum: 0}
+        persistencePending: {type: integer, minimum: 0, description: Genuine results awaiting a successful database write in this process; excluded from completed KPI}
+        retrySupported: {type: boolean, description: Approved V18 audit table is reachable; does not assert provider readiness or eligibility of a job}
+    ModerationSummary:
+      type: object
+      required: [id, jobId, targetType, targetId, contentAvailable, sourceCurrent, sourceState, analysisStatus, detectedCategories, ruleVersion, evaluatedAt, jobStatus]
+      properties:
+        id: {type: integer, format: int64}
+        jobId: {type: integer, format: int64}
+        targetType: {type: string, enum: [POST, COMMENT]}
+        targetId: {type: integer, format: int64}
+        postId: {type: integer, format: int64, nullable: true}
+        authorId: {type: integer, format: int64, nullable: true}
+        authorName: {type: string, nullable: true}
+        excerpt: {type: string, nullable: true, maxLength: 180}
+        publicationStatus: {type: string, nullable: true, enum: [PUBLISHED, HIDDEN, DELETED]}
+        contentAvailable: {type: boolean}
+        sourceCurrent: {type: boolean, description: Fingerprint matches available source and job is not superseded}
+        sourceState:
+          type: string
+          enum: [CURRENT, EDITED, DELETED, PARENT_DELETED, UNAVAILABLE, ANALYSIS_SUPERSEDED]
+          description: Derived from authorized live source metadata and fingerprint; not stored. Missing source is UNAVAILABLE, not an inferred deletion. Hidden source remains available to ADMIN. Access denial uses HTTP 403 without exposing source records.
+        analysisStatus: {type: string, enum: [COMPLETED, FAILED, UNAVAILABLE]}
+        providerFlagged: {type: boolean, nullable: true}
+        recommendedAction: {type: string, nullable: true, enum: [ALLOW, WARNING, REVIEW]}
+        priorityLevel: {type: string, nullable: true, enum: [LOW, MEDIUM, HIGH]}
+        riskPriorityScore: {type: number, minimum: 0, maximum: 100, nullable: true}
+        highestCategoryScore: {type: number, minimum: 0, maximum: 1, nullable: true}
+        detectedCategories: {type: array, items: {type: string}}
+        model: {type: string, nullable: true}
+        ruleVersion: {type: string}
+        evaluatedAt: {type: string, format: date-time}
+        validUntil: {type: string, format: date-time, nullable: true}
+        errorCode: {type: string, nullable: true}
+        jobStatus: {type: string, enum: [QUEUED, PROCESSING, COMPLETED, FAILED, SUPERSEDED]}
+        analysisAttempt: {type: integer, minimum: 1, description: This stored analysis attempt number; not the job lifetime attempt count}
+    ModerationPage:
+      type: object
+      required: [content, totalElements, totalPages, number, size]
+      properties:
+        content: {type: array, items: {$ref: '#/components/schemas/ModerationSummary'}}
+        totalElements: {type: integer, format: int64, minimum: 0}
+        totalPages: {type: integer, format: int64, minimum: 0}
+        number: {type: integer, minimum: 0}
+        size: {type: integer, minimum: 1, maximum: 50}
+    ModerationDetail:
+      type: object
+      required: [analysis, contentFingerprint, configuredModel, redactionVersion, providerAttempts, categoryFlags, categoryScores, categoryAppliedInputTypes, reasonCodes]
+      properties:
+        analysis: {$ref: '#/components/schemas/ModerationSummary'}
+        contentText: {type: string, nullable: true}
+        contentFingerprint: {type: string, pattern: '^[a-f0-9]{64}$'}
+        configuredModel: {type: string}
+        redactionVersion: {type: string}
+        providerRequestId: {type: string, nullable: true}
+        providerAttempts: {type: integer, minimum: 0, maximum: 2}
+        categoryFlags: {type: object, additionalProperties: {type: boolean, nullable: true}}
+        categoryScores: {type: object, additionalProperties: {type: number, minimum: 0, maximum: 1}}
+        categoryAppliedInputTypes: {type: object, additionalProperties: {type: array, items: {type: string, enum: [text, image]}}}
+        reasonCodes: {type: array, items: {type: string}}
+    ModerationStatistics:
+      type: object
+      required: [totalRecords, completed, needsReview, highPriority, failed, unavailable, view, asOf]
+      properties:
+        totalRecords: {type: integer, format: int64, minimum: 0}
+        completed: {type: integer, format: int64, minimum: 0}
+        needsReview: {type: integer, format: int64, minimum: 0}
+        highPriority: {type: integer, format: int64, minimum: 0}
+        failed: {type: integer, format: int64, minimum: 0}
+        unavailable: {type: integer, format: int64, minimum: 0}
+        view: {type: string, enum: [current, history]}
+        asOf: {type: string, format: date-time}
+    BookmarkStateDto:
+      type: object
+      required: [postId, isSaved, canSave]
+      properties:
+        postId: {type: integer, format: int64}
+        isSaved: {type: boolean}
+        canSave: {type: boolean}
+    FriendDto:
+      type: object
+      additionalProperties: false
+      required: [userId, displayName, bio, avatarId, friendsSince, version]
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: The other accepted participant
+        displayName:
+          type: string
+        bio:
+          type: string
+          nullable: true
+        avatarId:
+          type: string
+          nullable: true
+          description: Existing public media reference, resolved as in public profiles
+        friendsSince:
+          type: string
+          format: date-time
+          description: Server acceptance timestamp of the current friendship
+        version:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Required when confirming unfriend
+    FriendsPageDto:
+      type: object
+      required: [content, totalElements, totalPages, number, size, totalFriends]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/FriendDto'
+        totalElements:
+          type: integer
+          format: int64
+          description: Filtered accepted count
+        totalPages:
+          type: integer
+        number:
+          type: integer
+        size:
+          type: integer
+        totalFriends:
+          type: integer
+          format: int64
+          description: All accepted friends whose accounts are ACTIVE, independent of the search keyword
+    SendFriendRequest:
+      type: object
+      required: [receiverId]
+      description: Only receiverId is used. Sender identity is derived from JWT; client status/requester fields have no authority.
+      properties:
+        receiverId:
+          type: integer
+          format: int64
+          minimum: 1
+    RespondFriendRequest:
+      type: object
+      required: [version]
+      properties:
+        version:
+          type: integer
+          format: int64
+          minimum: 0
+    RelationshipDto:
+      type: object
+      additionalProperties: false
+      required: [userId, state, requestId, version, blockedByMe]
+      properties:
+        userId:
+          type: integer
+          format: int64
+          description: The other user, never the authenticated caller
+        state:
+          type: string
+          enum: [NOT_FRIENDS, REQUEST_SENT, REQUEST_RECEIVED, FRIENDS, UNAVAILABLE]
+          description: UNAVAILABLE when the pair cannot interact due to either block direction. Does not disclose the other person's block direction or any private reason.
+        blockedByMe:
+          type: boolean
+          description: Only whether the JWT principal owns an active directional block, to offer their own unblock action. No reverse block flag is exposed.
+        requestId:
+          type: integer
+          format: int64
+          nullable: true
+          description: Nonnull only for REQUEST_SENT/REQUEST_RECEIVED
+        version:
+          type: integer
+          format: int64
+          nullable: true
+          minimum: 0
+          description: Nonnull for REQUEST_SENT/REQUEST_RECEIVED and FRIENDS; required for actions including unfriend. requestId remains null for FRIENDS.
+    BlockedUserDto:
+      type: object
+      additionalProperties: false
+      required: [userId, displayName, avatarId, blockedAt]
+      properties:
+        userId:
+          type: integer
+          format: int64
+        displayName:
+          type: string
+        avatarId:
+          type: string
+          nullable: true
+        blockedAt:
+          type: string
+          format: date-time
+    BlockedUserPage:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/BlockedUserDto'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        number:
+          type: integer
+        size:
+          type: integer
+    FriendNotificationDto:
+      type: object
+      required: [id, type, actor, requestId, requestVersion, actionable, createdAt, readAt]
+      properties:
+        id:
+          type: integer
+          format: int64
+        type:
+          type: string
+          enum: [FRIEND_REQUEST, FRIEND_ACCEPTED]
+        actor:
+          $ref: '#/components/schemas/UserSearchDto'
+        requestId:
+          type: integer
+          format: int64
+        requestVersion:
+          type: integer
+          format: int64
+          description: Version at the send event, preserved across acceptance and later resends
+        actionable:
+          type: boolean
+          description: True only for the same currently pending incoming request generation
+        createdAt:
+          type: string
+          format: date-time
+        readAt:
+          type: string
+          format: date-time
+          nullable: true
+    FriendNotificationPage:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/FriendNotificationDto'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        number:
+          type: integer
+        size:
+          type: integer
+
+    FriendRequestDto:
+      type: object
+      additionalProperties: false
+      required: [id, version, requester, addressee, status, createdAt, updatedAt, respondedAt]
+      properties:
+        id:
+          type: integer
+          format: int64
+        version:
+          type: integer
+          format: int64
+          minimum: 0
+        requester:
+          $ref: '#/components/schemas/UserSearchDto'
+        addressee:
+          $ref: '#/components/schemas/UserSearchDto'
+        status:
+          type: string
+          enum: [PENDING]
+        createdAt:
+          type: string
+          format: date-time
+          description: First creation of the canonical pair row
+        updatedAt:
+          type: string
+          format: date-time
+          description: Time of the current pending invitation, including a resend
+        respondedAt:
+          type: string
+          format: date-time
+          nullable: true
+          description: Null in pending lists
+    FriendRequestPage:
+      type: object
+      required: [content, totalElements, totalPages, number, size]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/FriendRequestDto'
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        number:
+          type: integer
+        size:
+          type: integer
     HealthResponse:
       type: object
       required: [status, application]
@@ -430,6 +1941,42 @@ components:
         application:
           type: string
           enum: [Cirvia]
+
+    PasswordRecoveryReceipt:
+      type: object
+      required: [requestId, serverTime, expiresAt, resendAvailableAt, message]
+      properties:
+        requestId: {type: string, format: uuid}
+        serverTime: {type: string, format: date-time}
+        expiresAt: {type: string, format: date-time, description: Current code expiry; queued delivery can establish a later server-side expiry}
+        resendAvailableAt: {type: string, format: date-time}
+        message: {type: string, description: Conditional acceptance text with no account-existence or delivery-success flag}
+
+    PasswordResetGrant:
+      type: object
+      required: [resetToken, serverTime, expiresAt]
+      properties:
+        resetToken: {type: string, pattern: '^pr_[A-Za-z0-9_-]{43}$', description: 'Password-reset-only opaque capability; hold in process memory, never persist or log'}
+        serverTime: {type: string, format: date-time}
+        expiresAt: {type: string, format: date-time}
+
+    UpdatedPassword:
+      type: string
+      minLength: 8
+      maxLength: 128
+      writeOnly: true
+      description: At least eight characters and at most 72 UTF-8 bytes for BCrypt; must differ from the current password.
+
+    RegistrationReceipt:
+      type: object
+      required: [registrationId, maskedEmail, serverTime, expiresAt, resendAvailableAt, message]
+      properties:
+        registrationId: {type: string, format: uuid}
+        maskedEmail: {type: string}
+        serverTime: {type: string, format: date-time}
+        expiresAt: {type: string, format: date-time}
+        resendAvailableAt: {type: string, format: date-time}
+        message: {type: string}
 
     RegisterRequest:
       type: object
@@ -492,7 +2039,17 @@ components:
     CreatePostRequest:
       type: object
       required: [text]
+      description: Use imageUrls for ordered D6A media; do not combine a non-null imageUrl with imageUrls. Text remains required.
       properties:
+        imageUrls:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          description: Owned, existing uploads in display order; omitted means legacy single-image input.
+          items:
+            type: string
+            minLength: 1
+            maxLength: 500
         text:
           type: string
           minLength: 1
@@ -507,7 +2064,16 @@ components:
     UpdatePostRequest:
       type: object
       required: [text]
+      description: imageUrls omitted retains all images; [] clears all; a list retains/adds/removes/reorders atomically. Rejects a simultaneous non-null imageUrl or removeImage true. Legacy imageUrl replaces the cover only; legacy removeImage removes the cover only, retaining unseen later images.
       properties:
+        imageUrls:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            minLength: 1
+            maxLength: 500
         text:
           type: string
           minLength: 1
@@ -522,9 +2088,49 @@ components:
           type: boolean
           default: false
 
+    PostMediaDto:
+      type: object
+      required: [id, type, url, sortOrder]
+      properties:
+        id:
+          type: integer
+          format: int64
+          nullable: true
+          description: Real media row ID; null only for a pre-D6A image_url fallback.
+        type:
+          type: string
+          enum: [IMAGE]
+        url:
+          type: string
+        sortOrder:
+          type: integer
+          minimum: 0
+          maximum: 4
+
     PostResponseDto:
       type: object
       properties:
+        reactionSummary:
+          nullable: true
+          allOf:
+            - $ref: './reactions.openapi.json#/components/schemas/ReactionSummary'
+          description: Current viewer summary; null when content is unavailable. Legacy likeCount/isLiked remain LIKE-only.
+        media:
+          type: array
+          maxItems: 5
+          description: Ordered images, including a legacy single-image fallback. imageUrl remains the first image for older clients.
+          items:
+            $ref: '#/components/schemas/PostMediaDto'
+        isSaved:
+          type: boolean
+          description: Private save state of the authenticated viewer; batch-loaded per page.
+        canSave:
+          type: boolean
+          description: False for hidden/deleted content, inactive author or a block in either direction.
+        visibility:
+          type: string
+          enum: [PUBLISHED, HIDDEN, DELETED]
+          description: Own posts include hidden content. Public profile posts exclude hidden and deleted content.
         id:
           type: integer
           format: int64
@@ -585,9 +2191,35 @@ components:
           format: int64
           nullable: true
 
+    AdminCommentDto:
+      type: object
+      required: [id, postId, authorId, authorDisplayName, text, visibility, createdAt]
+      properties:
+        id: {type: integer, format: int64}
+        postId: {type: integer, format: int64}
+        authorId: {type: integer, format: int64}
+        authorDisplayName: {type: string}
+        authorAvatarId: {type: string, nullable: true}
+        text: {type: string}
+        parentCommentId: {type: integer, format: int64, nullable: true}
+        visibility: {type: string, enum: [PUBLISHED, HIDDEN, DELETED]}
+        createdAt: {type: string, format: date-time}
+    AdminCommentPage:
+      type: object
+      properties:
+        content: {type: array, items: {$ref: '#/components/schemas/AdminCommentDto'}}
+        totalElements: {type: integer, format: int64}
+        totalPages: {type: integer}
+        number: {type: integer}
+        size: {type: integer}
     CommentResponseDto:
       type: object
       properties:
+        reactionSummary:
+          nullable: true
+          allOf:
+            - $ref: './reactions.openapi.json#/components/schemas/ReactionSummary'
+          description: Current viewer summary; null when content is unavailable. Legacy likeCount/isLiked remain LIKE-only.
         id:
           type: integer
           format: int64
@@ -642,6 +2274,14 @@ components:
           maxLength: 1000
           nullable: true
 
+    AdminReportDetailDto:
+      type: object
+      required: [report, targetPostId, targetVisibility, targetText]
+      properties:
+        report: {$ref: '#/components/schemas/ReportResponseDto'}
+        targetPostId: {type: integer, format: int64, nullable: true}
+        targetVisibility: {type: string, enum: [PUBLISHED, HIDDEN, DELETED], nullable: true}
+        targetText: {type: string, nullable: true}
     ReportResponseDto:
       type: object
       properties:
@@ -695,6 +2335,149 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ReportResponseDto'
+        totalElements:
+          type: integer
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        number:
+          type: integer
+
+    UpdateProfileRequest:
+      description: Only the authenticated user can update these fields. Omitted bio/avatarId preserve values; null clears. A new avatarId must reference the caller's existing upload under /uploads/. Other account fields cannot be modified.
+      type: object
+      required: [displayName]
+      properties:
+        displayName:
+          type: string
+          minLength: 1
+          maxLength: 50
+        bio:
+          type: string
+          maxLength: 300
+          nullable: true
+        avatarId:
+          type: string
+          maxLength: 255
+          nullable: true
+
+    UserSearchDto:
+      type: object
+      additionalProperties: false
+      required: [id, displayName, bio, avatarId]
+      properties:
+        id:
+          type: integer
+          format: int64
+        displayName:
+          type: string
+        bio:
+          type: string
+          nullable: true
+        avatarId:
+          type: string
+          nullable: true
+          description: Existing media reference; resolved with the same URL policy as public profiles.
+
+    UserSearchPage:
+      type: object
+      required: [content, totalElements, totalPages, size, number]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserSearchDto'
+        totalElements:
+          type: integer
+        totalPages:
+          type: integer
+        size:
+          type: integer
+        number:
+          type: integer
+
+    PublicUserProfileDto:
+      type: object
+      required: [id, displayName, createdAt, totalPostCount]
+      properties:
+        id:
+          type: integer
+        displayName:
+          type: string
+        bio:
+          type: string
+          nullable: true
+        avatarId:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        totalPostCount:
+          type: integer
+        friendsCount:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Optional real accepted-friends count visible to this viewer, consistent with getUserFriends. Present for owner/accepted friends only; omitted entirely for restricted viewers, never substituted with zero. Blocked profiles remain 404.
+
+
+    PublicPostResponseDto:
+      type: object
+      properties:
+        reactionSummary:
+          nullable: true
+          allOf:
+            - $ref: './reactions.openapi.json#/components/schemas/ReactionSummary'
+          description: Current viewer summary; null when content is unavailable. Legacy likeCount/isLiked remain LIKE-only.
+        media:
+          type: array
+          maxItems: 5
+          items:
+            $ref: '#/components/schemas/PostMediaDto'
+        isSaved:
+          type: boolean
+          description: Save state private to the authenticated viewer.
+        canSave:
+          type: boolean
+          description: Current viewer may save or unsave this post.
+        id:
+          type: integer
+          format: int64
+        authorId:
+          type: integer
+          format: int64
+        authorDisplayName:
+          type: string
+        authorAvatarId:
+          type: string
+          nullable: true
+        text:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        locationName:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        likeCount:
+          type: integer
+        commentCount:
+          type: integer
+        isLiked:
+          type: boolean
+
+    PublicPostPage:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicPostResponseDto'
         totalElements:
           type: integer
         totalPages:

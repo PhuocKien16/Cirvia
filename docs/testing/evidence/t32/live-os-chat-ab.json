@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-21T13:51:16.240456+00:00",
+  "serial": "emulator-5556",
+  "package": "vn.cirvia.cirvia_mobile",
+  "notificationPermissionGranted": true,
+  "cirviaResumed": false,
+  "ownOsRecords": [
+    {
+      "section": "Notification List:",
+      "tag": "cirvia-4",
+      "channel": "cirvia_activity",
+      "importance": 4
+    }
+  ],
+  "unrelatedNotificationContentExported": false,
+  "rawTokensExported": false
+}

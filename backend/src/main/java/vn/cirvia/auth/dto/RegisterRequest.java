@@ -6,16 +6,17 @@ import jakarta.validation.constraints.Size;
 
 public class RegisterRequest {
 
-    @NotBlank(message = "Email is required")
-    @Email(message = "Invalid email format")
+    @NotBlank(message = "Vui lòng nhập email")
+    @Email(message = "Email không hợp lệ")
+    @Size(max = 255, message = "Email không được vượt quá 255 ký tự")
     private String email;
 
-    @NotBlank(message = "Password is required")
-    @Size(min = 8, max = 128, message = "Password must be between 8 and 128 characters")
+    @NotBlank(message = "Vui lòng nhập mật khẩu")
+    @Size(min = 8, max = 128, message = "Mật khẩu phải từ 8 đến 128 ký tự")
     private String password;
 
-    @NotBlank(message = "Display name is required")
-    @Size(min = 2, max = 50, message = "Display name must be between 2 and 50 characters")
+    @NotBlank(message = "Vui lòng nhập tên hiển thị")
+    @Size(min = 2, max = 50, message = "Tên hiển thị từ 2 đến 50 ký tự")
     private String displayName;
 
     public RegisterRequest() {
@@ -28,7 +29,7 @@ public class RegisterRequest {
     }
 
     public String getEmail() {
-        return email != null ? email.trim().toLowerCase() : null;
+        return email != null ? email.trim().toLowerCase(java.util.Locale.ROOT) : null;
     }
 
     public void setEmail(String email) {

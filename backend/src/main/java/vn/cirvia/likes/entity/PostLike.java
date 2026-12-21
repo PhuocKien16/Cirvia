@@ -9,6 +9,13 @@ import java.time.Instant;
 @Entity
 @Table(name = "post_likes")
 public class PostLike {
+    @Enumerated(EnumType.STRING)
+    @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.VARCHAR)
+    @Column(name="reaction_type",nullable=false,length=8)
+    private vn.cirvia.likes.ReactionType reactionType=vn.cirvia.likes.ReactionType.LIKE;
+
+    public vn.cirvia.likes.ReactionType getReactionType() { return reactionType; }
+    public void setReactionType(vn.cirvia.likes.ReactionType value) { reactionType=value; }
 
     @EmbeddedId
     private PostLikeId id;

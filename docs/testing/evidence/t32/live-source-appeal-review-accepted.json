@@ -1,0 +1,116 @@
+{
+  "actualHttp": true,
+  "mainDatabaseWrites": 0,
+  "schema": "cirvia_t32_emulator_20261121_001",
+  "command": "appeal-review-accepted",
+  "at": "2026-11-21T13:53:16.845974+00:00",
+  "sourceTrigger": "real authorized REST API fixture",
+  "result": {
+    "postId": 2,
+    "decisionId": 1,
+    "appealId": 1,
+    "revision": 0,
+    "outcome": "ACCEPTED",
+    "ownerAppealStatus": "ACCEPTED",
+    "sourceVisibility": "PUBLISHED",
+    "inbox": [
+      {
+        "id": 3,
+        "type": "APPEAL_ACCEPTED",
+        "targetType": "POST",
+        "targetId": 2,
+        "decisionId": 1,
+        "appealId": 1,
+        "message": "Khiếu nại đã được chấp nhận; nội dung gốc đã được khôi phục.",
+        "createdAt": "2026-11-21T13:52:44Z",
+        "readAt": null
+      },
+      {
+        "id": 2,
+        "type": "APPEAL_RECEIVED",
+        "targetType": "POST",
+        "targetId": 2,
+        "decisionId": 1,
+        "appealId": 1,
+        "message": "Đã nhận khiếu nại của bạn.",
+        "createdAt": "2026-11-21T13:52:23Z",
+        "readAt": null
+      },
+      {
+        "id": 1,
+        "type": "CONTENT_HIDDEN",
+        "targetType": "POST",
+        "targetId": 2,
+        "decisionId": 1,
+        "appealId": null,
+        "message": "Bài viết của bạn đã được ẩn. Bạn có thể xem lý do và gửi khiếu nại.",
+        "createdAt": "2026-11-21T13:52:23Z",
+        "readAt": null
+      }
+    ],
+    "replayExecuted": true,
+    "otherUserDecisionAndAppeal404": true
+  },
+  "httpTrace": [
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/admin/appeals/1",
+      "actor": "Admin",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/admin/appeals/1/review",
+      "actor": "Admin",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/admin/appeals/1/review",
+      "actor": "Admin",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/enforcement-decisions/1",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/notifications/content?size=20",
+      "actor": "B",
+      "http": 200
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/enforcement-decisions/1",
+      "actor": "A",
+      "http": 404
+    },
+    {
+      "method": "GET",
+      "route": "/api/v1/me/appeals/1",
+      "actor": "A",
+      "http": 404
+    }
+  ]
+}

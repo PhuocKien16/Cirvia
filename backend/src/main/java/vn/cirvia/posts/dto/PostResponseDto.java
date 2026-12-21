@@ -14,11 +14,29 @@ public class PostResponseDto {
     private String authorAvatarId;
     private String text;
     private String imageUrl;
+    private java.util.List<PostMediaDto> media = java.util.List.of();
+    public java.util.List<PostMediaDto> getMedia() { return media; }
+    public void setMedia(java.util.List<PostMediaDto> value) { media = java.util.List.copyOf(value); }
     private String locationName;
     private Instant createdAt;
     private long likeCount;
     private long commentCount;
     private boolean isLiked;
+    private boolean isSaved;
+    private boolean canSave;
+    private vn.cirvia.likes.dto.ReactionSummaryDto reactionSummary;
+    public vn.cirvia.likes.dto.ReactionSummaryDto getReactionSummary() { return reactionSummary; }
+    public void setReactionSummary(vn.cirvia.likes.dto.ReactionSummaryDto value) { reactionSummary=value; }
+    @JsonProperty("isSaved")
+    public boolean isSaved() { return isSaved; }
+    @JsonProperty("isSaved")
+    public void setSaved(boolean value) { isSaved = value; }
+    public boolean getCanSave() { return canSave; }
+    public void setCanSave(boolean value) { canSave = value; }
+    private vn.cirvia.posts.entity.PostVisibility visibility;
+
+    public vn.cirvia.posts.entity.PostVisibility getVisibility() { return visibility; }
+    public void setVisibility(vn.cirvia.posts.entity.PostVisibility visibility) { this.visibility = visibility; }
 
     public PostResponseDto() {
     }
@@ -26,12 +44,16 @@ public class PostResponseDto {
     public static PostResponseDto fromEntity(Post post, long likeCount, long commentCount, boolean isLiked) {
         PostResponseDto dto = new PostResponseDto();
         dto.setId(post.getId());
+        dto.setVisibility(post.getVisibility());
         dto.setAuthorId(post.getAuthor().getId());
         dto.setAuthorDisplayName(post.getAuthor().getDisplayName());
         dto.setAuthorEmail(post.getAuthor().getEmail());
         dto.setAuthorAvatarId(post.getAuthor().getAvatarId());
         dto.setText(post.getText());
         dto.setImageUrl(post.getImageUrl());
+        if (post.getImageUrl() != null && !post.getImageUrl().isBlank()) {
+            dto.setMedia(java.util.List.of(new PostMediaDto(null, "IMAGE", post.getImageUrl(), 0)));
+        }
         dto.setLocationName(post.getLocationName());
         dto.setCreatedAt(post.getCreatedAt());
         dto.setLikeCount(likeCount);

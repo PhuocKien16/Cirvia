@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-11-21T22:41:21.659547900+07:00",
+  "databaseWrites": false,
+  "duplicateInstallations": 0,
+  "duplicateTokenHashes": 0,
+  "enabledRegistrations": 0,
+  "latestMigration": "20",
+  "latestMigrationSuccess": true,
+  "pushTableRowCounts": {
+    "push_deliveries": 0,
+    "push_device_tokens": 0,
+    "push_events": 3
+  },
+  "readOnlyCheck": "PASS",
+  "vendorVersion": "5.5.5-10.11.16-MariaDB"
+}

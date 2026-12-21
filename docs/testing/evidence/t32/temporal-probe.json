@@ -1,0 +1,8 @@
+{
+  "driver": "mysql-connector-j-8.3.0 (Revision: 805f872a57875f311cb82487efcfb070411a3fa0)",
+  "driverReportsFractionalSeconds": false,
+  "server": "5.5.5-10.11.16-MariaDB",
+  "sessionTimezone": "SYSTEM",
+  "stringBinding": "2026-11-21 01:02:03.123456",
+  "timestampBinding": "2026-11-21 01:02:03"
+}

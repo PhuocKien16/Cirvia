@@ -11,25 +11,17 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
-import vn.cirvia.auth.entity.UserSession;
-import vn.cirvia.auth.repository.UserSessionRepository;
+import vn.cirvia.auth.service.SessionAuthenticator;
 
 import java.io.IOException;
-import java.util.Optional;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private final JwtTokenProvider tokenProvider;
-    private final CustomUserDetailsService customUserDetailsService;
-    private final UserSessionRepository sessionRepository;
+    private final SessionAuthenticator sessions;
 
-    public JwtAuthenticationFilter(JwtTokenProvider tokenProvider,
-                                   CustomUserDetailsService customUserDetailsService,
-                                   UserSessionRepository sessionRepository) {
-        this.tokenProvider = tokenProvider;
-        this.customUserDetailsService = customUserDetailsService;
-        this.sessionRepository = sessionRepository;
+    public JwtAuthenticationFilter(SessionAuthenticator sessions) {
+        this.sessions = sessions;
     }
 
     @Override
@@ -39,27 +31,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         try {
             String jwt = getJwtFromRequest(request);
 
-            if (StringUtils.hasText(jwt) && tokenProvider.validateToken(jwt)) {
-                String tokenHash = TokenHashUtil.hashToken(jwt);
-                Optional<UserSession> sessionOpt = sessionRepository.findByTokenHash(tokenHash);
-
-                // Check if session exists and is active (not revoked and not expired)
-                if (sessionOpt.isPresent() && sessionOpt.get().isActive()) {
-                    Long userId = tokenProvider.getUserIdFromJWT(jwt);
-                    UserDetails userDetails = customUserDetailsService.loadUserById(userId);
-
-                    // Check if account is active (not locked/suspended)
-                    if (userDetails.isEnabled() && userDetails.isAccountNonLocked()) {
-                        UsernamePasswordAuthenticationToken authentication =
-                                new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-                        authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-
-                        SecurityContextHolder.getContext().setAuthentication(authentication);
-                    }
-                }
+            if (StringUtils.hasText(jwt)) {
+                var userDetails = sessions.authenticate(jwt).principal();
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                SecurityContextHolder.getContext().setAuthentication(authentication);
             }
+        } catch (SessionAuthenticator.Denied denied) {
+            // Normal invalid/expired/revoked credentials remain unauthenticated. Never log token/parser details.
         } catch (Exception ex) {
-            logger.error("Could not set user authentication in security context", ex);
+            logger.error("Authentication verification unavailable.");
         }
 
         filterChain.doFilter(request, response);

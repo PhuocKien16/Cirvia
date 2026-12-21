@@ -1,0 +1,10 @@
+{
+  "scope": "otp-isolated",
+  "exitCode": 0,
+  "tests": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

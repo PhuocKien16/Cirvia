@@ -15,6 +15,9 @@ public class CommentResponseDto {
     private Long parentCommentId;
     private Instant createdAt;
     private boolean isAuthor;
+    private vn.cirvia.likes.dto.ReactionSummaryDto reactionSummary;
+    public vn.cirvia.likes.dto.ReactionSummaryDto getReactionSummary() { return reactionSummary; }
+    public void setReactionSummary(vn.cirvia.likes.dto.ReactionSummaryDto value) { reactionSummary=value; }
 
     public CommentResponseDto() {
     }

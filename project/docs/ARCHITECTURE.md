@@ -13,7 +13,7 @@ backend: package theo nghiệp vụ. Module gọi service công khai của modul
 contracts: nguồn hợp đồng API được chốt. Generated clients nếu có nằm contracts/generated và không chỉnh tay. Không bắt buộc dùng codegen ở bản đầu.
 
 ## Phạm vi v1
-Một bảng tin, USER/ADMIN; bài văn bản tối đa một ảnh, bình luận một cấp, thích; báo cáo, kiểm duyệt, khiếu nại; phân tích văn bản và quy tắc spam. Không chat/video/group/recommendation engine.
+Một bảng tin, USER/ADMIN; bài văn bản tối đa 5 ảnh theo D6A (giữ tương thích bài một ảnh cũ), bình luận và thích; báo cáo, kiểm duyệt, khiếu nại; phân tích văn bản và quy tắc spam. D5 đã thống nhất bình luận inline; D6A không thay cấu trúc thread. Không chat/video/group/recommendation engine.
 
 ## Trình tự hoàn thiện
 Bootstrap → chốt xác thực/API → auth → hồ sơ/bài viết → tương tác → báo cáo/admin → AI → khiếu nại → kiểm thử/bàn giao.

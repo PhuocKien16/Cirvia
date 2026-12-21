@@ -14,6 +14,17 @@ spring:
     enabled: false
 
 app:
+  moderation:
+    enabled: false
+    api-key: ''
+  password-recovery:
+    enabled: true
+    delivery-enabled: false
+  registration:
+    enabled: true
+    otp-secret: task16-test-only-hmac-key-not-for-runtime-credentials
+    email-hourly-limit: 10000
+    ip-hourly-limit: 10000
   jwt:
     secret: cirviaTestSecretKeyMustBeAtLeast32BytesLengthForHmacSha256!
     expiration-ms: 86400000

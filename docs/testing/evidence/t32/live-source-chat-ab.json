@@ -1,0 +1,53 @@
+{
+  "actualHttp": true,
+  "mainDatabaseWrites": 0,
+  "schema": "cirvia_t32_emulator_20261121_001",
+  "command": "chat-ab",
+  "at": "2026-11-21T13:51:11.245017+00:00",
+  "sourceTrigger": "real authorized REST API fixture",
+  "result": {
+    "conversationId": 1,
+    "messageId": 1,
+    "sender": "A",
+    "recipient": "B",
+    "retryExecuted": true
+  },
+  "httpTrace": [
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/conversations",
+      "actor": "A",
+      "http": 201
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/conversations/1/messages",
+      "actor": "A",
+      "http": 201
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/conversations/1/messages",
+      "actor": "A",
+      "http": 200
+    }
+  ]
+}

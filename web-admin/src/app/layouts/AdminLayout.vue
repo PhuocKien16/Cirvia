@@ -1,95 +1,26 @@
 <template>
-  <div class="admin-layout">
-    <NavBar />
-    <div class="layout-body">
-      <aside class="sidebar">
-        <nav class="sidebar-nav">
-          <router-link to="/dashboard" class="nav-item" active-class="active">
-            Bảng điều khiển
-          </router-link>
-          <div class="nav-divider">Quản trị</div>
-          <span class="nav-item disabled">Người dùng (Giai đoạn A)</span>
-          <span class="nav-item disabled">Bài viết (Giai đoạn A)</span>
-          <span class="nav-item disabled">Kiểm duyệt (Giai đoạn A)</span>
-          <span class="nav-item disabled">Khiếu nại (Giai đoạn A)</span>
-          <span class="nav-item disabled">Audit Logs (Giai đoạn A)</span>
-        </nav>
-      </aside>
-      <main class="main-content">
-        <router-view />
-      </main>
+  <div class="admin-layout" :class="{ 'navigation-collapsed': collapsed }">
+    <a class="skip-link" href="#main-content">Đến nội dung chính</a>
+    <div class="desktop-navigation" :inert="signingOut"><AdminSidebar :collapsed="collapsed" @toggle="collapsed = !collapsed" /></div>
+    <Drawer v-model:visible="drawerOpen" position="left" header="Điều hướng" class="navigation-drawer" :style="{ width: '18rem' }">
+      <AdminSidebar mobile @navigate="drawerOpen = false" />
+    </Drawer>
+    <div class="workspace">
+      <NavBar :menu-expanded="compact ? drawerOpen : !collapsed" :menu-controls="compact ? 'mobile-admin-navigation' : 'admin-navigation'" @toggle-navigation="toggleNavigation" @logout-start="signingOut = true; drawerOpen = false" />
+      <div v-if="signingOut" class="logout-progress" role="status"><i class="pi pi-spin pi-spinner" aria-hidden="true" /> Đang đăng xuất an toàn…</div>
+      <main v-else id="main-content" class="main-content" tabindex="-1"><router-view /></main>
     </div>
   </div>
 </template>
-
 <script setup lang="ts">
+import { defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
 import NavBar from '@/shared/components/NavBar.vue'
+import AdminSidebar from '@/shared/components/AdminSidebar.vue'
+const Drawer = defineAsyncComponent(() => import('primevue/drawer'))
+const signingOut = ref(false), collapsed = ref(false), drawerOpen = ref(false), compact = ref(false)
+let media: MediaQueryList | undefined
+function syncViewport() { compact.value = media?.matches ?? false; if (!compact.value) drawerOpen.value = false }
+function toggleNavigation() { if (compact.value) drawerOpen.value = !drawerOpen.value; else collapsed.value = !collapsed.value }
+onMounted(() => { media = window.matchMedia('(max-width: 1023px)'); syncViewport(); media.addEventListener('change', syncViewport) })
+onBeforeUnmount(() => media?.removeEventListener('change', syncViewport))
 </script>
-
-<style scoped>
-.admin-layout {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.layout-body {
-  display: flex;
-  flex: 1;
-}
-
-.sidebar {
-  width: 240px;
-  background-color: #1e293b;
-  color: #f8fafc;
-  padding: 1.5rem 0;
-  border-right: 1px solid #334155;
-}
-
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-}
-
-.nav-item {
-  display: block;
-  padding: 0.75rem 1.5rem;
-  color: #cbd5e1;
-  text-decoration: none;
-  font-size: 0.875rem;
-  transition: all 0.15s ease-in-out;
-}
-
-.nav-item:hover:not(.disabled) {
-  background-color: #334155;
-  color: #ffffff;
-}
-
-.nav-item.active {
-  background-color: #0284c7;
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.nav-item.disabled {
-  color: #64748b;
-  cursor: not-allowed;
-  font-size: 0.8125rem;
-}
-
-.nav-divider {
-  padding: 0.75rem 1.5rem 0.25rem;
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-}
-
-.main-content {
-  flex: 1;
-  padding: 2rem;
-  background-color: #f8fafc;
-}
-</style>
-

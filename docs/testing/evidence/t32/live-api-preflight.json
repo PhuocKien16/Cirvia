@@ -1,0 +1,32 @@
+{
+  "schema": "cirvia_t32_emulator_20261121_001",
+  "mainDatabaseWrites": 0,
+  "actualHttp": true,
+  "tokenValuesPrinted": false,
+  "accounts": [
+    {
+      "alias": "A",
+      "loginHttp": 200,
+      "pushStatus": {
+        "schemaReady": true,
+        "deliveryConfigured": true
+      }
+    },
+    {
+      "alias": "B",
+      "loginHttp": 200,
+      "pushStatus": {
+        "schemaReady": true,
+        "deliveryConfigured": true
+      }
+    },
+    {
+      "alias": "Admin",
+      "loginHttp": 200,
+      "pushStatus": {
+        "schemaReady": true,
+        "deliveryConfigured": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schema" : "cirvia_pre_t32_20261120_001",
+  "vendorVersion" : "5.5.5-10.11.16-MariaDB",
+  "caseChecks" : [ {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 1,
+    "caseId" : "VI01",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 2,
+    "caseId" : "VI02",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 3,
+    "caseId" : "VI03",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 4,
+    "caseId" : "VI04",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 5,
+    "caseId" : "VI05",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 6,
+    "caseId" : "VI06",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 7,
+    "caseId" : "VI07",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 8,
+    "caseId" : "VI08",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 9,
+    "caseId" : "VI09",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 10,
+    "caseId" : "VI10",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 11,
+    "caseId" : "VI11",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 12,
+    "caseId" : "VI12",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 13,
+    "caseId" : "VI13",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 14,
+    "caseId" : "VI14",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 15,
+    "caseId" : "VI15",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 16,
+    "caseId" : "VI16",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 17,
+    "caseId" : "VI17",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 18,
+    "caseId" : "VI18",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 19,
+    "caseId" : "VI19",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 20,
+    "caseId" : "VI20",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 21,
+    "caseId" : "VI21",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 22,
+    "caseId" : "VI22",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 23,
+    "caseId" : "VI23",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 24,
+    "caseId" : "VI24",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 25,
+    "caseId" : "VI25",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 26,
+    "caseId" : "VI26",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 27,
+    "caseId" : "VI27",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 28,
+    "caseId" : "VI28",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 29,
+    "caseId" : "VI29",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  }, {
+    "utf8CurrentSourceMatches" : true,
+    "analysisId" : 30,
+    "caseId" : "VI30",
+    "outcome" : "PASS",
+    "rawFlagsScoresModelPolicyMatch" : true
+  } ],
+  "countsBeforeManualWorkflow" : {
+    "chat_messages" : 0,
+    "comments" : 15,
+    "friend_notifications" : 0,
+    "moderation_admin_requests" : 1,
+    "moderation_analyses" : 32,
+    "moderation_jobs" : 31,
+    "posts" : 15,
+    "reports" : 0,
+    "stories" : 0
+  },
+  "allSourcesPublishedBeforeManualActions" : true,
+  "allFixtureAccountsActive" : true,
+  "mainWrites" : 0,
+  "outcome" : "PASS"
+}

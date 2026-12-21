@@ -1,69 +1,40 @@
-<template>
+﻿<template>
   <header class="navbar">
-    <div class="nav-brand">
-      <h1>Cirvia Admin</h1>
+    <div class="topbar-location">
+      <Button icon="pi pi-bars" text severity="secondary" rounded :disabled="busy" aria-label="Bật/tắt điều hướng" :aria-expanded="menuExpanded" :aria-controls="menuControls" @click="$emit('toggleNavigation')" />
+      <nav class="topbar-breadcrumb" aria-label="Đường dẫn" :inert="busy"><router-link to="/dashboard" class="breadcrumb-home" aria-label="Tổng quan"><i class="pi pi-home" aria-hidden="true" /></router-link><i class="pi pi-angle-right breadcrumb-divider" aria-hidden="true" /><span aria-current="page">{{ pageName }}</span></nav>
     </div>
     <div class="nav-actions">
-      <span class="user-greeting">{{ user?.displayName }} ({{ user?.role }})</span>
-      <button @click="onLogout" class="btn-logout">Đăng xuất</button>
+      <span class="workspace-label"><i class="pi pi-shield" aria-hidden="true" />Không gian quản trị</span>
+      <span class="topbar-divider" aria-hidden="true" />
+      <Button class="admin-menu-button" text severity="secondary" :disabled="busy" aria-label="Mở menu tài khoản quản trị" aria-haspopup="menu" aria-controls="admin-account-menu" @click="accountMenu?.toggle($event)"><UserAvatar v-if="user" :user="user" /><span class="admin-identity"><strong>{{ user?.displayName }}</strong><small>Quản trị viên</small></span><i class="pi pi-angle-down" aria-hidden="true" /></Button>
+      <Menu id="admin-account-menu" ref="accountMenu" :model="menuItems" popup />
     </div>
   </header>
 </template>
-
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import Button from 'primevue/button'
+import Menu from 'primevue/menu'
+import UserAvatar from '@/shared/components/UserAvatar.vue'
 import { useAuth } from '@/features/auth/application/use-auth'
-
-const router = useRouter()
-const { user, logout } = useAuth()
-
+import { useAdminUsers } from '@/features/users/application/use-admin-users'
+defineProps<{ menuExpanded: boolean; menuControls: string }>()
+const emit = defineEmits<{ logoutStart: []; toggleNavigation: [] }>()
+const router = useRouter(), route = useRoute(), { user, logout } = useAuth(), users = useAdminUsers()
+const busy = ref(false)
+const accountMenu = ref<InstanceType<typeof Menu> | null>(null)
+const pageNames: Record<string, string> = { dashboard: 'Tổng quan', users: 'Người dùng', posts: 'Bài viết', comments: 'Bình luận', reports: 'Báo cáo vi phạm', moderation: 'Kiểm duyệt AI' }
+const pageName = computed(() => pageNames[String(route.name)] || 'Cirvia Admin')
+const menuItems = computed(() => [{ label: 'Đăng xuất', icon: 'pi pi-sign-out', disabled: busy.value, command: onLogout }])
 async function onLogout() {
+  if (busy.value) return
+  busy.value = true
+  emit('logoutStart')
+  users.clear()
   await logout()
-  router.push('/login')
+  await router.replace('/login')
 }
 </script>
-
-<style scoped>
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #0f172a;
-  color: #f8fafc;
-  padding: 0.875rem 2rem;
-  border-bottom: 1px solid #334155;
-}
-
-.nav-brand h1 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #38bdf8;
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.user-greeting {
-  font-size: 0.875rem;
-  color: #cbd5e1;
-}
-
-.btn-logout {
-  background-color: #ef4444;
-  color: #ffffff;
-  border: none;
-  padding: 0.375rem 0.875rem;
-  border-radius: 4px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.btn-logout:hover {
-  background-color: #dc2626;
-}
-</style>
 

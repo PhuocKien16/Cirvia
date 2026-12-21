@@ -5,13 +5,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.cirvia.comments.entity.Comment;
-import vn.cirvia.comments.repository.CommentRepository;
+import vn.cirvia.comments.service.CommentReactionAccessService;
 import vn.cirvia.common.exception.BadRequestException;
 import vn.cirvia.common.exception.ConflictException;
 import vn.cirvia.common.exception.ResourceNotFoundException;
 import vn.cirvia.posts.entity.Post;
-import vn.cirvia.posts.entity.PostVisibility;
-import vn.cirvia.posts.repository.PostRepository;
+import vn.cirvia.posts.service.PostReactionAccessService;
 import vn.cirvia.reports.dto.CreateReportRequest;
 import vn.cirvia.reports.dto.ReportResponseDto;
 import vn.cirvia.reports.entity.Report;
@@ -19,41 +18,31 @@ import vn.cirvia.reports.entity.ReportState;
 import vn.cirvia.reports.entity.ReportTargetType;
 import vn.cirvia.reports.repository.ReportRepository;
 import vn.cirvia.users.entity.User;
-import vn.cirvia.users.repository.UserRepository;
+import vn.cirvia.users.service.UserService;
 
 @Service
 public class ReportService {
 
     private final ReportRepository reportRepository;
-    private final PostRepository postRepository;
-    private final CommentRepository commentRepository;
-    private final UserRepository userRepository;
+    private final PostReactionAccessService posts;
+    private final CommentReactionAccessService comments;
+    private final UserService users;
 
     public ReportService(ReportRepository reportRepository,
-                         PostRepository postRepository,
-                         CommentRepository commentRepository,
-                         UserRepository userRepository) {
+                         PostReactionAccessService posts,
+                         CommentReactionAccessService comments,
+                         UserService users) {
         this.reportRepository = reportRepository;
-        this.postRepository = postRepository;
-        this.commentRepository = commentRepository;
-        this.userRepository = userRepository;
+        this.posts = posts;this.comments = comments;this.users = users;
     }
 
     @Transactional
     public ReportResponseDto createReport(Long reporterId, CreateReportRequest request) {
-        User reporter = userRepository.findById(reporterId)
-                .orElseThrow(() -> new ResourceNotFoundException("Người dùng không tồn tại"));
-
         Post post = null;
         Comment comment = null;
 
         if (request.getTargetType() == ReportTargetType.POST) {
-            post = postRepository.findById(request.getTargetId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Bài viết không tồn tại"));
-
-            if (post.getVisibility() == PostVisibility.DELETED) {
-                throw new ResourceNotFoundException("Bài viết không tồn tại hoặc đã bị xóa");
-            }
+            post = posts.reportTarget(reporterId,request.getTargetId());
 
             if (post.getAuthor().getId().equals(reporterId)) {
                 throw new BadRequestException("Bạn không thể tự báo cáo bài viết của chính mình");
@@ -64,12 +53,7 @@ public class ReportService {
             }
 
         } else if (request.getTargetType() == ReportTargetType.COMMENT) {
-            comment = commentRepository.findById(request.getTargetId())
-                    .orElseThrow(() -> new ResourceNotFoundException("Bình luận không tồn tại"));
-
-            if (comment.getVisibility() == PostVisibility.DELETED) {
-                throw new ResourceNotFoundException("Bình luận không tồn tại hoặc đã bị xóa");
-            }
+            comment = comments.reportTarget(reporterId,request.getTargetId());
 
             if (comment.getAuthor().getId().equals(reporterId)) {
                 throw new BadRequestException("Bạn không thể tự báo cáo bình luận của chính mình");
@@ -81,6 +65,7 @@ public class ReportService {
         } else {
             throw new BadRequestException("Loại đối tượng báo cáo không hợp lệ");
         }
+        User reporter=users.findById(reporterId);
 
         String detail = request.getDetail() != null && !request.getDetail().isBlank()
                 ? request.getDetail().trim()
@@ -96,7 +81,12 @@ public class ReportService {
         );
 
         Report saved = reportRepository.save(report);
-        return ReportResponseDto.fromEntity(saved);
+        var response = ReportResponseDto.fromEntity(saved);
+        boolean readable = post != null ? posts.canRead(reporterId, post.getId())
+                : comments.canRead(reporterId, comment.getPost().getId(), comment.getId());
+        // A block must not prevent reporting harassment, nor turn report creation into a read bypass.
+        if (!readable) { response.setTargetSnippet(null); response.setTargetAuthorId(null); response.setTargetAuthorDisplayName(null); }
+        return response;
     }
 
     @Transactional(readOnly = true)

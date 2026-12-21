@@ -1,83 +1,161 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'community_theme.dart';
 
-class AppTheme {
-  // Stitch Design Tokens
-  static const Color primaryColor = Color(0xFF20BFA9);
-  static const Color primaryDarkColor = Color(0xFF179B89);
-  static const Color secondaryColor = Color(0xFF00A8D6);
-  static const Color mintBackground = Color(0xFFE5FFF4);
-  static const Color backgroundColor = Color(0xFFF8FAFB);
-  static const Color surfaceColor = Color(0xFFFFFFFF);
-  static const Color textPrimaryColor = Color(0xFF172B36);
-  static const Color textSecondaryColor = Color(0xFF7B8B95);
-  static const Color borderColor = Color(0xFFEBF1F4);
-  static const Color dividerColor = Color(0xFFF1F5F7);
-  static const Color errorColor = Color(0xFFEF4444);
+abstract final class AppTheme {
+  // Compatibility names for existing consumers. Runtime UI uses of(context).
+  static const primaryColor = CommunityTheme.brandBlue;
+  static const primaryDarkColor = CommunityTheme.brandDark;
+  static const secondaryColor = primaryDarkColor;
+  static const mintBackground = CommunityTheme.primaryTint;
+  static const backgroundColor = CommunityTheme.backgroundColor;
+  static const surfaceColor = CommunityTheme.surfaceColor;
+  static const textPrimaryColor = CommunityTheme.textPrimaryColor;
+  static const textSecondaryColor = CommunityTheme.textSecondaryColor;
+  static const borderColor = CommunityTheme.borderColor;
+  static const dividerColor = CommunityTheme.dividerColor;
+  static const errorColor = CommunityTheme.errorColor;
 
-  static ThemeData get lightTheme {
-    return ThemeData(
-      useMaterial3: true,
-      scaffoldBackgroundColor: backgroundColor,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: primaryColor,
-        primary: primaryColor,
-        secondary: secondaryColor,
-        surface: surfaceColor,
-        error: errorColor,
-      ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: surfaceColor,
-        foregroundColor: textPrimaryColor,
-        elevation: 0,
-        centerTitle: true,
-        titleTextStyle: TextStyle(
-          color: textPrimaryColor,
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          letterSpacing: -0.2,
-        ),
-      ),
-      cardTheme: CardThemeData(
-        color: surfaceColor,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: borderColor, width: 1),
-        ),
-        margin: EdgeInsets.zero,
-      ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: primaryColor,
-          foregroundColor: Colors.white,
-          minimumSize: const Size.fromHeight(48),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-          ),
-          textStyle: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-          ),
-          elevation: 0,
-        ),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: surfaceColor,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: borderColor),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: borderColor),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: primaryColor, width: 1.5),
-        ),
-      ),
-    );
+  static CommunityColors of(BuildContext context) => CommunityTheme.of(context);
+  static ThemeData get lightTheme => _theme(Brightness.light);
+  static ThemeData get darkTheme => _theme(Brightness.dark);
+
+  static SystemUiOverlayStyle overlay(Brightness brightness) {
+    final dark = brightness == Brightness.dark;
+    return SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+        statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor:
+            CommunityTheme.colors(brightness).backgroundColor,
+        systemNavigationBarIconBrightness:
+            dark ? Brightness.light : Brightness.dark);
+  }
+
+  static ThemeData _theme(Brightness brightness) {
+    final c = CommunityTheme.colors(brightness);
+    final base = ThemeData(useMaterial3: true, brightness: brightness);
+    final scheme =
+        ColorScheme.fromSeed(seedColor: primaryColor, brightness: brightness)
+            .copyWith(
+                primary: c.primaryColor,
+                onPrimary: brightness == Brightness.dark
+                    ? c.backgroundColor
+                    : Colors.white,
+                primaryContainer: c.primarySoft,
+                onPrimaryContainer: c.primaryDarkColor,
+                secondary: c.primaryDarkColor,
+                secondaryContainer: c.primaryTint,
+                onSecondaryContainer: c.textPrimaryColor,
+                surface: c.surfaceColor,
+                onSurface: c.textPrimaryColor,
+                onSurfaceVariant: c.textSecondaryColor,
+                outline: c.inputBorderColor,
+                outlineVariant: c.borderColor,
+                error: c.destructiveColor,
+                errorContainer: c.errorBackgroundColor,
+                onErrorContainer: c.destructiveColor);
+    final shape =
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(12));
+    final actionStyle = FilledButton.styleFrom(
+        backgroundColor: primaryColor,
+        foregroundColor: CommunityTheme.onBrand,
+        disabledBackgroundColor: c.borderColor,
+        disabledForegroundColor: c.textSecondaryColor,
+        minimumSize: const Size(0, 48),
+        shape: shape,
+        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600));
+    OutlineInputBorder border(Color color, [double width = 1]) =>
+        OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: color, width: width));
+    return base.copyWith(
+        colorScheme: scheme,
+        scaffoldBackgroundColor: c.backgroundColor,
+        canvasColor: c.surfaceColor,
+        dividerColor: c.dividerColor,
+        textTheme: base.textTheme.apply(
+            bodyColor: c.textPrimaryColor, displayColor: c.textPrimaryColor),
+        iconTheme: IconThemeData(color: c.textSecondaryColor),
+        appBarTheme: AppBarTheme(
+            backgroundColor: c.surfaceColor,
+            foregroundColor: c.textPrimaryColor,
+            elevation: 0,
+            surfaceTintColor: Colors.transparent,
+            scrolledUnderElevation: 0,
+            systemOverlayStyle: overlay(brightness),
+            centerTitle: true,
+            titleTextStyle: TextStyle(
+                color: c.textPrimaryColor,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                letterSpacing: -.2)),
+        cardTheme: CardThemeData(
+            color: c.surfaceColor,
+            elevation: 0,
+            surfaceTintColor: Colors.transparent,
+            margin: EdgeInsets.zero,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(
+                    color: c.dark ? c.borderColor : c.borderSoftColor))),
+        filledButtonTheme: FilledButtonThemeData(style: actionStyle),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+            style: actionStyle.copyWith(
+                elevation: const WidgetStatePropertyAll(0))),
+        outlinedButtonTheme: OutlinedButtonThemeData(
+            style: OutlinedButton.styleFrom(
+                foregroundColor: c.primaryColor,
+                side: BorderSide(color: c.borderColor),
+                minimumSize: const Size(0, 48),
+                shape: shape)),
+        textButtonTheme: TextButtonThemeData(
+            style: TextButton.styleFrom(foregroundColor: c.primaryColor)),
+        inputDecorationTheme: InputDecorationTheme(
+            filled: true,
+            fillColor: c.surfaceColor,
+            hintStyle: TextStyle(color: c.textMutedColor),
+            errorStyle: TextStyle(color: c.destructiveColor),
+            prefixIconColor: c.textSecondaryColor,
+            suffixIconColor: c.textSecondaryColor,
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            border: border(c.borderColor),
+            enabledBorder: border(c.inputBorderColor),
+            focusedBorder: border(c.primaryColor, 1.5),
+            errorBorder: border(c.destructiveColor),
+            focusedErrorBorder: border(c.destructiveColor, 1.5)),
+        textSelectionTheme: TextSelectionThemeData(
+            cursorColor: c.primaryColor,
+            selectionColor: c.primarySoft,
+            selectionHandleColor: c.primaryColor),
+        progressIndicatorTheme:
+            ProgressIndicatorThemeData(color: c.primaryColor),
+        popupMenuTheme: PopupMenuThemeData(
+            color: c.dark ? c.elevatedSurfaceColor : c.surfaceColor,
+            surfaceTintColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+                side: BorderSide(color: c.borderColor))),
+        dialogTheme: DialogThemeData(
+            backgroundColor: c.surfaceColor,
+            surfaceTintColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20))),
+        bottomSheetTheme: BottomSheetThemeData(
+            backgroundColor: c.surfaceColor,
+            surfaceTintColor: Colors.transparent,
+            shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(24)))),
+        snackBarTheme: SnackBarThemeData(
+            behavior: SnackBarBehavior.floating,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            backgroundColor:
+                c.dark ? c.elevatedSurfaceColor : CommunityTheme.mediaCanvas,
+            contentTextStyle: const TextStyle(color: Colors.white),
+            actionTextColor: const Color(0xFF93C5FD)),
+        badgeTheme: const BadgeThemeData(
+            backgroundColor: primaryColor, textColor: Colors.white));
   }
 }

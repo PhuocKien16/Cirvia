@@ -1,0 +1,7 @@
+{
+  "protectedFilesUnchanged": true,
+  "protectedFilesChecked": 47,
+  "deletedBaselineFiles": [],
+  "newUploadArtifactsOrConcurrentFiles": 30,
+  "localUntrackedConfigurationChange": "backend/.env.local: project ID and owner-authorized external credential path; ignored, no credential copied"
+}

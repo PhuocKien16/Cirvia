@@ -21,7 +21,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+// Keep authentication fixtures independent of password-reset suites sharing cirviatest.
+@SpringBootTest(properties = "spring.datasource.url=jdbc:h2:mem:commentReplySecurity;DB_CLOSE_DELAY=-1;MODE=MySQL")
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 public class CommentReplyDeleteSecurityTest {
@@ -69,10 +70,7 @@ public class CommentReplyDeleteSecurityTest {
 
         // Step 4: Register & Login Account B (user_comment_b@cirvia.vn)
         RegisterRequest regB = new RegisterRequest("user_comment_b@cirvia.vn", "UserB@Cirvia2026!", "User B");
-        mockMvc.perform(post("/api/v1/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(regB)))
-                .andExpect(status().isCreated());
+        vn.cirvia.auth.RegistrationTestSupport.verified(mockMvc, objectMapper, regB);
 
         LoginRequest loginB = new LoginRequest("user_comment_b@cirvia.vn", "UserB@Cirvia2026!");
         MvcResult resLoginB = mockMvc.perform(post("/api/v1/auth/login")

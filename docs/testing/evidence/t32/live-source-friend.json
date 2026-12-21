@@ -1,0 +1,45 @@
+{
+  "actualHttp": true,
+  "mainDatabaseWrites": 0,
+  "schema": "cirvia_t32_emulator_20261121_001",
+  "command": "friend",
+  "at": "2026-11-21T13:48:08.704430+00:00",
+  "sourceTrigger": "real authorized REST API fixture",
+  "result": {
+    "requestId": 1,
+    "duplicateHttp": 409,
+    "recipient": "B"
+  },
+  "httpTrace": [
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "actor": "fixture-login",
+      "http": 200
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/friends/requests",
+      "actor": "A",
+      "http": 201
+    },
+    {
+      "method": "POST",
+      "route": "/api/v1/friends/requests",
+      "actor": "A",
+      "http": 409
+    }
+  ]
+}

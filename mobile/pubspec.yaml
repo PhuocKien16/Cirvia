@@ -9,17 +9,24 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  http: ^1.2.2
+  http: ^1.6.0
+  firebase_core: 5.2.0
+  firebase_messaging: 17.1.0
   flutter_secure_storage: ^9.2.2
   shared_preferences: ^2.3.3
   cupertino_icons: ^1.0.8
   image_picker: ^1.1.2
+  video_player: 2.14.1
+  crypto: ^3.0.8
   intl: ^0.19.0
-
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  flutter_driver:
     sdk: flutter
   flutter_lints: ^5.0.0
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/branding/cirvia_logo.png

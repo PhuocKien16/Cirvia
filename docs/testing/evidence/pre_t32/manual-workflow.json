@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-11-20T16:57:24.651Z",
+  "mode": "REAL_REST_MYSQL_SYNTHETIC_MANUAL_ACTIONS",
+  "aiRequests": 0,
+  "checks": [
+    {
+      "id": "MANUAL-REPORT-REVIEW",
+      "outcome": "PASS",
+      "reportId": 1,
+      "latestReviewerRecorded": true,
+      "targetStillPublished": true,
+      "staleReviewConflict": true
+    },
+    {
+      "id": "DELETED-POST-AI-PRIVACY",
+      "outcome": "PASS",
+      "sourceState": "DELETED",
+      "contentText": null,
+      "retryDenied": true
+    },
+    {
+      "id": "REPORT-DELETED-SNIPPET",
+      "outcome": "FAIL",
+      "adminOnly": true,
+      "topLevelTargetText": null,
+      "nestedTargetSnippetRetained": true,
+      "reportId": 1,
+      "severity": "P2",
+      "reason": "Linked Reports returns a deleted source snippet while AI detail masks deleted text; retention/display policy needs review."
+    },
+    {
+      "id": "DELETED-COMMENT-AI-PRIVACY",
+      "outcome": "PASS",
+      "sourceState": "DELETED",
+      "contentText": null
+    }
+  ],
+  "result": "PARTIAL",
+  "providerAdmissionsBefore": 34,
+  "providerAdmissionsAfter": 34,
+  "finishedAt": "2026-11-20T16:57:27.043Z"
+}

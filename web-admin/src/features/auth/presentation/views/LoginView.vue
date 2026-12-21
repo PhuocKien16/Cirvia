@@ -48,7 +48,7 @@
           </button>
         </form>
 
-        <div class="demo-hints">
+        <div v-if="env.dataMode === 'mock'" class="demo-hints">
           <p><strong>Tài khoản mặc định:</strong></p>
           <p>Admin: <code>admin@cirvia.vn</code> / <code>Admin@Cirvia2026!</code></p>
           <p>User: <code>user@cirvia.vn</code> / <code>User@Cirvia2026!</code> (Bị từ chối quyền)</p>
@@ -62,14 +62,16 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '@/features/auth/application/use-auth'
+import { env } from '@/core/config/env'
 
 const router = useRouter()
 const { login, loading, errorMessage } = useAuth()
 
-const email = ref('admin@cirvia.vn')
-const password = ref('Admin@Cirvia2026!')
+const email = ref('')
+const password = ref('')
 
 async function handleLogin() {
+  if (loading.value) return
   const success = await login(email.value, password.value)
   if (success) {
     router.push('/dashboard')

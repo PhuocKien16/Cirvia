@@ -1,0 +1,7 @@
+{
+  "dryRun": true,
+  "messagesDelivered": 0,
+  "rawTokensUsed": false,
+  "status": "LIVE_FCM_VALIDATE_ONLY_PASS",
+  "authorizationAndApiAccepted": true
+}

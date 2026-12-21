@@ -1,0 +1,8 @@
+{
+  "command": [
+    "node",
+    "node_modules/vue-tsc/bin/vue-tsc.js",
+    "--noEmit"
+  ],
+  "exitCode": 0
+}

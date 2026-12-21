@@ -57,9 +57,10 @@ public class MultiUserInteractionFlowTest {
                 .andExpect(jsonPath("$.text").value("Hôm nay thời tiết Đà Nẵng thật đẹp!"));
 
         // Step 3: Create a post with one image
+        String uploadedImage = vn.cirvia.media.MediaTestSupport.upload(mockMvc, objectMapper, tokenA);
         CreatePostRequest imagePostReq = new CreatePostRequest(
                 "Khám phá quán cà phê view hồ Tây siêu xinh.",
-                "/uploads/cafe_tayho.jpg",
+                uploadedImage,
                 "Quận Tây Hồ, Hà Nội"
         );
         MvcResult resImgPost = mockMvc.perform(post("/api/v1/posts")
@@ -67,7 +68,7 @@ public class MultiUserInteractionFlowTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(imagePostReq)))
                 .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.imageUrl").value("/uploads/cafe_tayho.jpg"))
+                .andExpect(jsonPath("$.imageUrl").value(uploadedImage))
                 .andReturn();
         long postAId = objectMapper.readTree(resImgPost.getResponse().getContentAsString()).get("id").asLong();
 
@@ -107,10 +108,7 @@ public class MultiUserInteractionFlowTest {
 
         // Step 9: Register & Login with Account B
         RegisterRequest registerB = new RegisterRequest("user_b@cirvia.vn", "UserB@Cirvia2026!", "Minh Thư");
-        mockMvc.perform(post("/api/v1/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(registerB)))
-                .andExpect(status().isCreated());
+        vn.cirvia.auth.RegistrationTestSupport.verified(mockMvc, objectMapper, registerB);
 
         LoginRequest loginB = new LoginRequest("user_b@cirvia.vn", "UserB@Cirvia2026!");
         MvcResult resLoginB = mockMvc.perform(post("/api/v1/auth/login")
@@ -162,7 +160,7 @@ public class MultiUserInteractionFlowTest {
         Post persistedPost = postRepository.findById(postAId).orElse(null);
         assertNotNull(persistedPost);
         assertEquals("Khám phá quán cà phê view hồ Tây siêu xinh.", persistedPost.getText());
-        assertEquals("/uploads/cafe_tayho.jpg", persistedPost.getImageUrl());
+        assertEquals(uploadedImage, persistedPost.getImageUrl());
         assertEquals("Quận Tây Hồ, Hà Nội", persistedPost.getLocationName());
     }
 }

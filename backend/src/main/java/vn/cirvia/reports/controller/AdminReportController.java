@@ -15,6 +15,13 @@ import vn.cirvia.common.security.UserPrincipal;
 import vn.cirvia.reports.dto.ReportResponseDto;
 import vn.cirvia.reports.entity.ReportState;
 import vn.cirvia.reports.service.ReportService;
+import vn.cirvia.reports.service.AdminReportService;
+import vn.cirvia.reports.dto.AdminReportDetailDto;
+import vn.cirvia.reports.dto.ReviewReportRequest;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/api/v1/admin/reports")
@@ -22,9 +29,11 @@ import vn.cirvia.reports.service.ReportService;
 public class AdminReportController {
 
     private final ReportService reportService;
+    private final AdminReportService adminReports;
 
-    public AdminReportController(ReportService reportService) {
+    public AdminReportController(ReportService reportService, AdminReportService adminReports) {
         this.reportService = reportService;
+        this.adminReports = adminReports;
     }
 
     @GetMapping
@@ -42,6 +51,15 @@ public class AdminReportController {
         PageRequest pageRequest = PageRequest.of(page, cappedSize, Sort.by("createdAt").descending());
         Page<ReportResponseDto> reports = reportService.getAdminReports(state, pageRequest);
         return ResponseEntity.ok(reports);
+    }
+
+    @GetMapping("/{id}")
+    public AdminReportDetailDto detail(@PathVariable String id) { return adminReports.detail(id); }
+
+    @PatchMapping("/{id}/review")
+    public AdminReportDetailDto review(@PathVariable String id, @Valid @RequestBody ReviewReportRequest request,
+            @AuthenticationPrincipal UserPrincipal principal) {
+        return adminReports.review(id, principal.getId(), request);
     }
 }
 

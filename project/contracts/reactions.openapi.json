@@ -1,0 +1,798 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Cirvia Reactions T31",
+    "version": "1.1.0",
+    "description": "V15 approved by owner. One reaction per viewer/target. Legacy Like fields count LIKE only; no reaction notification or private metadata. T31.6 reactor lists approved in ADR 0041 for Posts and Comments; read-only, viewer-filtered public projection. No schema change."
+  },
+  "paths": {
+    "/api/v1/posts/{postId}/reaction": {
+      "put": {
+        "tags": [
+          "Reactions"
+        ],
+        "summary": "Set or atomically switch my reaction",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized summary; Cache-Control: private, no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReactionSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid type/ID/JSON or unsupported field"
+          },
+          "403": {
+            "description": "Authentication required by existing Posts security entrypoint"
+          },
+          "404": {
+            "description": "Target unavailable under current post/comment/root/block rules; no count or content disclosed"
+          },
+          "409": {
+            "description": "Concurrency conflict requiring re-read; ordinary idempotent repeats return 200"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetReactionRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Reactions"
+        ],
+        "summary": "Remove my active reaction idempotently",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized summary; Cache-Control: private, no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReactionSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid type/ID/JSON or unsupported field"
+          },
+          "403": {
+            "description": "Authentication required by existing Posts security entrypoint"
+          },
+          "404": {
+            "description": "Target unavailable under current post/comment/root/block rules; no count or content disclosed"
+          },
+          "409": {
+            "description": "Concurrency conflict requiring re-read; ordinary idempotent repeats return 200"
+          }
+        }
+      }
+    },
+    "/api/v1/posts/{postId}/reactions": {
+      "get": {
+        "tags": [
+          "Reactions"
+        ],
+        "summary": "Get the authorized current reaction summary",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized summary; Cache-Control: private, no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReactionSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid type/ID/JSON or unsupported field"
+          },
+          "403": {
+            "description": "Authentication required by existing Posts security entrypoint"
+          },
+          "404": {
+            "description": "Target unavailable under current post/comment/root/block rules; no count or content disclosed"
+          },
+          "409": {
+            "description": "Concurrency conflict requiring re-read; ordinary idempotent repeats return 200"
+          }
+        }
+      }
+    },
+    "/api/v1/posts/{postId}/comments/{commentId}/reaction": {
+      "put": {
+        "tags": [
+          "Reactions"
+        ],
+        "summary": "Set or atomically switch my reaction",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "commentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized summary; Cache-Control: private, no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReactionSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid type/ID/JSON or unsupported field"
+          },
+          "403": {
+            "description": "Authentication required by existing Posts security entrypoint"
+          },
+          "404": {
+            "description": "Target unavailable under current post/comment/root/block rules; no count or content disclosed"
+          },
+          "409": {
+            "description": "Concurrency conflict requiring re-read; ordinary idempotent repeats return 200"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetReactionRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Reactions"
+        ],
+        "summary": "Remove my active reaction idempotently",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "commentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized summary; Cache-Control: private, no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReactionSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid type/ID/JSON or unsupported field"
+          },
+          "403": {
+            "description": "Authentication required by existing Posts security entrypoint"
+          },
+          "404": {
+            "description": "Target unavailable under current post/comment/root/block rules; no count or content disclosed"
+          },
+          "409": {
+            "description": "Concurrency conflict requiring re-read; ordinary idempotent repeats return 200"
+          }
+        }
+      }
+    },
+    "/api/v1/posts/{postId}/comments/{commentId}/reactions": {
+      "get": {
+        "tags": [
+          "Reactions"
+        ],
+        "summary": "Get the authorized current reaction summary",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "commentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current authorized summary; Cache-Control: private, no-store",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReactionSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid type/ID/JSON or unsupported field"
+          },
+          "403": {
+            "description": "Authentication required by existing Posts security entrypoint"
+          },
+          "404": {
+            "description": "Target unavailable under current post/comment/root/block rules; no count or content disclosed"
+          },
+          "409": {
+            "description": "Concurrency conflict requiring re-read; ordinary idempotent repeats return 200"
+          }
+        }
+      }
+    },
+    "/api/v1/posts/{postId}/reactions/users": {
+      "get": {
+        "tags": [
+          "Reactions"
+        ],
+        "operationId": "listPostReactors",
+        "summary": "List authorized visible reactors",
+        "description": "Read-only, userId ASC. Revalidates target/post/root on every request. Filter ACTIVE and both-direction blocks before counts and pagination. Count and rows share one repeatable-read transaction; separate pages can shift under concurrent mutations. No private user fields.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "LIKE",
+                "LOVE",
+                "CARE",
+                "HAHA",
+                "WOW",
+                "SAD",
+                "ANGRY"
+              ]
+            },
+            "description": "Omit for All."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized filtered page. Cache-Control: private, no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReactorPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid type/page/size or nonnumeric parameter."
+          },
+          "403": {
+            "description": "Authentication required by the existing security entrypoint."
+          },
+          "404": {
+            "description": "Unavailable post/comment/root, mismatched comment/post or denied access; no count or identity disclosed."
+          },
+          "409": {
+            "description": "Transient database error; retry the read."
+          }
+        }
+      }
+    },
+    "/api/v1/posts/{postId}/comments/{commentId}/reactions/users": {
+      "get": {
+        "tags": [
+          "Reactions"
+        ],
+        "operationId": "listCommentReactors",
+        "summary": "List authorized visible reactors",
+        "description": "Read-only, userId ASC. Revalidates target/post/root on every request. Filter ACTIVE and both-direction blocks before counts and pagination. Count and rows share one repeatable-read transaction; separate pages can shift under concurrent mutations. No private user fields.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "commentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "LIKE",
+                "LOVE",
+                "CARE",
+                "HAHA",
+                "WOW",
+                "SAD",
+                "ANGRY"
+              ]
+            },
+            "description": "Omit for All."
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Authorized filtered page. Cache-Control: private, no-store.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReactorPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid type/page/size or nonnumeric parameter."
+          },
+          "403": {
+            "description": "Authentication required by the existing security entrypoint."
+          },
+          "404": {
+            "description": "Unavailable post/comment/root, mismatched comment/post or denied access; no count or identity disclosed."
+          },
+          "409": {
+            "description": "Transient database error; retry the read."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ReactionSummary": {
+        "type": "object",
+        "required": [
+          "totalCount",
+          "counts",
+          "myReaction",
+          "likeCount",
+          "isLiked"
+        ],
+        "properties": {
+          "totalCount": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "counts": {
+            "type": "object",
+            "required": [
+              "LIKE",
+              "LOVE",
+              "CARE",
+              "HAHA",
+              "WOW",
+              "SAD",
+              "ANGRY"
+            ],
+            "properties": {
+              "LIKE": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "LOVE": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "CARE": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "HAHA": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "WOW": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "SAD": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "ANGRY": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "myReaction": {
+            "type": "string",
+            "enum": [
+              "LIKE",
+              "LOVE",
+              "CARE",
+              "HAHA",
+              "WOW",
+              "SAD",
+              "ANGRY"
+            ],
+            "nullable": true
+          },
+          "likeCount": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "LIKE-only count; equals counts.LIKE."
+          },
+          "isLiked": {
+            "type": "boolean",
+            "description": "True exactly when myReaction is LIKE."
+          }
+        }
+      },
+      "SetReactionRequest": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "LIKE",
+              "LOVE",
+              "CARE",
+              "HAHA",
+              "WOW",
+              "SAD",
+              "ANGRY"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Reactor": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "displayName",
+          "avatarUrl",
+          "reactionType"
+        ],
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Existing public User avatar URL/path; no private media credentials."
+          },
+          "reactionType": {
+            "type": "string",
+            "enum": [
+              "LIKE",
+              "LOVE",
+              "CARE",
+              "HAHA",
+              "WOW",
+              "SAD",
+              "ANGRY"
+            ]
+          }
+        }
+      },
+      "VisibleReactionSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "totalCount",
+          "counts"
+        ],
+        "description": "ACTIVE, non-blocked users only, before type filter; totals can be lower than the unchanged legacy/global summary. totalCount equals sum(counts).",
+        "properties": {
+          "totalCount": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "counts": {
+            "type": "object",
+            "required": [
+              "LIKE",
+              "LOVE",
+              "CARE",
+              "HAHA",
+              "WOW",
+              "SAD",
+              "ANGRY"
+            ],
+            "properties": {
+              "LIKE": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "LOVE": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "CARE": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "HAHA": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "WOW": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "SAD": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
+              "ANGRY": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "ReactorPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "items",
+          "totalElements",
+          "totalPages",
+          "currentPage",
+          "visibleSummary"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "$ref": "#/components/schemas/Reactor"
+            }
+          },
+          "totalElements": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "currentPage": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "visibleSummary": {
+            "$ref": "#/components/schemas/VisibleReactionSummary"
+          }
+        }
+      }
+    }
+  }
+}

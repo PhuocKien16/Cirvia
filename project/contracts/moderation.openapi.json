@@ -1,0 +1,799 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Cirvia T31.8 Moderation Upgrade",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/admin/moderation/jobs": {
+      "get": {
+        "summary": "ADMIN real durable jobs and global queue counts",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          },
+          {
+            "name": "targetType",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "POST",
+                "COMMENT"
+              ]
+            }
+          },
+          {
+            "name": "jobStatus",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "QUEUED",
+                "PROCESSING",
+                "COMPLETED",
+                "FAILED",
+                "SUPERSEDED"
+              ]
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^[A-Za-z0-9._:-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Real queue page; unknown worker outcome is explicit, not a fake analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueuePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, fields or pagination"
+          },
+          "403": {
+            "description": "Invalid, expired, revoked session or non-ADMIN"
+          },
+          "503": {
+            "description": "Safe storage/provider configuration error; no sensitive payload"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/moderation/test-lab": {
+      "post": {
+        "summary": "ADMIN synthetic sandbox using the existing provider; never persists production AI history",
+        "description": "6 new requests/minute and 20/hour per ADMIN, 2 concurrent, shared process-local provider budget. Actor+UUID+text fingerprint replay cache lasts 15 minutes in this process; same UUID with different text is 409. No posts, reports, penalties, notifications or production KPI writes. No real personal text, media or private Chat access.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestLabRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Real result or honest FAILED/UNAVAILABLE result with no fake risk score",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestLabResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, fields or pagination"
+          },
+          "403": {
+            "description": "Invalid, expired, revoked session or non-ADMIN"
+          },
+          "409": {
+            "description": "UUID intent conflict or same request still running"
+          },
+          "429": {
+            "description": "Test Lab admission, capacity or concurrency limit"
+          },
+          "503": {
+            "description": "Safe storage/provider configuration error; no sensitive payload"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/moderation/jobs/{id}/retry": {
+      "post": {
+        "summary": "ADMIN explicit reanalysis with durable V18 audit and atomic requeue",
+        "description": "Owner-approved decision 0044. Current ACTIVE ADMIN, current authorized source/fingerprint/model/rule required. Terminal job only; 3 requests/admin/hour, 30 second per-job cooldown. Same actor UUID/intent replay never requeues. Audit and requeue commit together, dispatch only after commit. Adds at most 2 claims to the lifetime attempt counter, each at most 2 provider HTTP attempts; no bulk action or auto enforcement.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Audit receipt; accepted/queued is not a completed analysis",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetryReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, fields or pagination"
+          },
+          "403": {
+            "description": "Invalid, expired, revoked session or non-ADMIN"
+          },
+          "404": {
+            "description": "Job not found"
+          },
+          "409": {
+            "description": "Busy, superseded, source/config changed, expected-attempt conflict or UUID intent conflict"
+          },
+          "429": {
+            "description": "Durable actor limit or per-job cooldown"
+          },
+          "503": {
+            "description": "Safe storage/provider configuration error; no sensitive payload"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/moderation/jobs/{id}/requests": {
+      "get": {
+        "summary": "ADMIN paginated audit metadata for reanalysis requests",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000,
+              "default": 0
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Audit only; no raw content, credentials or email",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid ID, fields or pagination"
+          },
+          "403": {
+            "description": "Invalid, expired, revoked session or non-ADMIN"
+          },
+          "503": {
+            "description": "Safe storage/provider configuration error; no sensitive payload"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ModerationJob": {
+        "type": "object",
+        "required": [
+          "id",
+          "targetType",
+          "targetId",
+          "jobStatus",
+          "attemptCount",
+          "configuredModel",
+          "createdAt",
+          "updatedAt",
+          "nextAttemptAt",
+          "lockedUntil",
+          "latestAnalysisId",
+          "latestAnalysisAttempt",
+          "errorCode"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "targetType": {
+            "type": "string",
+            "enum": [
+              "POST",
+              "COMMENT"
+            ]
+          },
+          "targetId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "jobStatus": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "PROCESSING",
+              "COMPLETED",
+              "FAILED",
+              "SUPERSEDED"
+            ]
+          },
+          "attemptCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "configuredModel": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "nextAttemptAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "lockedUntil": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "latestAnalysisId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "nullable": true
+          },
+          "latestAnalysisAttempt": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "nullable": true
+          },
+          "errorCode": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "QueueCounts": {
+        "type": "object",
+        "required": [
+          "queued",
+          "processing",
+          "failed",
+          "completed",
+          "superseded"
+        ],
+        "properties": {
+          "queued": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "processing": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "superseded": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "description": "Global database job totals, independent of queue and analysis filters."
+      },
+      "QueuePage": {
+        "type": "object",
+        "required": [
+          "content",
+          "totalElements",
+          "totalPages",
+          "number",
+          "size",
+          "counts",
+          "asOf"
+        ],
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModerationJob"
+            }
+          },
+          "totalElements": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "counts": {
+            "$ref": "#/components/schemas/QueueCounts"
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ModerationAudit": {
+        "type": "object",
+        "required": [
+          "id",
+          "requestedById",
+          "clientRequestId",
+          "jobId",
+          "sourceAnalysisId",
+          "sourceFingerprint",
+          "actionType",
+          "reasonCode",
+          "attemptBaseline",
+          "requestedAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "requestedById": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "jobId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "sourceAnalysisId": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "nullable": true
+          },
+          "sourceFingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "actionType": {
+            "type": "string",
+            "enum": [
+              "REANALYZE"
+            ]
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "RETRY_FAILURE",
+              "REVIEW_AGAIN"
+            ]
+          },
+          "attemptBaseline": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "requestedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AuditPage": {
+        "type": "object",
+        "required": [
+          "content",
+          "totalElements",
+          "totalPages",
+          "number",
+          "size"
+        ],
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModerationAudit"
+            }
+          },
+          "totalElements": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      },
+      "RetryRequest": {
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "expectedAttemptCount",
+          "reasonCode"
+        ],
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "expectedAttemptCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483645
+          },
+          "reasonCode": {
+            "type": "string",
+            "enum": [
+              "RETRY_FAILURE",
+              "REVIEW_AGAIN"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "RetryReceipt": {
+        "type": "object",
+        "required": [
+          "audit",
+          "jobStatus",
+          "alreadyRequested"
+        ],
+        "properties": {
+          "audit": {
+            "$ref": "#/components/schemas/ModerationAudit"
+          },
+          "jobStatus": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "PROCESSING",
+              "COMPLETED",
+              "FAILED",
+              "SUPERSEDED"
+            ]
+          },
+          "alreadyRequested": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TestLabRequest": {
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "text",
+          "synthetic"
+        ],
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000,
+            "description": "Synthetic Vietnamese text only; backend limit is 3000 UTF-16 code units, no real personal content."
+          },
+          "synthetic": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProviderResult": {
+        "type": "object",
+        "required": [
+          "analysisStatus",
+          "providerFlagged",
+          "categoryFlags",
+          "categoryScores",
+          "categoryAppliedInputTypes",
+          "model",
+          "providerRequestId",
+          "errorCode",
+          "attempts"
+        ],
+        "properties": {
+          "analysisStatus": {
+            "type": "string",
+            "enum": [
+              "COMPLETED",
+              "FAILED",
+              "UNAVAILABLE"
+            ]
+          },
+          "providerFlagged": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "categoryFlags": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "boolean",
+              "nullable": true
+            }
+          },
+          "categoryScores": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "categoryAppliedInputTypes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "image"
+                ]
+              }
+            }
+          },
+          "model": {
+            "type": "string",
+            "nullable": true
+          },
+          "providerRequestId": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          }
+        },
+        "description": "Genuine provider result. Non-COMPLETED has empty maps and null flagged/model/request ID; never a fabricated safe classification. Only text is submitted by Cirvia."
+      },
+      "ModerationDecision": {
+        "type": "object",
+        "required": [
+          "recommendedAction",
+          "priorityLevel",
+          "riskPriorityScore",
+          "ruleVersion",
+          "reasonCodes"
+        ],
+        "properties": {
+          "recommendedAction": {
+            "type": "string",
+            "enum": [
+              "ALLOW",
+              "WARNING",
+              "REVIEW"
+            ],
+            "nullable": true
+          },
+          "priorityLevel": {
+            "type": "string",
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH"
+            ],
+            "nullable": true
+          },
+          "riskPriorityScore": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "nullable": true
+          },
+          "ruleVersion": {
+            "type": "string"
+          },
+          "reasonCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Advisory only. Failed/unavailable analysis has null action/priority/risk. Numeric ranking is disabled by default; scores are not measured violation probability."
+      },
+      "TestLabResponse": {
+        "type": "object",
+        "required": [
+          "clientRequestId",
+          "provider",
+          "decision",
+          "evaluatedAt",
+          "configuredModel",
+          "redactionVersion",
+          "sandbox",
+          "persisted"
+        ],
+        "properties": {
+          "clientRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/ProviderResult"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/ModerationDecision"
+          },
+          "evaluatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "configuredModel": {
+            "type": "string"
+          },
+          "redactionVersion": {
+            "type": "string"
+          },
+          "sandbox": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "persisted": {
+            "type": "boolean",
+            "enum": [
+              false
+            ]
+          }
+        }
+      }
+    }
+  }
+}

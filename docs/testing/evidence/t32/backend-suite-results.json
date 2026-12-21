@@ -1,0 +1,844 @@
+{
+  "suites": [
+    {
+      "name": "vn.cirvia.auth.AccountSessionSafetyIntegrationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "45.198",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.auth.AuthFlowTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.764",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.auth.EmailOtpRegistrationIntegrationTest",
+      "tests": "15",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "28.073",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.auth.HealthControllerTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.035",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.auth.PasswordChangeIntegrationTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "27.46",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.auth.PasswordRecoveryAvailabilityTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.616",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.auth.PasswordRecoveryIntegrationTest",
+      "tests": "19",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "20.256",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.auth.PasswordRecoveryMailerTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.119",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.auth.PasswordRecoveryMigrationMySqlTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "0.001",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "v11PreservesAllExistingUserAndSessionData",
+          "reason": "Environment variable [TASK1718_MYSQL_URL] does not exist"
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.auth.RegistrationAdapterTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.auth.RegistrationMigrationMySqlTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "0.0",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "additiveV10PreservesLegacyAccountsAndFlywayHistory",
+          "reason": "Environment variable [TASK16_MYSQL_URL] does not exist"
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.blocking.UserBlockingIntegrationTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "26.069",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "mysqlV8ForeignKeysUniqueAndNoSelfBlockConstraints",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.chat.ChatAudioIntegrationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "5",
+      "time": "0.001",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "expiredReadyAndAlreadyClaimedAttachmentsCannotBeSentAgain",
+          "reason": "Environment variable [T316_AUDIO_FIXTURE] does not exist"
+        },
+        {
+          "name": "v16ChecksRejectFakeDimensionsMissingCodecDurationAndVoiceCaption",
+          "reason": "Environment variable [T316_AUDIO_FIXTURE] does not exist"
+        },
+        {
+          "name": "audioUploadRejectsActualVideoAndMp3TracksEvenInsideMp4Containers",
+          "reason": "Environment variable [T316_AUDIO_FIXTURE] does not exist"
+        },
+        {
+          "name": "invalidDeclarationsCorruptAudioAndMessageShapesNeverCreateVoiceMessages",
+          "reason": "Environment variable [T316_AUDIO_FIXTURE] does not exist"
+        },
+        {
+          "name": "realAudioPersistsAndReplaysOnceWithPrivateRangeReadUnreadAndHistory",
+          "reason": "Environment variable [T316_AUDIO_FIXTURE] does not exist"
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.chat.ChatContractTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.121",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.chat.ChatRestartPersistenceTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "2",
+      "time": "0.001",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "writeThenCloseAllApplicationPersistenceResources",
+          "reason": "Environment variable [T27_MYSQL_URL] does not exist"
+        },
+        {
+          "name": "newApplicationContextReadsPersistedHistoryAndSessionAfterRestart",
+          "reason": "Environment variable [T27_MYSQL_URL] does not exist"
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.chat.ChatRestIntegrationTest",
+      "tests": "22",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "26.048",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "actualMp4ProbeDecodeUploadAndProtectedPlayback",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.chat.media.ChatAudioPolicyTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.chat.media.ChatMediaInspectorTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.047",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.chat.realtime.ChatWebSocketIntegrationTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "2",
+      "time": "25.608",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "audioUsesRealHttpAndSocketWithPrivateHeadRangeAndIdempotentReconnect",
+          "reason": "Environment variable [T316_AUDIO_FIXTURE] does not exist"
+        },
+        {
+          "name": "imageAndVideoEventsContainOnlyActualProtectedMetadata",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.chat.UtcMicrosecondTimestampTypeTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.102",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.comments.CommentReplyDeleteSecurityTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.943",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.common.ClientDisconnectResolverTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.006",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.common.config.FlywayMigrationConfigurationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.413",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.common.config.HibernateDialectConfigurationTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.016",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.common.config.HibernateDialectIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.214",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.common.exception.GlobalExceptionHandlerTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.043",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.community.CommunityModuleEndToEndIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.634",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.enforcement.EnforcementWorkflowIntegrationTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.146",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.enforcement.policy.AppealPolicyTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.079",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.enforcement.policy.EnforcementPolicyTest",
+      "tests": "20",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.041",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.friends.FriendPrivacyIntegrationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "15.398",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.friends.FriendRequestIntegrationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "18.015",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "mysqlMigrationEnforcesCanonicalPairForeignKeysAndChecks",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.friends.FriendsManagementIntegrationTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "15.427",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "mysqlV6AcceptsRemovedAndPreservesOtherConstraints",
+          "reason": ""
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.likes.ReactionContractTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.472",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.likes.ReactionIntegrationTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "29.514",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.likes.ReactorListIntegrationTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "16.511",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.media.EnforcementMediaAccessIntegrationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.981",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.media.MediaStorageFailureTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.398",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.AutomaticModerationIntegrationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "11.418",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.DurableModerationFailureTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.489",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.DurableModerationIntegrationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.137",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationDisabledApiTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.825",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationEngineTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.023",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationPolicyTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.019",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationReanalysisIntegrationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.73",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationRecoveryTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.014",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationSourceAvailabilityTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.003",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationSourceStateTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.257",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationTestLabTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.03",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationUpgradeIntegrationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.989",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationVietnameseFixturesTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.009",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.ModerationVisibilityIntegrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "13.738",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.moderation.OpenAiModerationProviderTest",
+      "tests": "25",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.121",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.notifications.FirebasePushGatewayTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.026",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.notifications.FriendNotificationIntegrationTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "12.995",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.notifications.push.FirebasePushMessageTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.113",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.notifications.PushIntegrationTest",
+      "tests": "20",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "27.381",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.posts.AdminContentBrowserBridgeTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "0.001",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "browserDeletionMustOnlyTouchH2",
+          "reason": "System property [t23.browser] does not exist"
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.posts.AdminContentIntegrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.659",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.posts.MultipleImagesMigrationMySqlTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "0.0",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "additiveV12PreservesLegacyDataWithoutBackfill",
+          "reason": "Environment variable [TASK_D6A_MYSQL_URL] does not exist"
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.posts.MultiplePostImagesIntegrationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.122",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.posts.MultiUserInteractionFlowTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.498",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.posts.MultiUserPermissionsConsistencyTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.136",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.posts.PostEditDeleteSecurityTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.064",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.posts.PostFlowTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.442",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.posts.SavedPostIntegrationTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "13.883",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.reports.AdminReportReviewIntegrationTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "11.773",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.reports.ReportReviewBrowserBridgeTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "0.002",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "actualBrowserReviewOnlyUsesH2AndNeverPunishesTarget",
+          "reason": "System property [t24.browser] does not exist"
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.reports.ReportSecurityIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.353",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.reports.T319ReportPrivacyIntegrationTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "8.379",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.stories.StoryIntegrationTest",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "12.838",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.users.AdminUserManagementIntegrationTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "9.241",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.users.ProfileAvatarAndVisibilityIntegrationTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.978",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.users.UserProfileSecurityIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.496",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.users.UserSearchIntegrationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.202",
+      "timestamp": null,
+      "skippedCases": []
+    }
+  ],
+  "totals": {
+    "tests": 448,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 18
+  }
+}

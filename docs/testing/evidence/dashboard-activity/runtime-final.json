@@ -1,0 +1,16 @@
+{
+  "backendPort": 8888,
+  "endpointDocumented": true,
+  "fcmbefore": {
+    "schemaReady": true,
+    "deliveryConfigured": true
+  },
+  "fcmAfter": {
+    "schemaReady": true,
+    "deliveryConfigured": true
+  },
+  "dedicatedBrowserSessionLoggedOut": true,
+  "devBackendLeftRunning": true,
+  "vitePreserved": true,
+  "secretsExported": false
+}

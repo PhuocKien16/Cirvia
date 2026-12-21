@@ -1,205 +1,82 @@
 <template>
-  <div class="dashboard-page">
-    <div class="welcome-banner">
-      <h2>Bảng điều khiển Quản trị viên</h2>
-      <p>Chào mừng, <strong>{{ user?.displayName }}</strong> ({{ user?.email }}) — Quyền: <span class="badge-role">{{ user?.role }}</span></p>
+  <section class="admin-page" aria-labelledby="dashboard-title">
+    <PageHeader title="Tổng quan" title-id="dashboard-title" subtitle="Theo dõi hoạt động và kiểm duyệt cộng đồng Cirvia"><template #actions><span v-if="state.loadedAt" class="last-updated"><i class="pi pi-check-circle" aria-hidden="true" />{{ state.loadedAt.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) }}</span><Button label="Làm mới" icon="pi pi-refresh" outlined severity="secondary" :loading="state.loading || activity.loading" @click="refreshDashboard" /></template></PageHeader>
+    <AdminLoadError v-if="state.error" :message="state.error" :needs-login="state.needsLogin" @retry="refreshDashboard" />
+    <div class="metric-grid" :aria-busy="state.loading">
+      <MetricCard label="Tổng người dùng" :value="state.counts.users" icon="pi-users" :loading="state.loading" tone="blue" :note="state.users ? `${state.users.active.toLocaleString('vi-VN')} đang hoạt động` : 'Toàn bộ người dùng và quản trị viên'" />
+      <MetricCard label="Tổng bài viết" :value="state.counts.posts" icon="pi-file" :loading="state.loading" tone="green" note="Toàn bộ trạng thái bài viết" />
+      <MetricCard label="Tổng bình luận" :value="state.counts.comments" icon="pi-comments" :loading="state.loading" tone="slate" note="Bao gồm bình luận và trả lời" />
+      <MetricCard label="Báo cáo chờ xử lý" :value="state.counts.pending" icon="pi-flag" :loading="state.loading" tone="amber" note="Cần quản trị viên xem xét" />
     </div>
-
-    <!-- Health Status Widget -->
-    <div class="card health-card">
-      <div class="card-header">
-        <h3>Trạng thái Kết nối Hệ thống</h3>
-        <button @click="fetchHealth" class="btn-refresh">Làm mới</button>
-      </div>
-      <div class="health-body">
-        <div class="health-item">
-          <span>Backend REST API:</span>
-          <span :class="['status-indicator', healthState.status === 'UP' ? 'online' : 'checking']">
-            {{ healthState.status || 'Đang kiểm tra...' }}
-          </span>
-        </div>
-        <div class="health-item">
-          <span>Ứng dụng:</span>
-          <strong>{{ healthState.application || 'Cirvia' }}</strong>
-        </div>
-        <div class="health-item">
-          <span>Chế độ dữ liệu:</span>
-          <span class="mode-badge">{{ currentMode }}</span>
-        </div>
-      </div>
+    <div class="dashboard-primary">
+      <ActivityChart :selection="activity.selection" :data="activity.data" :loading="activity.loading" :error="activity.error"
+        @mode="activity.selectMode" @period="activity.setPeriod" @retry="activity.load" />
+      <ReportStatusChart :statistics="state.reports" :loading="state.loading" :error="state.errors.reports" />
     </div>
-
-    <!-- Architecture Module Overview -->
-    <div class="module-grid">
-      <div class="card module-card">
-        <h4>Quản lý Người dùng</h4>
-        <p>Kiểm soát tài khoản, trạng thái ACTIVE/SUSPENDED, lịch sử xử lý vi phạm.</p>
-      </div>
-      <div class="card module-card">
-        <h4>Kiểm duyệt Nội dung</h4>
-        <p>Hồ sơ vi phạm bài viết, bình luận, phát hiện quy tắc và phân tích AI nền.</p>
-      </div>
-      <div class="card module-card">
-        <h4>Báo cáo & Khiếu nại</h4>
-        <p>Tiếp nhận và giải quyết khiếu nại của người dùng đối với các quyết định kỷ luật.</p>
-      </div>
-      <div class="card module-card">
-        <h4>Nhật ký Hệ thống (Audit)</h4>
-        <p>Lưu vết toàn bộ thao tác quản trị, chống che giấu và sai lệch dữ liệu.</p>
-      </div>
+    <div class="dashboard-secondary">
+      <ReportTargetChart :counts="state.reportTypes" :loading="state.loading" :error="state.errors.recent" />
+      <article class="surface recent-reports-card" aria-labelledby="recent-reports-title" :aria-busy="state.loading">
+        <header class="card-heading"><div><h2 id="recent-reports-title">Báo cáo gần đây</h2><p>Cập nhật từ cộng đồng</p></div><Button label="Xem tất cả" icon="pi pi-arrow-right" icon-pos="right" text size="small" @click="router.push('/reports')" /></header>
+        <div v-if="state.loading" class="recent-skeleton" role="status" aria-label="Đang tải báo cáo gần đây"><Skeleton v-for="item in 3" :key="item" height="3rem" /></div>
+        <ChartState v-else-if="!state.recentLoaded" icon="pi-exclamation-circle" title="Chưa tải được báo cáo" :description="state.errors.recent || 'Hãy làm mới để thử lại.'" />
+        <ChartState v-else-if="!state.recent.length" icon="pi-inbox" title="Chưa có báo cáo mới" description="Báo cáo từ cộng đồng sẽ xuất hiện tại đây." />
+        <ul v-else class="recent-report-list"><li v-for="report in state.recent" :key="report.id"><button class="recent-report" @click="openReport(report.id)"><span class="recent-report-icon"><i :class="['pi', report.targetType === 'POST' ? 'pi-file' : 'pi-comments']" aria-hidden="true" /></span><span class="recent-report-copy"><strong>{{ report.targetType === 'POST' ? 'Bài viết' : 'Bình luận' }} #{{ report.targetId ?? '—' }}<span class="recent-report-id"> · Báo cáo #{{ report.id }}</span></strong><span>{{ reportReasonLabel(report.reason) }}</span><time>{{ contentDate(report.createdAt) }}</time></span><ReportStateTag :state="report.state" /><i class="pi pi-angle-right recent-report-arrow" aria-hidden="true" /></button></li></ul>
+      </article>
     </div>
-  </div>
+  </section>
 </template>
-
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { useAuth } from '@/features/auth/application/use-auth'
-import { env } from '@/core/config/env'
-
-const { user, checkHealth } = useAuth()
-const currentMode = env.dataMode.toUpperCase()
-
-const healthState = ref<{ status: string; application: string }>({
-  status: 'PENDING',
-  application: 'Cirvia'
-})
-
-async function fetchHealth() {
-  try {
-    const res = await checkHealth()
-    healthState.value = res
-  } catch {
-    healthState.value = { status: 'DOWN', application: 'Cirvia' }
-  }
-}
-
-onMounted(() => {
-  fetchHealth()
-})
+import { onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import Button from 'primevue/button'
+import Skeleton from 'primevue/skeleton'
+import AdminLoadError from '@/shared/components/AdminLoadError.vue'
+import PageHeader from '@/shared/components/PageHeader.vue'
+import MetricCard from '@/shared/components/MetricCard.vue'
+import { contentDate } from '@/shared/utils/content-format'
+import { reportReasonLabel } from '@/features/reports/domain/report'
+import { useReportReview } from '@/features/reports/application/use-report-review'
+import ReportStateTag from '@/features/reports/presentation/components/ReportStateTag.vue'
+import { useDashboard } from '../../application/use-dashboard'
+import ChartState from '../components/ChartState.vue'
+import ReportStatusChart from '../components/ReportStatusChart.vue'
+import ReportTargetChart from '../components/ReportTargetChart.vue'
+import ActivityChart from '../components/ActivityChart.vue'
+import { useDashboardActivity } from '../../application/use-dashboard-activity'
+const router = useRouter(), state = useDashboard(), review = useReportReview(), activity = useDashboardActivity()
+async function refreshDashboard() { await Promise.allSettled([state.load(), activity.load()]) }
+async function openReport(id: number) { await router.push('/reports'); if (router.currentRoute.value.name === 'reports') review.open(id) }
+onMounted(refreshDashboard)
 </script>
-
 <style scoped>
-.dashboard-page {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.welcome-banner {
-  background: #ffffff;
-  padding: 1.5rem;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-}
-
-.welcome-banner h2 {
-  font-size: 1.5rem;
-  color: #0f172a;
-}
-
-.welcome-banner p {
-  color: #64748b;
-  margin-top: 0.25rem;
-}
-
-.badge-role {
-  background-color: #0284c7;
-  color: #ffffff;
-  padding: 0.125rem 0.5rem;
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 1.25rem;
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #f1f5f9;
-  padding-bottom: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.card-header h3 {
-  font-size: 1.1rem;
-  color: #1e293b;
-}
-
-.btn-refresh {
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  padding: 0.375rem 0.75rem;
-  border-radius: 4px;
-  font-size: 0.8125rem;
-  cursor: pointer;
-}
-
-.btn-refresh:hover {
-  background: #e2e8f0;
-}
-
-.health-body {
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-
-.health-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9375rem;
-}
-
-.status-indicator {
-  font-weight: 600;
-  padding: 0.125rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.8125rem;
-}
-
-.status-indicator.online {
-  background-color: #dcfce7;
-  color: #166534;
-}
-
-.status-indicator.checking {
-  background-color: #fef9c3;
-  color: #854d0e;
-}
-
-.mode-badge {
-  background-color: #e0e7ff;
-  color: #3730a3;
-  padding: 0.125rem 0.5rem;
-  border-radius: 4px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.module-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
-}
-
-.module-card h4 {
-  font-size: 1rem;
-  color: #0f172a;
-  margin-bottom: 0.5rem;
-}
-
-.module-card p {
-  color: #64748b;
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
+.last-updated { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12px; }
+.last-updated .pi { color: var(--success-ink); font-size: 12px; }
+.dashboard-primary { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 20px; }
+.dashboard-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.chart-card, .recent-reports-card { overflow: hidden; }
+.activity-chart { display: flex; flex-direction: column; }
+.activity-chart :deep(.chart-state) { flex: 1; }
+.period-filter { display: flex; gap: 4px; padding: 4px; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: var(--radius-sm); flex-shrink: 0; }
+.period-filter :deep(.p-button) { padding: 5px 10px; font-size: 12px; border: 0; color: var(--text-muted); font-weight: 400; opacity: .7; }
+.period-filter :deep(.period-selected) { background: var(--surface-color); box-shadow: var(--card-shadow); }
+.activity-legend { display: flex; gap: 24px; justify-content: center; padding: 0 20px 20px; color: var(--text-muted); font-size: 12px; }
+.activity-legend > span { display: flex; align-items: center; gap: 6px; }
+.legend-dot { width: 6px; height: 6px; display: inline-block; border-radius: 50%; }
+.legend-posts { background: var(--primary-color); }
+.legend-comments { background: var(--success-color); }
+.legend-users { background: var(--sidebar-muted); }
+.recent-report-list { list-style: none; padding: 4px 24px; }
+.recent-report-list li + li { border-top: 1px solid var(--border-color); }
+.recent-report { display: flex; align-items: center; gap: 12px; width: 100%; padding: 18px 0; background: none; border: 0; text-align: left; color: inherit; }
+.recent-report:hover .recent-report-copy strong { color: var(--primary-color); }
+.recent-report-icon { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 40px; border-radius: var(--radius-sm); background: var(--primary-soft); color: var(--primary-color); font-size: 15px; }
+.recent-report-copy { display: grid; gap: 4px; min-width: 0; flex: 1; }
+.recent-report-copy strong { font-size: 12px; font-weight: 600; }
+.recent-report-copy > span { font-size: 12px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recent-report-copy time { font-size: 12px; color: var(--text-muted); }
+.recent-report-id { font-weight: 400; color: var(--text-muted); font-size: 12px; }
+.recent-report-arrow { font-size: 12px; color: var(--sidebar-muted); }
+.recent-skeleton { padding: 24px; display: grid; gap: 16px; }
+@media (max-width: 1199px) { .dashboard-primary { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 767px) { .dashboard-secondary { grid-template-columns: minmax(0, 1fr); } .last-updated { display: none; } .activity-chart .card-heading { align-items: start; flex-direction: column; gap: 12px; } .activity-legend { gap: 16px; } .recent-report-id { display: none; } }
 </style>
-

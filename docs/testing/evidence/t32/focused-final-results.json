@@ -1,0 +1,60 @@
+{
+  "suites": [
+    {
+      "name": "vn.cirvia.common.ClientDisconnectResolverTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.257",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.notifications.FirebasePushGatewayTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.019",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.notifications.push.FirebasePushMessageTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.189",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.notifications.PushIntegrationTest",
+      "tests": "21",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "48.12",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.reports.AdminReportReviewIntegrationTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "11.983",
+      "timestamp": null,
+      "skippedCases": []
+    }
+  ],
+  "totals": {
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

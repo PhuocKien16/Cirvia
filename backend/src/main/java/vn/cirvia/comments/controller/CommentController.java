@@ -23,9 +23,9 @@ public class CommentController {
     }
 
     @GetMapping
-    public ResponseEntity<List<CommentResponseDto>> getComments(@PathVariable Long postId) {
-        List<CommentResponseDto> comments = commentService.getCommentsByPostId(postId);
-        return ResponseEntity.ok(comments);
+    public ResponseEntity<List<CommentResponseDto>> getComments(@PathVariable Long postId,@AuthenticationPrincipal UserPrincipal actor) {
+        List<CommentResponseDto> comments = commentService.getCommentsByPostId(postId,actor.getId());
+        return ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.noStore().cachePrivate()).body(comments);
     }
 
     @PostMapping

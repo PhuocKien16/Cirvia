@@ -49,7 +49,8 @@ public class PostEditDeleteSecurityTest {
         assertNotNull(tokenA);
 
         // Step 2: Account A creates a post
-        CreatePostRequest createReq = new CreatePostRequest("Bài viết gốc của User A", "/uploads/initial.jpg", "Hà Nội");
+        String uploadedImage = vn.cirvia.media.MediaTestSupport.upload(mockMvc, objectMapper, tokenA);
+        CreatePostRequest createReq = new CreatePostRequest("Bài viết gốc của User A", uploadedImage, "Hà Nội");
         MvcResult resCreate = mockMvc.perform(post("/api/v1/posts")
                         .header("Authorization", "Bearer " + tokenA)
                         .contentType(MediaType.APPLICATION_JSON)
@@ -60,10 +61,7 @@ public class PostEditDeleteSecurityTest {
 
         // Step 3: Register & Login Account B (user_edit_test@cirvia.vn)
         RegisterRequest registerB = new RegisterRequest("user_edit_test@cirvia.vn", "UserB@Cirvia2026!", "User B");
-        mockMvc.perform(post("/api/v1/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(registerB)))
-                .andExpect(status().isCreated());
+        vn.cirvia.auth.RegistrationTestSupport.verified(mockMvc, objectMapper, registerB);
 
         LoginRequest loginB = new LoginRequest("user_edit_test@cirvia.vn", "UserB@Cirvia2026!");
         MvcResult resLoginB = mockMvc.perform(post("/api/v1/auth/login")
@@ -100,7 +98,7 @@ public class PostEditDeleteSecurityTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.text").value("Bài viết đã được User A chỉnh sửa thành công!"))
                 .andExpect(jsonPath("$.locationName").value("Đà Nẵng"))
-                .andExpect(jsonPath("$.imageUrl").value("/uploads/initial.jpg")); // Kept existing image
+                .andExpect(jsonPath("$.imageUrl").value(uploadedImage)); // Kept existing image
 
         // Step 7: Verify updated post persists in database
         Post editedPost = postRepository.findById(postId).orElse(null);

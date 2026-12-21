@@ -1,3 +1,6 @@
+import '../../../reactions/domain/reaction.dart';
+import '../../../reactions/data/reaction_dto.dart';
+
 class CommentDto {
   final int id;
   final int postId;
@@ -8,6 +11,7 @@ class CommentDto {
   final int? parentCommentId;
   final String? createdAt;
   final bool isAuthor;
+  final ReactionSummary? reactionSummary;
 
   CommentDto({
     required this.id,
@@ -19,6 +23,7 @@ class CommentDto {
     this.parentCommentId,
     this.createdAt,
     required this.isAuthor,
+    this.reactionSummary,
   });
 
   factory CommentDto.fromJson(Map<String, dynamic> json) {
@@ -32,7 +37,9 @@ class CommentDto {
       parentCommentId: json['parentCommentId'] as int?,
       createdAt: json['createdAt'] as String?,
       isAuthor: json['author'] as bool? ?? (json['isAuthor'] as bool? ?? false),
+      reactionSummary: json['reactionSummary'] == null
+          ? null
+          : decodeReactionSummary(json['reactionSummary']),
     );
   }
 }
-

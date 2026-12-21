@@ -1,0 +1,267 @@
+{
+  "checkedAt": "2026-11-21T12:15:00+07:00",
+  "overall": "BLOCKED_LIVE_FCM",
+  "configuration": {
+    "checkedAt": "2026-11-21T12:14:54+07:00",
+    "liveFcmApiRequests": 0,
+    "liveAiApiRequests": 0,
+    "androidBuildRunCleanExecuted": false,
+    "firebaseProjectExistsPerOwnerReply": false,
+    "applicationId": "vn.cirvia.cirvia_mobile",
+    "benchmarkApplicationId": "vn.cirvia.cirvia_mobile.benchmark",
+    "gradleScripts": [
+      {
+        "path": "mobile/android/settings.gradle",
+        "googleServicesPluginMentioned": true
+      },
+      {
+        "path": "mobile/android/settings.gradle.kts",
+        "googleServicesPluginMentioned": true
+      },
+      {
+        "path": "mobile/android/app/build.gradle",
+        "googleServicesPluginMentioned": true
+      },
+      {
+        "path": "mobile/android/app/build.gradle.kts",
+        "googleServicesPluginMentioned": true
+      }
+    ],
+    "preferredSettingsScript": "mobile/android/settings.gradle",
+    "preferredAppBuildScript": "mobile/android/app/build.gradle",
+    "googleServices": [
+      {
+        "path": "mobile/android/app/google-services.json",
+        "exists": false,
+        "ignoredByGit": true,
+        "trackedByGit": false
+      },
+      {
+        "path": "mobile/android/app/src/debug/google-services.json",
+        "exists": false,
+        "ignoredByGit": true,
+        "trackedByGit": false
+      },
+      {
+        "path": "mobile/android/app/src/release/google-services.json",
+        "exists": false,
+        "ignoredByGit": true,
+        "trackedByGit": false
+      }
+    ],
+    "backendConfigurationSources": [
+      {
+        "source": ".env.local",
+        "enabled": "",
+        "projectIdConfigured": false,
+        "projectId": null,
+        "credentials": {
+          "pathConfigured": false
+        },
+        "sourceExists": false,
+        "ignoredByGit": true,
+        "trackedByGit": false
+      },
+      {
+        "source": "backend/.env.local",
+        "enabled": "",
+        "projectIdConfigured": false,
+        "projectId": null,
+        "credentials": {
+          "pathConfigured": false
+        },
+        "sourceExists": true,
+        "ignoredByGit": true,
+        "trackedByGit": false
+      },
+      {
+        "source": "current_agent_process_environment",
+        "enabled": "",
+        "projectIdConfigured": false,
+        "projectId": null,
+        "credentials": {
+          "pathConfigured": false
+        }
+      }
+    ],
+    "ideConfigurations": [
+      {
+        "source": "IDE_cirvia",
+        "enabled": "",
+        "projectIdConfigured": false,
+        "projectId": null,
+        "credentials": {
+          "pathConfigured": false
+        },
+        "flutterFcmDartDefineTruePresent": false
+      }
+    ],
+    "runningBackendEffectiveConfigurationVerified": false,
+    "localApk": {
+      "modifiedAt": "2026-11-20T21:38:51+07:00",
+      "bytes": 102402041,
+      "flutterFirebaseMessagingPluginClassPresent": false,
+      "firebaseMessagingNativeClassPresent": false
+    },
+    "existingAvds": [
+      {
+        "name": "Phone",
+        "configExists": true,
+        "tag": "google_apis_playstore",
+        "playStoreEnabled": "true",
+        "systemImage": "system-images\\android-37.0\\google_apis_playstore\\x86_64\\",
+        "cpu": "x86_64"
+      },
+      {
+        "name": "Pixel_10_Pro_XL",
+        "configExists": true,
+        "tag": "google_apis_playstore",
+        "playStoreEnabled": "true",
+        "systemImage": "system-images\\android-37.0\\google_apis_playstore\\x86_64\\",
+        "cpu": "x86_64"
+      }
+    ],
+    "adbDevices": [],
+    "adbExitCode": 0,
+    "localBackendHttp": [
+      {
+        "path": "/api/v1/health",
+        "authenticatedRequest": false,
+        "errorType": "URLError"
+      },
+      {
+        "path": "/api/v1/push/status",
+        "authenticatedRequest": false,
+        "errorType": "URLError"
+      }
+    ]
+  },
+  "databaseBeforeTestsOnIsolatedMariaDb": {
+    "checkedAt": "2026-11-21T12:04:27.488001200+07:00",
+    "databaseWrites": false,
+    "duplicateInstallations": 0,
+    "duplicateTokenHashes": 0,
+    "enabledRegistrations": 0,
+    "latestMigration": "20",
+    "latestMigrationSuccess": true,
+    "pushTableRowCounts": {
+      "push_deliveries": 0,
+      "push_device_tokens": 0,
+      "push_events": 0
+    },
+    "readOnlyCheck": "PASS",
+    "vendorVersion": "5.5.5-10.11.16-MariaDB"
+  },
+  "databaseAfterTestsOnIsolatedMariaDb": {
+    "checkedAt": "2026-11-21T12:14:53.240651100+07:00",
+    "databaseWrites": false,
+    "duplicateInstallations": 0,
+    "duplicateTokenHashes": 0,
+    "enabledRegistrations": 0,
+    "latestMigration": "20",
+    "latestMigrationSuccess": true,
+    "pushTableRowCounts": {
+      "push_deliveries": 0,
+      "push_device_tokens": 0,
+      "push_events": 0
+    },
+    "readOnlyCheck": "PASS",
+    "vendorVersion": "5.5.5-10.11.16-MariaDB"
+  },
+  "tests": [
+    {
+      "log": "backend-tests.log",
+      "scope": "H2 in memory; PushIntegrationTest + FirebasePushGatewayTest; initial run",
+      "tests": 16,
+      "passed": 15,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "status": "FAIL",
+      "liveFcm": false
+    },
+    {
+      "log": "chat-diagnostic.log",
+      "scope": "H2 in memory; Chat replay/gateway exception; isolated rerun",
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "liveFcm": false
+    },
+    {
+      "log": "mysql-push-tests.log",
+      "scope": "cirvia_t3110_e2e_20261121_001; MariaDB; 14 integration + 2 gateway unit",
+      "tests": 16,
+      "passed": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "liveFcm": false
+    },
+    {
+      "log": "h2-repeat.log",
+      "scope": "H2 in memory; both full suites rerun",
+      "tests": 16,
+      "passed": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "status": "PASS",
+      "liveFcm": false
+    },
+    {
+      "log": "flutter-tests.log",
+      "status": "PASS",
+      "tests": 8,
+      "passed": 8,
+      "liveFcm": false,
+      "scope": "Flutter VM E: mirror; mocked platform/repository/preferences"
+    },
+    {
+      "status": "PASS",
+      "scope": "Groovy syntax parsing only: settings.gradle + app/build.gradle",
+      "files": 2,
+      "gradleExecuted": false
+    }
+  ],
+  "initialH2Failure": {
+    "test": "chatReplayIsDurableAndFcmFailureCannotRollBackText",
+    "symptom": "Mock gateway send not invoked",
+    "causeEstablished": false
+  },
+  "buildPreservation": {
+    "files": 1746,
+    "unchanged": true,
+    "comparison": "relative paths, byte lengths, nanosecond mtimes"
+  },
+  "modifiedOrAddedFiles": [
+    "backend/.env.example",
+    "backend/src/test/java/vn/cirvia/notifications/PushIntegrationTest.java",
+    "docs/notifications/FCM_INTEGRATION_CONTRACT.md",
+    "docs/notifications/FCM_SETUP_AND_LIVE_VERIFICATION.md",
+    "docs/testing/T31_10_FCM_VERIFICATION_EVIDENCE.json",
+    "docs/testing/T31_10_FCM_VERIFICATION_REPORT.md",
+    "mobile/android/app/build.gradle",
+    "mobile/android/settings.gradle"
+  ],
+  "deletedFiles": [],
+  "androidBuildRunCleanExecuted": false,
+  "mainDatabaseWrites": false,
+  "flywayMigrationsModifiedOrAppliedToMain": false,
+  "liveFcmRequests": 0,
+  "liveAiRequests": 0,
+  "liveScenarios": {
+    "foreground": "BLOCKED",
+    "background": "BLOCKED",
+    "normallyTerminated": "BLOCKED",
+    "notificationTap": "BLOCKED",
+    "realSdkTokenRefresh": "BLOCKED",
+    "twoEmulators": "BLOCKED",
+    "realTokenRegistrationLogoutAndAccountSwitch": "BLOCKED"
+  },
+  "t32Started": false
+}

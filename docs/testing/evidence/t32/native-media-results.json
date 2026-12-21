@@ -1,0 +1,45 @@
+{
+  "suites": [
+    {
+      "name": "vn.cirvia.chat.ChatAudioIntegrationTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "1",
+      "time": "28.873",
+      "timestamp": null,
+      "skippedCases": [
+        {
+          "name": "v16ChecksRejectFakeDimensionsMissingCodecDurationAndVoiceCaption",
+          "reason": "Environment variable [T316_MYSQL_URL] does not exist"
+        }
+      ]
+    },
+    {
+      "name": "vn.cirvia.chat.ChatRestIntegrationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.738",
+      "timestamp": null,
+      "skippedCases": []
+    },
+    {
+      "name": "vn.cirvia.chat.realtime.ChatWebSocketIntegrationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "10.002",
+      "timestamp": null,
+      "skippedCases": []
+    }
+  ],
+  "totals": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  }
+}

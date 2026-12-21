@@ -15,8 +15,15 @@ public interface UserSessionRepository extends JpaRepository<UserSession, String
 
     Optional<UserSession> findByTokenHash(String tokenHash);
 
+    @Query("select s from UserSession s join fetch s.user where s.tokenHash=:hash")
+    Optional<UserSession> findWithUserByTokenHash(@Param("hash") String hash);
+
     @Modifying
     @Query("UPDATE UserSession s SET s.revokedAt = :revokedAt WHERE s.tokenHash = :tokenHash AND s.revokedAt IS NULL")
     int revokeByTokenHash(@Param("tokenHash") String tokenHash, @Param("revokedAt") Instant revokedAt);
+
+    @Modifying(flushAutomatically = true)
+    @Query("UPDATE UserSession s SET s.revokedAt = :revokedAt WHERE s.user.id = :userId AND s.revokedAt IS NULL")
+    int revokeAllForUser(@Param("userId") Long userId, @Param("revokedAt") Instant revokedAt);
 }
 

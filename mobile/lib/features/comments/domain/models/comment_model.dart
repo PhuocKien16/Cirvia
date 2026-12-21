@@ -1,3 +1,5 @@
+import '../../../reactions/domain/reaction.dart';
+
 class CommentModel {
   final int id;
   final int postId;
@@ -8,6 +10,7 @@ class CommentModel {
   final int? parentCommentId;
   final DateTime? createdAt;
   final bool isAuthor;
+  final ReactionSummary? reactionSummary;
 
   const CommentModel({
     required this.id,
@@ -19,6 +22,6 @@ class CommentModel {
     this.parentCommentId,
     this.createdAt,
     required this.isAuthor,
+    this.reactionSummary,
   });
 }
-

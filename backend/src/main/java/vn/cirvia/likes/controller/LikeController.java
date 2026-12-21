@@ -28,8 +28,7 @@ public class LikeController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        likeService.likePost(userPrincipal.getId(), postId);
-        long count = likeService.getLikeCount(postId);
+        long count = likeService.likePost(userPrincipal.getId(), postId);
         return ResponseEntity.ok(Map.of("liked", true, "likeCount", count));
     }
 
@@ -42,8 +41,7 @@ public class LikeController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        likeService.unlikePost(userPrincipal.getId(), postId);
-        long count = likeService.getLikeCount(postId);
+        long count = likeService.unlikePost(userPrincipal.getId(), postId);
         return ResponseEntity.ok(Map.of("liked", false, "likeCount", count));
     }
 }

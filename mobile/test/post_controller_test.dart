@@ -23,6 +23,7 @@ class FakePostRepository implements PostRepository {
   Future<PostModel> createPost({
     required String text,
     String? imageUrl,
+    List<String>? imageUrls,
     String? locationName,
   }) async {
     final newPost = PostModel(
@@ -31,7 +32,8 @@ class FakePostRepository implements PostRepository {
       authorDisplayName: 'Test Author',
       authorEmail: 'author@cirvia.vn',
       text: text,
-      imageUrl: imageUrl,
+      imageUrl: imageUrls == null ? imageUrl : imageUrls.firstOrNull,
+      imageUrls: imageUrls ?? const [],
       locationName: locationName,
       createdAt: DateTime.now(),
       likeCount: 0,
@@ -47,17 +49,26 @@ class FakePostRepository implements PostRepository {
     required int id,
     required String text,
     String? imageUrl,
+    List<String>? imageUrls,
     String? locationName,
     bool removeImage = false,
   }) async {
     final index = posts.indexWhere((p) => p.id == id);
+    final originalImages = posts[index].orderedImageUrls;
+    final images = imageUrls ??
+        (removeImage
+            ? originalImages.skip(1).toList()
+            : imageUrl != null
+                ? [imageUrl, ...originalImages.skip(1)]
+                : originalImages);
     final updated = PostModel(
       id: id,
       authorId: posts[index].authorId,
       authorDisplayName: posts[index].authorDisplayName,
       authorEmail: posts[index].authorEmail,
       text: text,
-      imageUrl: removeImage ? null : (imageUrl ?? posts[index].imageUrl),
+      imageUrl: images.firstOrNull,
+      imageUrls: images,
       locationName: locationName,
       createdAt: posts[index].createdAt,
       likeCount: posts[index].likeCount,
@@ -79,7 +90,8 @@ class FakePostRepository implements PostRepository {
   }
 
   @override
-  Future<PaginatedResult<PostModel>> getMyPostsPaginated({int page = 0, int size = 10}) async {
+  Future<PaginatedResult<PostModel>> getMyPostsPaginated(
+      {int page = 0, int size = 10}) async {
     return PaginatedResult(
       items: posts,
       totalElements: posts.length,
@@ -102,6 +114,9 @@ class FakePostRepository implements PostRepository {
   Future<String> uploadImage(File file) async {
     return '/uploads/test_upload.jpg';
   }
+
+  @override
+  Future<void> discardUpload(String url) async {}
 }
 
 void main() {
@@ -170,7 +185,8 @@ void main() {
       expect(controller.posts.any((p) => p.id == post.id), false);
     });
 
-    test('toggleLike performs optimistic update and rolls back on failure', () async {
+    test('toggleLike performs optimistic update and rolls back on failure',
+        () async {
       final post = await controller.createPost(text: 'Like Test Post');
       expect(post, isNotNull);
 
@@ -190,4 +206,3 @@ void main() {
     });
   });
 }
-

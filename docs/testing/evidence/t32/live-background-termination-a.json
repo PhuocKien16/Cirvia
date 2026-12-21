@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-21T15:36:13.545080+00:00",
+  "serial": "emulator-5554",
+  "method": "Home then am kill (background only)",
+  "processPresentBefore": true,
+  "processAbsentAfter": true,
+  "packageStoppedFlag": false,
+  "sameUidDebugProcessKillFallback": true,
+  "forceStopUsed": false,
+  "userdataWiped": false
+}

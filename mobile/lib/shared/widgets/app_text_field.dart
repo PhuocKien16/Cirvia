@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/community_theme.dart';
 
 class AppTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -7,6 +8,13 @@ class AppTextField extends StatelessWidget {
   final bool obscureText;
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
+  final Widget? suffixIcon;
+  final Widget? prefixIcon;
+  final Iterable<String>? autofillHints;
+  final TextInputAction? textInputAction;
+  final bool enabled;
+  final bool enableSuggestions;
+  final bool autocorrect;
 
   const AppTextField({
     super.key,
@@ -16,30 +24,53 @@ class AppTextField extends StatelessWidget {
     this.obscureText = false,
     this.keyboardType = TextInputType.text,
     this.validator,
+    this.suffixIcon,
+    this.prefixIcon,
+    this.autofillHints,
+    this.textInputAction,
+    this.enabled = true,
+    this.enableSuggestions = true,
+    this.autocorrect = true,
   });
 
   @override
   Widget build(BuildContext context) {
+    final colors = CommunityTheme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            color: Color(0xFF334155),
+          style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.1,
+            color: colors.textSupportingColor,
           ),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         TextFormField(
           controller: controller,
           obscureText: obscureText,
           keyboardType: keyboardType,
           validator: validator,
+          enabled: enabled,
+          autofillHints: autofillHints,
+          textInputAction: textInputAction,
+          enableSuggestions: enableSuggestions && !obscureText,
+          autocorrect: autocorrect && !obscureText,
+          style: TextStyle(
+            fontSize: 15,
+            height: 1.4,
+            color: colors.textPrimaryColor,
+          ),
           decoration: InputDecoration(
+            suffixIcon: suffixIcon,
+            prefixIcon: prefixIcon,
             hintText: hint,
-            hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+            hintStyle: TextStyle(color: colors.textMutedColor, fontSize: 14.5),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           ),
         ),
       ],

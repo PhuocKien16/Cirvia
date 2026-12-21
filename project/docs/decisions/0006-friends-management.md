@@ -1,0 +1,17 @@
+# 0006 — Danh sách và hủy kết bạn (Task 10)
+
+Ngày 11/11/2026. Đã đọc báo cáo Task 08/09 và kiểm tra migrations V1–V5. Tái sử dụng Friendship, canonical pair, @Version và khóa User tăng dần trong transaction của Task 09. Không tạo entity/bảng quan hệ thứ hai.
+
+Đề xuất **V6__allow_removed_friendship_status.sql**: thay CHECK status để thêm REMOVED, không đổi records hoặc migrations cũ. Chỉ kiểm chứng trên database MySQL riêng/bản sao Task 09; không tự áp dụng vào database ứng dụng chính. REMOVED giữ row, pair, created_at, version và responded_at của lần chấp nhận vừa kết thúc; updated_at là thời điểm hủy kết bạn. Không xóa User/Post hoặc row quan hệ. Lịch sử từng sự kiện vẫn theo policy tối giản Task 09, không thêm event table. REMOVED được gửi lại theo cùng policy REJECTED/CANCELED, tạo lượt PENDING mới trên row cũ, version tăng, cần recipient chấp nhận rõ ràng.
+
+GET /api/v1/friends?q=&page=0&size=20 chỉ accepted giữa principal và User ACTIVE. Query JPA chiếu thẳng public fields của người kia + friendsSince (responded_at) + version, phân trang DB, friendsSince/id giảm dần; không N+1 hoặc filter trong Flutter. Dùng indexes participant/status sẵn có. Từ khóa strip, chuỗi con không phân biệt hoa/thường, escape !/%/_, rỗng để xem tất cả; khác rỗng dài 2–50 UTF-16 code units theo Task 08. Page 0–10000, size 1–50. Response có metadata trang và totalFriends (tổng bạn ACTIVE, độc lập từ khóa), không dùng số item đã tải làm tổng. Count riêng chỉ cần khi có từ khóa.
+
+DELETE /api/v1/friends/{friendUserId}?version=N lấy actor từ JWT, khóa hai User theo ID và canonical row, chỉ ACCEPTED với đúng version → REMOVED. Không tồn tại/inaccessible 404, self/ID/version sai 400, state/version cũ 409. Response 200 RelationshipDto NOT_FRIENDS. RelationshipDto FRIENDS nay có version của accepted row; requestId vẫn null. Version giúp thao tác cũ không hủy một tình bạn đã được thiết lập lại sau resend/reaccept.
+
+SecurityConfig chỉ mở rộng matcher của entry point 401 Task 09 để bao gồm đúng /api/v1/friends (trước đây chỉ children /friends/...). JWT, session và authorization rules không thay; anonymous của API cũ giữ mã cũ. Chỉ ACTIVE tương tác theo policy đã có, không tạo blocking.
+
+Flutter thêm feature friends theo domain/data/controller/screen/widgets và route /friends. FriendsController inject API repository và FriendRequestController để dùng chung mutation lock/confirmed state; clear cùng session. Mutation/relationship revision làm mới list/count khi có thay đổi đã xác nhận, không fetch theo build. List chỉ merge accepted cache nếu per-user read/mutation epoch không đổi để bỏ response cũ. Search debounce 400 ms, metadata thật, phân trang/deduplicate/refresh/retry. Count toàn bộ độc lập kết quả tìm kiếm; count hồ sơ dùng request size=1 khi cần. Unfriend cần dialog xác nhận, giữ data khi lỗi và chỉ đổi sau response; 409 reload state/list mà không báo thành công.
+
+Friends List mở từ Profile/Search, tái dùng BottomNavBar và public profile. Profile giữ RelationshipActions Task 09, chỉ gắn thêm options khi FRIENDS để hủy kết bạn. Không thay thiết kế app, không friends của người khác, không block/chat/notification.
+
+Kiểm chứng: A/B/C qua JWT thật, hai hướng accepted/list/search/count/unfriend/resend, version cũ sau reaccept, C không tác động A–B, races unfriend/unfriend và unfriend/send, dữ liệu cũ giữ nguyên khi V6; Flutter controller/API/widget, APK với MySQL thật/restart; toàn bộ regression suite và build. File/command/kết quả/giới hạn ghi trong báo cáo Task 10.

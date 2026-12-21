@@ -1,0 +1,17 @@
+{
+  "backupBytes" : 144031,
+  "backupRestoreValidated" : true,
+  "backupSha256" : "DC6860B86E6B75BDF698EA7CF3916D61CF3B9F041AC432BFA57C5FE5680D7363",
+  "flywayValidate" : "PASS",
+  "flywayVersion" : "20",
+  "migrationReplay" : 0,
+  "oldDataUnchangedAtMigration" : true,
+  "oldTablesPreservedAtMigration" : 31,
+  "pendingMigrations" : 0,
+  "pushTableRowsAtReadOnlyCheck" : {
+    "push_deliveries" : 0,
+    "push_device_tokens" : 0,
+    "push_events" : 0
+  },
+  "vendorVersion" : "5.5.5-10.11.16-MariaDB"
+}

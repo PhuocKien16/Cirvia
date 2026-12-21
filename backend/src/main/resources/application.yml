@@ -1,9 +1,36 @@
 server:
   port: ${PORT:8080}
 
+logging:
+  level:
+    org.springframework.web: INFO
+    org.springframework.security: INFO
+    org.springframework.web.socket: INFO
+    org.hibernate.orm.jdbc.bind: 'OFF'
+
 spring:
+  mail:
+    default-encoding: UTF-8
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+      mail.smtp.starttls.required: ${SMTP_STARTTLS:true}
+      mail.smtp.ssl.enable: ${SMTP_SSL_ENABLED:false}
+      mail.smtp.ssl.checkserveridentity: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+      mail.debug: false
   application:
     name: cirvia-backend
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/cirvia?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8}
     username: ${DB_USERNAME:root}
@@ -16,7 +43,6 @@ spring:
     show-sql: false
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect
         format_sql: true
   flyway:
     enabled: true
@@ -24,6 +50,42 @@ spring:
     locations: classpath:db/migration
 
 app:
+  push:
+    enabled: ${CIRVIA_FCM_ENABLED:false}
+    project-id: ${CIRVIA_FCM_PROJECT_ID:}
+    credentials-path: ${GOOGLE_APPLICATION_CREDENTIALS:}
+  chat:
+    private-media-root: ${CHAT_PRIVATE_MEDIA_ROOT:private-chat-media}
+    ffprobe-path: ${CHAT_FFPROBE_PATH:}
+    ffmpeg-path: ${CHAT_FFMPEG_PATH:}
+    cleanup-enabled: true
+  moderation:
+    enabled: ${CIRVIA_MODERATION_ENABLED:false}
+    api-key: ${OPENAI_API_KEY:}
+    model: ${CIRVIA_MODERATION_MODEL:omni-moderation-latest}
+    connect-timeout: 2s
+    read-timeout: 5s
+    max-attempts: 2
+    retry-backoff: 200ms
+    workers: 2
+    queue-capacity: 64
+    cache-entries: 512
+    cache-ttl: 1h
+    failure-cooldown: 30s
+    rule-version: t25a-observe-flags-v1
+    ranking:
+      enabled: false
+      version: unconfigured
+  password-recovery:
+    enabled: ${PASSWORD_RECOVERY_ENABLED:false}
+    email-hourly-limit: 5
+    ip-hourly-limit: 20
+  registration:
+    enabled: ${REGISTRATION_ENABLED:false}
+    otp-secret: ${REGISTRATION_OTP_SECRET:}
+    mail-from: ${SMTP_FROM:}
+    email-hourly-limit: 5
+    ip-hourly-limit: 20
   jwt:
     # JWT_SECRET must be supplied via environment variable in production
     secret: ${JWT_SECRET:}
@@ -39,3 +101,11 @@ springdoc:
     path: /v3/api-docs
   swagger-ui:
     path: /swagger-ui.html
+
+---
+# Keep developer secrets out of the isolated test profile.
+spring:
+  config:
+    activate:
+      on-profile: '!test'
+    import: optional:file:./.env.local[.properties],optional:file:./backend/.env.local[.properties]

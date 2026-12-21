@@ -5,11 +5,11 @@ import jakarta.validation.constraints.NotBlank;
 
 public class LoginRequest {
 
-    @NotBlank(message = "Email is required")
-    @Email(message = "Invalid email format")
+    @NotBlank(message = "Vui lòng nhập email")
+    @Email(message = "Email không hợp lệ")
     private String email;
 
-    @NotBlank(message = "Password is required")
+    @NotBlank(message = "Vui lòng nhập mật khẩu")
     private String password;
 
     public LoginRequest() {
@@ -21,7 +21,7 @@ public class LoginRequest {
     }
 
     public String getEmail() {
-        return email != null ? email.trim().toLowerCase() : null;
+        return email != null ? email.trim().toLowerCase(java.util.Locale.ROOT) : null;
     }
 
     public void setEmail(String email) {

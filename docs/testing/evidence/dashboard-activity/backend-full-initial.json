@@ -1,0 +1,14 @@
+{
+  "totals": {
+    "tests": 459,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 18
+  },
+  "failures": [
+    {
+      "name": "concurrentPasswordChangesCannotBothAcceptTheOldPassword",
+      "message": "expected: <true> but was: <false>"
+    }
+  ]
+}

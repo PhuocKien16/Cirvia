@@ -1,61 +1,71 @@
-**/node_modules/
-**/dist/
+# ==========================================
+# Cirvia Monorepo .gitignore
+# ==========================================
+
+# Backend (Spring Boot / Maven)
 **/target/
-**/build/
-**/.dart_tool/
-**/.gradle/
-**/local.properties
-**/.env
-**/.env.*
-!**/.env.example
-**/*.jks
-**/*.keystore
-**/key.properties
-.idea/
-.guard/
-__pycache__/
-*.pyc
-.DS_Store
-# Flutter
+**/*.class
+**/*.log
+**/*.jar
+!**/maven-wrapper.jar
+**/*.hprof
+
+# Mobile (Flutter / Dart / Android)
 **/.dart_tool/
 **/build/
 **/.flutter-plugins
 **/.flutter-plugins-dependencies
+**/.pub-cache/
 **/.gradle/
 **/local.properties
 **/android/key.properties
+**/key.properties
+**/*.apk
+**/*.aab
+**/*.jks
+**/*.keystore
 
-# Vue
+# Web Admin (Vue 3 / Vite / Node)
 **/node_modules/
 **/dist/
 **/.vite/
+**/coverage/
 
-# Spring Boot
-**/target/
-**/*.class
-**/*.log
-
-# IDE
-.idea/
-*.iml
-.vscode/
-*.code-workspace
-
-# Environment and secrets
-.env
-.env.*
-!.env.example
+# Environment & Secrets (keep .env.example templates)
+**/.env
+**/.env.*
+!**/.env.example
 **/application-local.properties
 **/application-local.yml
 **/application-secret.properties
 **/application-secret.yml
+**/google-services.json
+**/firebase-adminsdk*.json
+**/*service-account*.json
+**/*.pem
+**/*.key
+**/*.p12
 
-# Secrets and signing
-*.jks
-*.keystore
-*.pem
-*.key
+# Runtime Uploads, Local Backups, Report Evidence & Tooling Caches
+/uploads/
+/backend/uploads/
+**/private-chat-media/
+/.local-backups/
+/.guard/
+/.tools/
+/project/docs/reports/assets/
 
-# OS
+# Temporary Archives & Python Caches
+__pycache__/
+*.pyc
+*.tmp
+*.bak
+*.swp
+
+# IDE & OS Metadata
+.idea/
+*.iml
+.vscode/
+*.code-workspace
 .DS_Store
 Thumbs.db

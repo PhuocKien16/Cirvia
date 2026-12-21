@@ -4,6 +4,7 @@ import vn.cirvia.reports.entity.Report;
 import vn.cirvia.reports.entity.ReportReason;
 import vn.cirvia.reports.entity.ReportState;
 import vn.cirvia.reports.entity.ReportTargetType;
+import vn.cirvia.reports.policy.ReportSourcePolicy;
 
 import java.time.Instant;
 
@@ -39,13 +40,13 @@ public class ReportResponseDto {
             dto.setTargetId(report.getPost().getId());
             dto.setTargetAuthorId(report.getPost().getAuthor().getId());
             dto.setTargetAuthorDisplayName(report.getPost().getAuthor().getDisplayName());
-            String text = report.getPost().getText();
+            String text = ReportSourcePolicy.availableText(report);
             dto.setTargetSnippet(text != null && text.length() > 80 ? text.substring(0, 80) + "..." : text);
         } else if (report.getTargetType() == ReportTargetType.COMMENT && report.getComment() != null) {
             dto.setTargetId(report.getComment().getId());
             dto.setTargetAuthorId(report.getComment().getAuthor().getId());
             dto.setTargetAuthorDisplayName(report.getComment().getAuthor().getDisplayName());
-            String text = report.getComment().getText();
+            String text = ReportSourcePolicy.availableText(report);
             dto.setTargetSnippet(text != null && text.length() > 80 ? text.substring(0, 80) + "..." : text);
         }
 

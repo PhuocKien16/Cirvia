@@ -49,10 +49,7 @@ public class ReportSecurityIntegrationTest {
         // 2. Register & Login User B
         String userBEmail = "reporter_" + UUID.randomUUID().toString().substring(0, 8) + "@cirvia.vn";
         RegisterRequest registerB = new RegisterRequest(userBEmail, "Password123!", "Reporter B");
-        mockMvc.perform(post("/api/v1/auth/register")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(registerB)))
-                .andExpect(status().isCreated());
+        vn.cirvia.auth.RegistrationTestSupport.verified(mockMvc, objectMapper, registerB);
 
         LoginRequest loginB = new LoginRequest(userBEmail, "Password123!");
         MvcResult resLoginB = mockMvc.perform(post("/api/v1/auth/login")

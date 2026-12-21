@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../shared/theme/community_theme.dart';
 import '../../../../shared/widgets/app_button.dart';
 import '../controllers/auth_controller.dart';
 
@@ -22,7 +23,7 @@ class ProfileScreen extends StatelessWidget {
               Center(
                 child: CircleAvatar(
                   radius: 40,
-                  backgroundColor: const Color(0xFF0284C7),
+                  backgroundColor: CommunityTheme.brandBlue,
                   foregroundColor: Colors.white,
                   child: Text(
                     (user?.displayName.isNotEmpty ?? false)
@@ -44,20 +45,22 @@ class ProfileScreen extends StatelessWidget {
               Center(
                 child: Text(
                   user?.email ?? '',
-                  style:
-                      const TextStyle(color: Color(0xFF64748B), fontSize: 14),
+                  style: TextStyle(
+                      color: CommunityTheme.of(context).textSecondaryColor,
+                      fontSize: 14),
                 ),
               ),
               const SizedBox(height: 24),
               const Divider(),
               const SizedBox(height: 12),
-              _buildInfoRow(
-                  'Vai trò (Role):', user?.role.name.toUpperCase() ?? 'USER'),
+              _buildInfoRow(context, 'Vai trò (Role):',
+                  user?.role.name.toUpperCase() ?? 'USER'),
+              const SizedBox(height: 8),
+              _buildInfoRow(context, 'Trạng thái:',
+                  user?.status.name.toUpperCase() ?? 'ACTIVE'),
               const SizedBox(height: 8),
               _buildInfoRow(
-                  'Trạng thái:', user?.status.name.toUpperCase() ?? 'ACTIVE'),
-              const SizedBox(height: 8),
-              _buildInfoRow('Giới thiệu (Bio):', user?.bio ?? 'Chưa cập nhật'),
+                  context, 'Giới thiệu (Bio):', user?.bio ?? 'Chưa cập nhật'),
               const Spacer(),
               AppButton(
                 label: 'Đăng xuất',
@@ -76,12 +79,14 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildInfoRow(String label, String value) {
+  Widget _buildInfoRow(BuildContext context, String label, String value) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(label,
-            style: const TextStyle(color: Color(0xFF64748B), fontSize: 14)),
+            style: TextStyle(
+                color: CommunityTheme.of(context).textSecondaryColor,
+                fontSize: 14)),
         Text(value,
             style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
       ],

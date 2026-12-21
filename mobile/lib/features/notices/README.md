@@ -1,3 +1,6 @@
 # notices
-Feature người dùng. presentation/screens và widgets chỉ hiển thị; presentation/controllers quản lý trạng thái; domain/models và repositories giữ mô hình/interface; data/dto, mappers, repositories thực hiện API/mock.
-Chưa triển khai. UI không tự quyết định quyền hoặc gọi network.
+Task 10A: thông báo kết bạn từ REST/database thật, không mock runtime. API repository ánh xạ hợp đồng /friends/notifications; controller inject repository, quản lý phân trang/count/read/chống trùng và bỏ response cũ khi refresh/logout.
+
+NotificationBell dùng lại trên Feed/Profile, hiển thị số chưa đọc thật, tải lại khi resume/quay lại và poll 30 giây khi route hiện tại. NotificationsScreen mở lời mời cụ thể theo (requestId, requestVersion); màn đích GET lại từ server, không dùng dữ liệu thông báo để quyết định pending. Thông báo chấp nhận mở profile và đọc trạng thái mới. UI giữ theme chung; không HTTP trong widget, không push/email.
+
+Task 12: refresh ngay khi quay về từ bất kỳ route nào; chỉ route đang hiện tải khi resume/poll. Controller gộp các lần tải đồng thời, sau hành động vô hiệu response cũ và lấy lại count thật. Count chưa biết không tạo số 0; lỗi giữ số đã xác nhận và báo trạng thái cũ. Mở center không read-all; chỉ tap notification mới gọi mark-read cho ID đó. Card thể hiện loại, tên/avatar hiện tại, thời gian, trạng thái đọc và notification/request ID; unread mint có chấm, read trắng. API/schema/domain không đổi. Chi tiết tại project/docs/decisions/0010-notification-center.md.

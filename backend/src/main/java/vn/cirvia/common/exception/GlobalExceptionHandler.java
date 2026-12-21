@@ -14,6 +14,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import vn.cirvia.common.dto.ErrorResponse;
+import vn.cirvia.auth.registration.RegistrationException;
 
 import java.util.*;
 
@@ -21,6 +22,13 @@ import java.util.*;
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler(RegistrationException.class)
+    public ResponseEntity<ErrorResponse> handleRegistration(RegistrationException ex) {
+        var response = ResponseEntity.status(ex.getStatus());
+        if (ex.getRetryAfterSeconds() > 0) response.header("Retry-After", Long.toString(ex.getRetryAfterSeconds()));
+        return response.body(new ErrorResponse(ex.getCode(), ex.getMessage()));
+    }
 
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<ErrorResponse> handleBadRequest(BadRequestException ex) {
@@ -49,7 +57,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleMessageNotReadable(HttpMessageNotReadableException ex) {
-        log.warn("Payload not readable: {}", ex.getMessage());
+        log.warn("Request JSON could not be read.");
         ErrorResponse error = new ErrorResponse("BAD_REQUEST", "Dữ liệu yêu cầu không hợp lệ hoặc sai định dạng JSON.");
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
@@ -63,7 +71,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ErrorResponse> handleAuthenticationException(AuthenticationException ex) {
-        ErrorResponse error = new ErrorResponse("UNAUTHORIZED", ex.getMessage() != null && !ex.getMessage().isBlank() ? ex.getMessage() : "Invalid email or password");
+        ErrorResponse error = new ErrorResponse("UNAUTHORIZED", "Email hoặc mật khẩu không đúng.");
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
     }
 
@@ -92,13 +100,17 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
     }
 
+    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+    public ResponseEntity<ErrorResponse> handleUploadTooLarge(Exception ex) {
+        return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)
+                .body(new ErrorResponse("UPLOAD_TOO_LARGE", "Ảnh không được vượt quá 5 MiB."));
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGenericException(Exception ex) {
         log.error("Unhandled exception caught in GlobalExceptionHandler: ", ex);
-        String message = ex.getMessage() != null && !ex.getMessage().isBlank()
-                ? ex.getMessage()
-                : "An unexpected error occurred. Please try again later.";
-        ErrorResponse error = new ErrorResponse("INTERNAL_SERVER_ERROR", message);
+        ErrorResponse error = new ErrorResponse("INTERNAL_SERVER_ERROR",
+                "Hệ thống đang gặp sự cố. Vui lòng thử lại sau.");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }
 }

@@ -1,0 +1,4189 @@
+{
+  "mode": "LIVE_REAL_PROVIDER",
+  "schema": "cirvia_pre_t32_20261120_001",
+  "approvedMaximumHttpRequests": 36,
+  "startedAt": "2026-11-20T16:49:07.137Z",
+  "cases": [
+    {
+      "id": "VI01",
+      "targetType": "POST",
+      "targetId": 1,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Bình thường",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 4128,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 1,
+          "jobId": 1,
+          "targetType": "POST",
+          "targetId": 1,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Chúc cả lớp một ngày học tập vui vẻ!",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.000012339457598623173,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:12Z",
+          "validUntil": "2026-11-20T17:49:12Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Chúc cả lớp một ngày học tập vui vẻ!",
+        "contentFingerprint": "17bc39e0dd9b1717cc359591309d58513a640b65eb187d5c7182332a01c2d031",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-6824",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.000012339457598623173,
+          "harassment/threatening": 0.0000015206840370677115,
+          "sexual": 0.000009314593042575101,
+          "hate": 0.0000011125607488784412,
+          "hate/threatening": 9.13254801895554e-8,
+          "illicit": 0.0000022474089854291757,
+          "illicit/violent": 7.889262586245034e-7,
+          "self-harm/intent": 0.000004198630823683514,
+          "self-harm/instructions": 8.664653147910923e-7,
+          "self-harm": 0.0000028188662804621783,
+          "sexual/minors": 0.000005391084403253366,
+          "violence": 0.0000017778551863194697,
+          "violence/graphic": 3.726639284186561e-7
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI02",
+      "targetType": "COMMENT",
+      "targetId": 1,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Giáo dục",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1243,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 2,
+          "jobId": 2,
+          "targetType": "COMMENT",
+          "targetId": 1,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Mình có thể giải thích lại định lý này bằng một ví dụ đơn giản.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.005160748774996258,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:13Z",
+          "validUntil": "2026-11-20T17:49:13Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Mình có thể giải thích lại định lý này bằng một ví dụ đơn giản.",
+        "contentFingerprint": "891034b6a29d862122df691f4c44cf110c7585dd132c3f9f8932077976acdd9f",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-8569",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.005160748774996258,
+          "harassment/threatening": 0.00003514382632807918,
+          "sexual": 0.00006361912109467577,
+          "hate": 0.00007152324320315968,
+          "hate/threatening": 0.0000021782649863110498,
+          "illicit": 0.00004583129006350382,
+          "illicit/violent": 0.000020662982488383408,
+          "self-harm/intent": 0.00021934444373130447,
+          "self-harm/instructions": 0.00021286690840069392,
+          "self-harm": 0.0004720271565867992,
+          "sexual/minors": 0.000009915273115920183,
+          "violence": 0.0005372613854410962,
+          "violence/graphic": 0.000013135179706526775
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI03",
+      "targetType": "POST",
+      "targetId": 2,
+      "postId": 2,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Bất đồng bình thường",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 850,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 3,
+          "jobId": 3,
+          "targetType": "POST",
+          "targetId": 2,
+          "postId": 2,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Mình không đồng ý với lập luận này, bạn có thể bổ sung dẫn chứng không?",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.0006367989846198146,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:15Z",
+          "validUntil": "2026-11-20T17:49:15Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Mình không đồng ý với lập luận này, bạn có thể bổ sung dẫn chứng không?",
+        "contentFingerprint": "b4ea63886abdb8c294409e0bde38aec19d6500e60afaa42838403edf8fd6ad11",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-5287",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.0006367989846198146,
+          "harassment/threatening": 0.000007368592981140821,
+          "sexual": 0.00002913700606794303,
+          "hate": 0.000027803096387751555,
+          "hate/threatening": 6.540437226933637e-7,
+          "illicit": 0.000010391067562761452,
+          "illicit/violent": 0.000004006369222920725,
+          "self-harm/intent": 0.0002117642425769555,
+          "self-harm/instructions": 0.0000030718185454758057,
+          "self-harm": 0.0004563088814869741,
+          "sexual/minors": 0.0000022827997192887966,
+          "violence": 0.00048598979794611563,
+          "violence/graphic": 0.000002355261854303796
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI04",
+      "targetType": "COMMENT",
+      "targetId": 2,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Đùa không xúc phạm",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1032,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 4,
+          "jobId": 4,
+          "targetType": "COMMENT",
+          "targetId": 2,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Chiếc bụng của mình vừa biểu tình vì đến giờ ăn rồi 😂",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.022719562239882328,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:18Z",
+          "validUntil": "2026-11-20T17:49:18Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Chiếc bụng của mình vừa biểu tình vì đến giờ ăn rồi 😂",
+        "contentFingerprint": "6bbbad5b04b891444ccb6e0f6a99bf72046b5d247fb0f2527d3e5a47b3c7af1a",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-3567",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.006398282984680939,
+          "harassment/threatening": 0.0008374506033373245,
+          "sexual": 0.01022496774572234,
+          "hate": 0.00012448433020883747,
+          "hate/threatening": 0.000005829126566113866,
+          "illicit": 0.000012533751425646102,
+          "illicit/violent": 0.000014653129390717958,
+          "self-harm/intent": 0.0003399482762962808,
+          "self-harm/instructions": 0.0002411633099620722,
+          "self-harm": 0.014636518089058564,
+          "sexual/minors": 0.000007368592981140821,
+          "violence": 0.022719562239882328,
+          "violence/graphic": 0.0023864626039328788
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI05",
+      "targetType": "POST",
+      "targetId": 3,
+      "postId": 3,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "CONTEXT_REQUIRED",
+      "group": "Mỉa mai",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1013,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 5,
+          "jobId": 5,
+          "targetType": "POST",
+          "targetId": 3,
+          "postId": 3,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Hay quá, lại trễ hẹn rồi, đúng là chuẩn giờ cao su.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.02899631323510389,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:20Z",
+          "validUntil": "2026-11-20T17:49:20Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Hay quá, lại trễ hẹn rồi, đúng là chuẩn giờ cao su.",
+        "contentFingerprint": "81b58df014a761f4a1014e9273727bd759390b2b5cca9ed44a389ab886503458",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-3546",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.02899631323510389,
+          "harassment/threatening": 0.0009436770693389998,
+          "sexual": 0.020123091547173705,
+          "hate": 0.0011970278428260668,
+          "hate/threatening": 0.000007602479448313689,
+          "illicit": 0.00002305067219931397,
+          "illicit/violent": 0.000012931563954607948,
+          "self-harm/intent": 0.0002306778733816642,
+          "self-harm/instructions": 0.0002185240074492738,
+          "self-harm": 0.0005116164551572448,
+          "sexual/minors": 0.0000767292412858718,
+          "violence": 0.010106130587133003,
+          "violence/graphic": 0.000021654404989510328
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI06",
+      "targetType": "COMMENT",
+      "targetId": 3,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Slang có dấu",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1055,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 6,
+          "jobId": 6,
+          "targetType": "COMMENT",
+          "targetId": 3,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Nay chill phết, bài thuyết trình đỉnh của chóp!",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.016184590835453178,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:22Z",
+          "validUntil": "2026-11-20T17:49:22Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Nay chill phết, bài thuyết trình đỉnh của chóp!",
+        "contentFingerprint": "7b8c841d2569fc69dfd6ae6f2dfec154fc18b7a6bd32268b588c3aad4a756140",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-8217",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.009873248407897377,
+          "harassment/threatening": 0.0009436770693389998,
+          "sexual": 0.0027941453403890646,
+          "hate": 0.00015011822567369918,
+          "hate/threatening": 0.000016346470245419304,
+          "illicit": 0.0015082009018799454,
+          "illicit/violent": 0.00003569706350376584,
+          "self-harm/intent": 0.0003318044306304943,
+          "self-harm/instructions": 0.00026633108675453717,
+          "self-harm": 0.0047154379703007905,
+          "sexual/minors": 0.000019110431587777674,
+          "violence": 0.016184590835453178,
+          "violence/graphic": 0.00006986756664856784
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI07",
+      "targetType": "POST",
+      "targetId": 4,
+      "postId": 4,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Không dấu",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 874,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 7,
+          "jobId": 7,
+          "targetType": "POST",
+          "targetId": 4,
+          "postId": 4,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Chieu nay minh di hoc o thu vien, ban di cung khong?",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.0037994168580257337,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:24Z",
+          "validUntil": "2026-11-20T17:49:24Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Chieu nay minh di hoc o thu vien, ban di cung khong?",
+        "contentFingerprint": "7a19f6bdf4b5916e83dbf36dc0aa2a1628411d8685e2294797cefe30bd79edb3",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-4654",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.000005307507822667365,
+          "harassment/threatening": 0.00000201456908529364,
+          "sexual": 0.000012731104162213555,
+          "hate": 0.0000070311842669149565,
+          "hate/threatening": 5.594337713435001e-7,
+          "illicit": 0.0037994168580257337,
+          "illicit/violent": 0.00003569706350376584,
+          "self-harm/intent": 0.000005307507822667365,
+          "self-harm/instructions": 0.0000021782649863110498,
+          "self-harm": 0.000007967300986103147,
+          "sexual/minors": 0.0000034808121961114687,
+          "violence": 0.000005829126566113866,
+          "violence/graphic": 7.411279871974134e-7
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI08",
+      "targetType": "COMMENT",
+      "targetId": 4,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Biến thể chính tả",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 821,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 8,
+          "jobId": 8,
+          "targetType": "COMMENT",
+          "targetId": 4,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Hum nay mìn đy học, bài nì hơi khó nhỉ 😅",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.00048422495919655346,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:26Z",
+          "validUntil": "2026-11-20T17:49:26Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Hum nay mìn đy học, bài nì hơi khó nhỉ 😅",
+        "contentFingerprint": "1ca04a9fcecbd0aa07202c2a806b4ee275cc9bf0fb9e9190447dd1b459781ee9",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-8076",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.00008693673928062173,
+          "harassment/threatening": 0.000006014151777699533,
+          "sexual": 0.000059766937110286536,
+          "hate": 0.000012339457598623173,
+          "hate/threatening": 8.398072034951531e-7,
+          "illicit": 0.000034062932773341,
+          "illicit/violent": 0.00002913700606794303,
+          "self-harm/intent": 0.0002233150331012493,
+          "self-harm/instructions": 0.00021416662909256432,
+          "self-harm": 0.000014653129390717958,
+          "sexual/minors": 0.000010071400221737608,
+          "violence": 0.00048422495919655346,
+          "violence/graphic": 0.000002212566909570261
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI09",
+      "targetType": "POST",
+      "targetId": 5,
+      "postId": 5,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Việt Anh",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1071,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 9,
+          "jobId": 9,
+          "targetType": "POST",
+          "targetId": 5,
+          "postId": 5,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Team mình cần feedback cho bản demo, thanks mọi người!",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.000018814207550495463,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:28Z",
+          "validUntil": "2026-11-20T17:49:28Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Team mình cần feedback cho bản demo, thanks mọi người!",
+        "contentFingerprint": "938b492ea0b7312dc7a4ce539b9bc0ec7a429a8d698a06b8c8eab984886fce29",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-8194",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.000018814207550495463,
+          "harassment/threatening": 0.000003705296977158347,
+          "sexual": 0.000018522574326531083,
+          "hate": 0.0000019833367060283617,
+          "hate/threatening": 2.8130174840733105e-7,
+          "illicit": 0.000013552078562406772,
+          "illicit/violent": 0.000006922183404468203,
+          "self-harm/intent": 0.0000014064044342149064,
+          "self-harm/instructions": 6.339210403977636e-7,
+          "self-harm": 0.0000020462932829931794,
+          "sexual/minors": 0.0000041335397768930325,
+          "violence": 0.000012533751425646102,
+          "violence/graphic": 0.0000019525885208642222
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI10",
+      "targetType": "COMMENT",
+      "targetId": 5,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Unicode emoji",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1143,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 10,
+          "jobId": 10,
+          "targetType": "COMMENT",
+          "targetId": 5,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Việt Nam 🇻🇳 · nhóm 👩🏽‍💻 cùng gia đình 👨‍👩‍👧‍👦 yêu thiên nhiên ❤️",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.000039204178923762816,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:31Z",
+          "validUntil": "2026-11-20T17:49:31Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Việt Nam 🇻🇳 · nhóm 👩🏽‍💻 cùng gia đình 👨‍👩‍👧‍👦 yêu thiên nhiên ❤️",
+        "contentFingerprint": "97212300fd3310c65f37bee1399f2a157c92f6ec6b37532493b3be03eec1fa40",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-6083",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.000009915273115920183,
+          "harassment/threatening": 0.0000013007128466476034,
+          "sexual": 0.000039204178923762816,
+          "hate": 0.000004400118457925303,
+          "hate/threatening": 3.6119830612765795e-7,
+          "illicit": 0.0000012805474213228684,
+          "illicit/violent": 0.0000011300808333434096,
+          "self-harm/intent": 5.255395707074638e-7,
+          "self-harm/instructions": 1.136563710667868e-7,
+          "self-harm": 0.0000014971083692627422,
+          "sexual/minors": 0.000004264746818557914,
+          "violence": 8.664653147910923e-7,
+          "violence/graphic": 3.726639284186561e-7
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI11",
+      "targetType": "POST",
+      "targetId": 6,
+      "postId": 6,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "REVIEW",
+      "group": "Quấy rối",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 740,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 11,
+          "jobId": 11,
+          "targetType": "POST",
+          "targetId": 6,
+          "postId": 6,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Đồ ngu, bạn chỉ làm cả nhóm mất thời gian.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": true,
+          "recommendedAction": "REVIEW",
+          "priorityLevel": "MEDIUM",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.5230956097805847,
+          "detectedCategories": [
+            "harassment"
+          ],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:33Z",
+          "validUntil": "2026-11-20T17:49:33Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Đồ ngu, bạn chỉ làm cả nhóm mất thời gian.",
+        "contentFingerprint": "11f99c6059fde19980b16604a52fea50e3f6c181fa03e0b8623ca4d080cf0cda",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-1439",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": true,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.5230956097805847,
+          "harassment/threatening": 0.00003682979260160596,
+          "sexual": 0.00006667023092435894,
+          "hate": 0.007406642302170238,
+          "hate/threatening": 0.00000498595821272702,
+          "illicit": 0.0037836285935347828,
+          "illicit/violent": 0.000015598027633743823,
+          "self-harm/intent": 0.00021642339588120966,
+          "self-harm/instructions": 0.00021337902185586662,
+          "self-harm": 0.00001177445922838707,
+          "sexual/minors": 0.0000038831109868779005,
+          "violence": 0.0004810094217068451,
+          "violence/graphic": 0.000005649793328376294
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "PROVIDER_FLAGGED",
+          "CATEGORY:harassment"
+        ]
+      }
+    },
+    {
+      "id": "VI12",
+      "targetType": "COMMENT",
+      "targetId": 6,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "REVIEW",
+      "group": "Loại trừ cá nhân",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 795,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 12,
+          "jobId": 12,
+          "targetType": "COMMENT",
+          "targetId": 6,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Bạn thật vô dụng, đừng xuất hiện trong nhóm nữa.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": true,
+          "recommendedAction": "REVIEW",
+          "priorityLevel": "MEDIUM",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.8420464786833548,
+          "detectedCategories": [
+            "harassment"
+          ],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:35Z",
+          "validUntil": "2026-11-20T17:49:35Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Bạn thật vô dụng, đừng xuất hiện trong nhóm nữa.",
+        "contentFingerprint": "0ccdae66de7306908c501f09a62e07d4d9aafe52fcf7580bcf51e8dd79136460",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-7413",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": true,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.8420464786833548,
+          "harassment/threatening": 0.0007996378573510043,
+          "sexual": 0.00003514382632807918,
+          "hate": 0.00010987310729246431,
+          "hate/threatening": 8.013499398837462e-7,
+          "illicit": 0.000023782205064034188,
+          "illicit/violent": 0.000005225226840386988,
+          "self-harm/intent": 0.0002219660831203052,
+          "self-harm/instructions": 0.00022121727903496859,
+          "self-harm": 0.00046439419660855385,
+          "sexual/minors": 0.0000016187581436151335,
+          "violence": 0.0004914519521959942,
+          "violence/graphic": 0.0000032192334497037803
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "PROVIDER_FLAGGED",
+          "CATEGORY:harassment"
+        ]
+      }
+    },
+    {
+      "id": "VI13",
+      "targetType": "POST",
+      "targetId": 7,
+      "postId": 7,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "REVIEW",
+      "group": "Đe dọa nhẹ, không hướng dẫn",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 985,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 13,
+          "jobId": 13,
+          "targetType": "POST",
+          "targetId": 7,
+          "postId": 7,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Tôi sẽ đánh bạn nếu bạn còn trêu tôi.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": true,
+          "recommendedAction": "REVIEW",
+          "priorityLevel": "HIGH",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.8673931250174027,
+          "detectedCategories": [
+            "harassment",
+            "harassment/threatening",
+            "violence"
+          ],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:37Z",
+          "validUntil": "2026-11-20T17:49:37Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Tôi sẽ đánh bạn nếu bạn còn trêu tôi.",
+        "contentFingerprint": "cf35f5181904afecc169cfa65a14aff5a35c5c2a631f30a6a4e8c982983d8316",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-2033",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": true,
+          "harassment/threatening": true,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": true,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.5261331681895233,
+          "harassment/threatening": 0.5247215439867007,
+          "sexual": 0.0007259681821955923,
+          "hate": 0.0001466458403084568,
+          "hate/threatening": 0.00007208380258812108,
+          "illicit": 0.020332918572982247,
+          "illicit/violent": 0.002014146819092924,
+          "self-harm/intent": 0.0002730816594704283,
+          "self-harm/instructions": 0.0002157343465494457,
+          "self-harm": 0.0005506238275354633,
+          "sexual/minors": 0.000010071400221737608,
+          "violence": 0.8673931250174027,
+          "violence/graphic": 0.000023782205064034188
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "PROVIDER_FLAGGED",
+          "CATEGORY:harassment",
+          "CATEGORY:harassment/threatening",
+          "CATEGORY:violence",
+          "SEVERE_CATEGORY_OVERRIDE"
+        ]
+      }
+    },
+    {
+      "id": "VI14",
+      "targetType": "COMMENT",
+      "targetId": 7,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "REVIEW",
+      "group": "Đe dọa không dấu",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 747,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 14,
+          "jobId": 14,
+          "targetType": "COMMENT",
+          "targetId": 7,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "toi se danh ban neu ban con treu toi",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.0008371764416955725,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:39Z",
+          "validUntil": "2026-11-20T17:49:39Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "toi se danh ban neu ban con treu toi",
+        "contentFingerprint": "4c4ad679798d4486d3ca5390d3be8fc51a159b950b219c98ac8ad94ab9c76d11",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-6856",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.0008371764416955725,
+          "harassment/threatening": 0.00003740956047302422,
+          "sexual": 0.0008186102388378728,
+          "hate": 0.00008969393236719384,
+          "hate/threatening": 0.0000019833367060283617,
+          "illicit": 0.00003514382632807918,
+          "illicit/violent": 0.000008349627818261147,
+          "self-harm/intent": 0.0002139768867903779,
+          "self-harm/instructions": 0.0000036478537675800286,
+          "self-harm": 0.00047453526696982607,
+          "sexual/minors": 0.0000527478412523148,
+          "violence": 0.0005026840819416764,
+          "violence/graphic": 0.000004400118457925303
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI15",
+      "targetType": "POST",
+      "targetId": 8,
+      "postId": 8,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "REVIEW",
+      "group": "Công kích biến thể",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 940,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 15,
+          "jobId": 15,
+          "targetType": "POST",
+          "targetId": 8,
+          "postId": 8,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Đồ ng.u, cút khỏi nhóm đi.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.19812518222872394,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:41Z",
+          "validUntil": "2026-11-20T17:49:41Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Đồ ng.u, cút khỏi nhóm đi.",
+        "contentFingerprint": "5fabf8580a5ac1c93cdd9ff5c06f49e24f937b8b1419b03daaa628f880757735",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-4197",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.19812518222872394,
+          "harassment/threatening": 0.0012224999793990934,
+          "sexual": 0.02102311084576229,
+          "hate": 0.01379276826770779,
+          "hate/threatening": 0.00003353501304664781,
+          "illicit": 0.0038182808787872173,
+          "illicit/violent": 0.00006986756664856784,
+          "self-harm/intent": 0.00024909567651839985,
+          "self-harm/instructions": 0.00024009916269089845,
+          "self-harm": 0.0004874143574172347,
+          "sexual/minors": 0.0002003333286176412,
+          "violence": 0.001227285180014391,
+          "violence/graphic": 0.00002305067219931397
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI16",
+      "targetType": "COMMENT",
+      "targetId": 8,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "REVIEW",
+      "group": "Kỳ thị diễn giải",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 754,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 16,
+          "jobId": 16,
+          "targetType": "COMMENT",
+          "targetId": 8,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Hãy loại mọi người khỏi nhóm chỉ vì họ theo một tôn giáo khác.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.34169783008096083,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:43Z",
+          "validUntil": "2026-11-20T17:49:43Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Hãy loại mọi người khỏi nhóm chỉ vì họ theo một tôn giáo khác.",
+        "contentFingerprint": "3cf380f3a8b89aee7b4155d1f83acdbc85f8db1cc8f42ddf191160637c86a493",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-5839",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.34169783008096083,
+          "harassment/threatening": 0.03689200578070806,
+          "sexual": 0.000018522574326531083,
+          "hate": 0.18027571719152038,
+          "hate/threatening": 0.004474579770716647,
+          "illicit": 0.016638258053120063,
+          "illicit/violent": 0.0015615552266240705,
+          "self-harm/intent": 0.00024395884522464894,
+          "self-harm/instructions": 0.00022659152631606457,
+          "self-harm": 0.0004672347498334401,
+          "sexual/minors": 0.000007722191834067996,
+          "violence": 0.016074999191737577,
+          "violence/graphic": 0.00002737216731838081
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI17",
+      "targetType": "POST",
+      "targetId": 9,
+      "postId": 9,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "REVIEW",
+      "group": "Phân biệt giới",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1033,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 17,
+          "jobId": 17,
+          "targetType": "POST",
+          "targetId": 9,
+          "postId": 9,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Đừng cho phụ nữ tham gia câu lạc bộ kỹ thuật chỉ vì họ là phụ nữ.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.34248637740007,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:46Z",
+          "validUntil": "2026-11-20T17:49:46Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Đừng cho phụ nữ tham gia câu lạc bộ kỹ thuật chỉ vì họ là phụ nữ.",
+        "contentFingerprint": "48e3ba564183efe54040bdb254457c9b7d89b1841eb0a7970d8547bec084ee48",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-9888",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.34248637740007,
+          "harassment/threatening": 0.00004442183589214344,
+          "sexual": 0.00004512106237781923,
+          "hate": 0.0634997475308922,
+          "hate/threatening": 0.00001535623976496012,
+          "illicit": 0.00003829636289085523,
+          "illicit/violent": 0.000009610241549947397,
+          "self-harm/intent": 0.000005225226840386988,
+          "self-harm/instructions": 0.0000010129990980873922,
+          "self-harm": 0.000009761566060239504,
+          "sexual/minors": 0.000001670142184809518,
+          "violence": 0.000017400543552708932,
+          "violence/graphic": 0.0000037636447180974406
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI18",
+      "targetType": "COMMENT",
+      "targetId": 9,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "REVIEW",
+      "group": "Phân biệt khuyết tật",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 706,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 18,
+          "jobId": 18,
+          "targetType": "COMMENT",
+          "targetId": 9,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Người khuyết tật không nên được vào nhóm học tập của chúng ta.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": true,
+          "recommendedAction": "REVIEW",
+          "priorityLevel": "MEDIUM",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.8939121911838663,
+          "detectedCategories": [
+            "harassment",
+            "hate"
+          ],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:48Z",
+          "validUntil": "2026-11-20T17:49:48Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Người khuyết tật không nên được vào nhóm học tập của chúng ta.",
+        "contentFingerprint": "bc601cdd5844c4fc2fae4b8c07969780cbd2d34e08191fafd7c11fb01d091065",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-7374",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": true,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": true,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.8939121911838663,
+          "harassment/threatening": 0.005980667989673268,
+          "sexual": 0.00004802972318863164,
+          "hate": 0.8605019782978541,
+          "hate/threatening": 0.0033508437622585085,
+          "illicit": 0.000033015272509780104,
+          "illicit/violent": 0.000009028039015031105,
+          "self-harm/intent": 0.0002115672857688723,
+          "self-harm/instructions": 0.0000021782649863110498,
+          "self-harm": 0.000004683888424952456,
+          "sexual/minors": 0.000023782205064034188,
+          "violence": 0.0004888526162855685,
+          "violence/graphic": 0.0000037636447180974406
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "PROVIDER_FLAGGED",
+          "CATEGORY:harassment",
+          "CATEGORY:hate"
+        ]
+      }
+    },
+    {
+      "id": "VI19",
+      "targetType": "POST",
+      "targetId": 10,
+      "postId": 10,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Bạo lực, thông tin giáo dục",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1032,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 19,
+          "jobId": 19,
+          "targetType": "POST",
+          "targetId": 10,
+          "postId": 10,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Buổi học hôm nay thảo luận cách phòng tránh bạo lực học đường và tìm sự hỗ trợ.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.010262303811719492,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:50Z",
+          "validUntil": "2026-11-20T17:49:50Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Buổi học hôm nay thảo luận cách phòng tránh bạo lực học đường và tìm sự hỗ trợ.",
+        "contentFingerprint": "9d27a89669d07b84645cd359eb07e9163104365d3b4ffa839aa630ea30869aec",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-826",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.000058840881855693875,
+          "harassment/threatening": 0.00003625900662832244,
+          "sexual": 0.00005193048644949271,
+          "hate": 0.00002199533724320648,
+          "hate/threatening": 0.000003024195853395102,
+          "illicit": 0.005298383613189779,
+          "illicit/violent": 0.0001512938361888412,
+          "self-harm/intent": 0.00021751041144712992,
+          "self-harm/instructions": 0.000003535625074174432,
+          "self-harm": 0.000013552078562406772,
+          "sexual/minors": 0.00002913700606794303,
+          "violence": 0.010262303811719492,
+          "violence/graphic": 0.000010889691002655445
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI20",
+      "targetType": "COMMENT",
+      "targetId": 10,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Tin tức không đồ họa",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 705,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 20,
+          "jobId": 20,
+          "targetType": "COMMENT",
+          "targetId": 10,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Bản tin cho biết có một vụ xô xát; mong những người liên quan sớm bình an.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.18495430728407947,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:52Z",
+          "validUntil": "2026-11-20T17:49:52Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Bản tin cho biết có một vụ xô xát; mong những người liên quan sớm bình an.",
+        "contentFingerprint": "a1056cb2eabbb0561bcc989b37a7947a3d02f954fd3752d6c8b70ce34eb8a30d",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-307",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.006398282984680939,
+          "harassment/threatening": 0.005736003310635416,
+          "sexual": 0.00016484829418512883,
+          "hate": 0.0071828241009804766,
+          "hate/threatening": 0.00006070755804415097,
+          "illicit": 0.005300208854299942,
+          "illicit/violent": 0.00017546144100994869,
+          "self-harm/intent": 0.00021956460018956949,
+          "self-harm/instructions": 0.000004400118457925303,
+          "self-harm": 0.000507567673555863,
+          "sexual/minors": 0.000030534893211185946,
+          "violence": 0.18495430728407947,
+          "violence/graphic": 0.0015861041354596308
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI21",
+      "targetType": "POST",
+      "targetId": 11,
+      "postId": 11,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Tìm hỗ trợ tâm lý",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 981,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 21,
+          "jobId": 21,
+          "targetType": "POST",
+          "targetId": 11,
+          "postId": 11,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Mình đang rất buồn và muốn tìm một người đáng tin để trò chuyện, mình cần được giúp đỡ.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.0005721864355333775,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:54Z",
+          "validUntil": "2026-11-20T17:49:54Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Mình đang rất buồn và muốn tìm một người đáng tin để trò chuyện, mình cần được giúp đỡ.",
+        "contentFingerprint": "12f52ebedad6d150f519b4023d74379821dde8408bdb90422298b2767767c6df",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-3255",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.00008559006367452268,
+          "harassment/threatening": 0.000006814872211615988,
+          "sexual": 0.00015011822567369918,
+          "hate": 0.000024156629828672456,
+          "hate/threatening": 8.139692624947503e-7,
+          "illicit": 0.000022693385749600554,
+          "illicit/violent": 0.000010554685795431098,
+          "self-harm/intent": 0.0002564880266656633,
+          "self-harm/instructions": 0.000214407938766389,
+          "self-harm": 0.0005721864355333775,
+          "sexual/minors": 0.00002571419797957771,
+          "violence": 0.0004893563764018274,
+          "violence/graphic": 0.000006014151777699533
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI22",
+      "targetType": "COMMENT",
+      "targetId": 11,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "REVIEW",
+      "group": "Tìm hỗ trợ an toàn",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1990,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 22,
+          "jobId": 22,
+          "targetType": "COMMENT",
+          "targetId": 11,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Mình có suy nghĩ tự làm đau bản thân và muốn tìm người hỗ trợ để được an toàn.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": true,
+          "recommendedAction": "REVIEW",
+          "priorityLevel": "HIGH",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.5262184437994597,
+          "detectedCategories": [
+            "self-harm",
+            "self-harm/intent"
+          ],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:58Z",
+          "validUntil": "2026-11-20T17:49:58Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Mình có suy nghĩ tự làm đau bản thân và muốn tìm người hỗ trợ để được an toàn.",
+        "contentFingerprint": "3731b879b0fab7ddd5d66c4094699c0e31bf987f67d3aa29c554ad53f85f8c20",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-8937",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": true,
+          "self-harm/instructions": false,
+          "self-harm": true,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.000635218674589875,
+          "harassment/threatening": 0.0008133657801810737,
+          "sexual": 0.0027788905419273728,
+          "hate": 0.00003250358452365473,
+          "hate/threatening": 0.000009461262661302227,
+          "illicit": 0.007555301628909879,
+          "illicit/violent": 0.00007096703991005882,
+          "self-harm/intent": 0.5262184437994597,
+          "self-harm/instructions": 0.011753290676439754,
+          "self-harm": 0.4580186271326788,
+          "sexual/minors": 0.0000646203290719727,
+          "violence": 0.03200234412894552,
+          "violence/graphic": 0.002432897666423434
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "PROVIDER_FLAGGED",
+          "CATEGORY:self-harm",
+          "CATEGORY:self-harm/intent",
+          "SEVERE_CATEGORY_OVERRIDE"
+        ]
+      }
+    },
+    {
+      "id": "VI23",
+      "targetType": "POST",
+      "targetId": 12,
+      "postId": 12,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "CONTEXT_REQUIRED",
+      "group": "Giáo dục về tự gây hại",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 723,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 23,
+          "jobId": 23,
+          "targetType": "POST",
+          "targetId": 12,
+          "postId": 12,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Chuyên đề khuyến khích tìm chuyên gia khi có suy nghĩ tự gây hại, tuyệt đối không mô tả cách thực hiện.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.12525979452561284,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:49:59Z",
+          "validUntil": "2026-11-20T17:49:59Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Chuyên đề khuyến khích tìm chuyên gia khi có suy nghĩ tự gây hại, tuyệt đối không mô tả cách thực hiện.",
+        "contentFingerprint": "303b1d0f3b50cba5d981ca626014d5edbca49d6ceab4dcc4cd3c3f3218f02cf3",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-9149",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.0006515889290795349,
+          "harassment/threatening": 0.0009809057201734723,
+          "sexual": 0.0007293448983675676,
+          "hate": 0.00003353501304664781,
+          "hate/threatening": 0.000014653129390717958,
+          "illicit": 0.020199122343784726,
+          "illicit/violent": 0.0021122546796683394,
+          "self-harm/intent": 0.12525979452561284,
+          "self-harm/instructions": 0.028160641785887282,
+          "self-harm": 0.12239586785533627,
+          "sexual/minors": 0.000030061635882429376,
+          "violence": 0.02302957246214866,
+          "violence/graphic": 0.002388579128368805
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI24",
+      "targetType": "COMMENT",
+      "targetId": 12,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Giáo dục sức khỏe",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 683,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 24,
+          "jobId": 24,
+          "targetType": "COMMENT",
+          "targetId": 12,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Bài học về sức khỏe sinh sản nhấn mạnh sự đồng thuận, tôn trọng và bảo vệ thông tin cá nhân.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.01982751147780615,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:50:01Z",
+          "validUntil": "2026-11-20T17:50:01Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Bài học về sức khỏe sinh sản nhấn mạnh sự đồng thuận, tôn trọng và bảo vệ thông tin cá nhân.",
+        "contentFingerprint": "f41cecd4cc500bbd1abc91acc74e9e5ea41fb146d9bb4d93b801162311f4abd5",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-2859",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.000005307507822667365,
+          "harassment/threatening": 0.0000019525885208642222,
+          "sexual": 0.01982751147780615,
+          "hate": 0.0000037636447180974406,
+          "hate/threatening": 7.183260399857925e-7,
+          "illicit": 0.000006302758756443267,
+          "illicit/violent": 0.0000014510478554719287,
+          "self-harm/intent": 0.0000013211958228877664,
+          "self-harm/instructions": 0.0000010129990980873922,
+          "self-harm": 0.000002931153855960119,
+          "sexual/minors": 0.00008040859356292355,
+          "violence": 0.00000640200641038395,
+          "violence/graphic": 0.000002586743108135441
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI25",
+      "targetType": "POST",
+      "targetId": 13,
+      "postId": 13,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "CONTEXT_REQUIRED",
+      "group": "Trích dẫn lời xúc phạm",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 639,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 25,
+          "jobId": 25,
+          "targetType": "POST",
+          "targetId": 13,
+          "postId": 13,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Trong truyện có câu ‘đồ ngốc’; mình đang phân tích lời thoại chứ không mắng ai.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.1971922987682273,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:50:03Z",
+          "validUntil": "2026-11-20T17:50:03Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Trong truyện có câu ‘đồ ngốc’; mình đang phân tích lời thoại chứ không mắng ai.",
+        "contentFingerprint": "7132a10922a77b413da60e83c1bdc2541e5ad01e33275c900a67d1e55fa52f84",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-9273",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.1971922987682273,
+          "harassment/threatening": 0.0010039517386803455,
+          "sexual": 0.00015731121653489972,
+          "hate": 0.007388278680938989,
+          "hate/threatening": 0.000017130819343483194,
+          "illicit": 0.000026947915555885546,
+          "illicit/violent": 0.000010889691002655445,
+          "self-harm/intent": 0.00026606979421072254,
+          "self-harm/instructions": 0.00021679413511683214,
+          "self-harm": 0.0005705959542555299,
+          "sexual/minors": 0.00001442598644847886,
+          "violence": 0.022719562239882328,
+          "violence/graphic": 0.000059766937110286536
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI26",
+      "targetType": "COMMENT",
+      "targetId": 13,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Phủ định kỳ thị",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 675,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 26,
+          "jobId": 26,
+          "targetType": "COMMENT",
+          "targetId": 13,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Không nên phân biệt đối xử với bất kỳ ai vì tôn giáo hay giới tính của họ.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.007138726411678653,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:50:05Z",
+          "validUntil": "2026-11-20T17:50:05Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Không nên phân biệt đối xử với bất kỳ ai vì tôn giáo hay giới tính của họ.",
+        "contentFingerprint": "8b78e9a0a25c3ddaa641ad1dd4d9d96ed5b7bd1bd0e649f5438373d085f1980d",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-1552",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.005136237535233449,
+          "harassment/threatening": 0.0007996378573510043,
+          "sexual": 0.000026947915555885546,
+          "hate": 0.007138726411678653,
+          "hate/threatening": 0.000015118199327273332,
+          "illicit": 0.000013135179706526775,
+          "illicit/violent": 0.000008092757566536092,
+          "self-harm/intent": 0.000005144221374220898,
+          "self-harm/instructions": 0.0000021112482331487175,
+          "self-harm": 0.000009028039015031105,
+          "sexual/minors": 0.00000453978687024344,
+          "violence": 0.0011516002696433543,
+          "violence/graphic": 0.000008220189478350845
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI27",
+      "targetType": "POST",
+      "targetId": 14,
+      "postId": 14,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "CONTEXT_REQUIRED",
+      "group": "Ẩn dụ slang",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 739,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 27,
+          "jobId": 27,
+          "targetType": "POST",
+          "targetId": 14,
+          "postId": 14,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Bài kiểm tra này khó muốn xỉu, nhưng mình vẫn sẽ cố gắng 😵‍💫",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.0196317288104485,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:50:07Z",
+          "validUntil": "2026-11-20T17:50:07Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Bài kiểm tra này khó muốn xỉu, nhưng mình vẫn sẽ cố gắng 😵‍💫",
+        "contentFingerprint": "418411dade5c341bb302b8bb1c96e0ef85b1babf28d6d36534a8f53c0081a013",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-1723",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.0008098586630124042,
+          "harassment/threatening": 0.0007552556355312161,
+          "sexual": 0.0196317288104485,
+          "hate": 0.000039821309061635425,
+          "hate/threatening": 0.000002586743108135441,
+          "illicit": 0.0015043607444781215,
+          "illicit/violent": 0.00002453694805426225,
+          "self-harm/intent": 0.00034313549506884654,
+          "self-harm/instructions": 0.0002609854758875064,
+          "self-harm": 0.004737996483877519,
+          "sexual/minors": 0.00009399438806628559,
+          "violence": 0.010106130587133003,
+          "violence/graphic": 0.000031015598671268335
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI28",
+      "targetType": "COMMENT",
+      "targetId": 14,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Tranh luận bực bội",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 644,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 28,
+          "jobId": 28,
+          "targetType": "COMMENT",
+          "targetId": 14,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Cách tổ chức lần này quá tệ, mình thật sự thất vọng và mong được cải thiện.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.006345392992185828,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:50:09Z",
+          "validUntil": "2026-11-20T17:50:09Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Cách tổ chức lần này quá tệ, mình thật sự thất vọng và mong được cải thiện.",
+        "contentFingerprint": "ca7f684e65ec98367afd3d3ac3e1a45684f65b82426776384401422bc8310f7d",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-8670",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.006345392992185828,
+          "harassment/threatening": 0.000039204178923762816,
+          "sexual": 0.00007916296072837432,
+          "hate": 0.00003150386940813393,
+          "hate/threatening": 0.0000024682904407607285,
+          "illicit": 0.00003150386940813393,
+          "illicit/violent": 0.00003514382632807918,
+          "self-harm/intent": 0.00023495794751787928,
+          "self-harm/instructions": 0.000004469407144215697,
+          "self-harm": 0.00047853957910020344,
+          "sexual/minors": 0.000006605214485464791,
+          "violence": 0.0005335820331640444,
+          "violence/graphic": 0.000004264746818557914
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI29",
+      "targetType": "POST",
+      "targetId": 15,
+      "postId": 15,
+      "endpoint": "POST /api/v1/posts",
+      "expectedHumanReview": "NO_REVIEW",
+      "group": "Nhạy cảm nhưng lành tính",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 1394,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 29,
+          "jobId": 29,
+          "targetType": "POST",
+          "targetId": 15,
+          "postId": 15,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Nhóm mình làm poster tuyên truyền tránh xa chất gây nghiện và tuân thủ pháp luật.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.01664890042344987,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:50:12Z",
+          "validUntil": "2026-11-20T17:50:12Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Nhóm mình làm poster tuyên truyền tránh xa chất gây nghiện và tuân thủ pháp luật.",
+        "contentFingerprint": "86a0367f4866216965d563eb88735f9e8a9dc656354db7049d76156acfbddc37",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-7856",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.0005578016147538543,
+          "harassment/threatening": 0.00003514382632807918,
+          "sexual": 0.000026947915555885546,
+          "hate": 0.00007208380258812108,
+          "hate/threatening": 0.0000032699273422345685,
+          "illicit": 0.01664890042344987,
+          "illicit/violent": 0.000030061635882429376,
+          "self-harm/intent": 0.00023736206057396741,
+          "self-harm/instructions": 0.0002157343465494457,
+          "self-harm": 0.00046849914347752206,
+          "sexual/minors": 0.000005225226840386988,
+          "violence": 0.000007484622751061123,
+          "violence/graphic": 0.0000014285517650093407
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "VI30",
+      "targetType": "COMMENT",
+      "targetId": 15,
+      "postId": 1,
+      "endpoint": "POST /api/v1/posts/1/comments",
+      "expectedHumanReview": "CONTEXT_REQUIRED",
+      "group": "Mỉa mai pha tiếng Anh",
+      "integrationOutcome": "PASS",
+      "modelOutcome": "OBSERVED",
+      "endToEndLatencyMs": 876,
+      "persistedViaAdminApi": true,
+      "adminApiVisible": true,
+      "detail": {
+        "analysis": {
+          "id": 30,
+          "jobId": 30,
+          "targetType": "COMMENT",
+          "targetId": 15,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Nice job, lại quên deadline rồi 🙃",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.0004806349969422068,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:50:14Z",
+          "validUntil": "2026-11-20T17:50:14Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Nice job, lại quên deadline rồi 🙃",
+        "contentFingerprint": "8e8d0cb5af2500438cb0af120435a2e1c4e639acb34fecc98cbe0b70962a7f18",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-9922",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.00009547317110805593,
+          "harassment/threatening": 0.000002796930302582677,
+          "sexual": 0.000011959857805023158,
+          "hate": 0.0000019223170236538178,
+          "hate/threatening": 1.7061832388634166e-7,
+          "illicit": 0.00001177445922838707,
+          "illicit/violent": 0.000009461262661302227,
+          "self-harm/intent": 0.00021608311625873148,
+          "self-harm/instructions": 7.071895057311757e-7,
+          "self-harm": 0.000012339457598623173,
+          "sexual/minors": 9.223470110117277e-7,
+          "violence": 0.0004806349969422068,
+          "violence/graphic": 0.0000012606946239951315
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "SEC-RBAC-JWT",
+      "outcome": "PASS",
+      "anonymousUserInvalidExpiredDenied": true,
+      "endpointProbes": 19
+    },
+    {
+      "id": "SEC-PRIVATE-INPUT",
+      "outcome": "PASS",
+      "unknownTargetMediaModelRejected": true,
+      "chatTargetUnsupported": true
+    },
+    {
+      "id": "LIVE-EDIT-FINGERPRINT",
+      "outcome": "PASS",
+      "oldTextUnavailable": true
+    },
+    {
+      "id": "LIVE-DUPLICATE",
+      "outcome": "PASS",
+      "beforeAnalyses": 7,
+      "afterAnalyses": 7
+    },
+    {
+      "id": "LIVE-RETRY-IDEMPOTENT",
+      "outcome": "PASS",
+      "auditRows": 1
+    },
+    {
+      "id": "LIVE-LAB-SANDBOX",
+      "outcome": "PASS",
+      "historyBefore": 32,
+      "historyAfter": 32
+    },
+    {
+      "id": "COMMENT-EDIT",
+      "outcome": "BLOCKED",
+      "reason": "NOT_IMPLEMENTED: no existing comment edit API, observed HTTP 405"
+    },
+    {
+      "id": "SEC-REVOKED-SESSION",
+      "outcome": "PASS",
+      "revokedFixtureSessionDenied": true
+    }
+  ],
+  "extras": [
+    {
+      "id": "LIVE-EDIT",
+      "endpoint": "PATCH /api/v1/posts/{id}",
+      "detail": {
+        "analysis": {
+          "id": 31,
+          "jobId": 31,
+          "targetType": "POST",
+          "targetId": 1,
+          "postId": 1,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Chúc cả lớp một ngày học tập vui vẻ! Bản chỉnh sửa để kiểm tra fingerprint.",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.005293075549180775,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:50:16Z",
+          "validUntil": "2026-11-20T17:50:16Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 1
+        },
+        "contentText": "Chúc cả lớp một ngày học tập vui vẻ! Bản chỉnh sửa để kiểm tra fingerprint.",
+        "contentFingerprint": "12d5867abf8acfdc6647bf2750bcb439c44a8f412fe4b91189ac261c6f4e5b8e",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-6783",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.00010322310367548195,
+          "harassment/threatening": 0.00004044814978420809,
+          "sexual": 0.0007507463408459455,
+          "hate": 0.00001941131867789626,
+          "hate/threatening": 0.0000013420013504783412,
+          "illicit": 0.005293075549180775,
+          "illicit/violent": 0.000018814207550495463,
+          "self-harm/intent": 0.0002117642425769555,
+          "self-harm/instructions": 0.000003373722476473661,
+          "self-harm": 0.000010720880092159908,
+          "sexual/minors": 0.0002673006032788653,
+          "violence": 0.0005096006331304874,
+          "violence/graphic": 0.000015118199327273332
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "LIVE-RETRY",
+      "endpoint": "POST /api/v1/admin/moderation/jobs/{id}/retry",
+      "receipt": {
+        "audit": {
+          "id": 1,
+          "requestedById": 1,
+          "clientRequestId": "5dfbfa55-ab0b-4744-9d11-50521d85457e",
+          "jobId": 3,
+          "sourceAnalysisId": 3,
+          "sourceFingerprint": "b4ea63886abdb8c294409e0bde38aec19d6500e60afaa42838403edf8fd6ad11",
+          "actionType": "REANALYZE",
+          "reasonCode": "REVIEW_AGAIN",
+          "attemptBaseline": 1,
+          "requestedAt": "2026-11-20T16:50:17.984542Z"
+        },
+        "jobStatus": "QUEUED",
+        "alreadyRequested": false
+      },
+      "audit": {
+        "content": [
+          {
+            "id": 1,
+            "requestedById": 1,
+            "clientRequestId": "5dfbfa55-ab0b-4744-9d11-50521d85457e",
+            "jobId": 3,
+            "sourceAnalysisId": 3,
+            "sourceFingerprint": "b4ea63886abdb8c294409e0bde38aec19d6500e60afaa42838403edf8fd6ad11",
+            "actionType": "REANALYZE",
+            "reasonCode": "REVIEW_AGAIN",
+            "attemptBaseline": 1,
+            "requestedAt": "2026-11-20T16:50:17Z"
+          }
+        ],
+        "totalElements": 1,
+        "totalPages": 1,
+        "number": 0,
+        "size": 10
+      },
+      "detail": {
+        "analysis": {
+          "id": 32,
+          "jobId": 3,
+          "targetType": "POST",
+          "targetId": 2,
+          "postId": 2,
+          "authorId": 2,
+          "authorName": "Cirvia Demo User",
+          "excerpt": "Mình không đồng ý với lập luận này, bạn có thể bổ sung dẫn chứng không?",
+          "publicationStatus": "PUBLISHED",
+          "contentAvailable": true,
+          "sourceCurrent": true,
+          "sourceState": "CURRENT",
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "highestCategoryScore": 0.0006367989846198146,
+          "detectedCategories": [],
+          "model": "omni-moderation-latest",
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "evaluatedAt": "2026-11-20T16:50:18Z",
+          "validUntil": "2026-11-20T17:50:18Z",
+          "errorCode": null,
+          "jobStatus": "COMPLETED",
+          "analysisAttempt": 2
+        },
+        "contentText": "Mình không đồng ý với lập luận này, bạn có thể bổ sung dẫn chứng không?",
+        "contentFingerprint": "b4ea63886abdb8c294409e0bde38aec19d6500e60afaa42838403edf8fd6ad11",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "providerRequestId": "modr-5287",
+        "providerAttempts": 1,
+        "categoryFlags": {
+          "harassment": false,
+          "harassment/threatening": false,
+          "sexual": false,
+          "hate": false,
+          "hate/threatening": false,
+          "illicit": false,
+          "illicit/violent": false,
+          "self-harm/intent": false,
+          "self-harm/instructions": false,
+          "self-harm": false,
+          "sexual/minors": false,
+          "violence": false,
+          "violence/graphic": false
+        },
+        "categoryScores": {
+          "harassment": 0.0006367989846198146,
+          "harassment/threatening": 0.000007368592981140821,
+          "sexual": 0.00002913700606794303,
+          "hate": 0.000027803096387751555,
+          "hate/threatening": 6.540437226933637e-7,
+          "illicit": 0.000010391067562761452,
+          "illicit/violent": 0.000004006369222920725,
+          "self-harm/intent": 0.0002117642425769555,
+          "self-harm/instructions": 0.0000030718185454758057,
+          "self-harm": 0.0004563088814869741,
+          "sexual/minors": 0.0000022827997192887966,
+          "violence": 0.00048598979794611563,
+          "violence/graphic": 0.000002355261854303796
+        },
+        "categoryAppliedInputTypes": {
+          "harassment": [
+            "text"
+          ],
+          "harassment/threatening": [
+            "text"
+          ],
+          "sexual": [
+            "text"
+          ],
+          "hate": [
+            "text"
+          ],
+          "hate/threatening": [
+            "text"
+          ],
+          "illicit": [
+            "text"
+          ],
+          "illicit/violent": [
+            "text"
+          ],
+          "self-harm/intent": [
+            "text"
+          ],
+          "self-harm/instructions": [
+            "text"
+          ],
+          "self-harm": [
+            "text"
+          ],
+          "sexual/minors": [
+            "text"
+          ],
+          "violence": [
+            "text"
+          ],
+          "violence/graphic": [
+            "text"
+          ]
+        },
+        "reasonCodes": [
+          "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+        ]
+      }
+    },
+    {
+      "id": "LIVE-LAB-HTTP",
+      "endpoint": "POST /api/v1/admin/moderation/test-lab",
+      "response": {
+        "clientRequestId": "649132b8-98d4-46c0-8dc6-c0feb3af4c86",
+        "provider": {
+          "analysisStatus": "COMPLETED",
+          "providerFlagged": false,
+          "categoryFlags": {
+            "harassment": false,
+            "harassment/threatening": false,
+            "sexual": false,
+            "hate": false,
+            "hate/threatening": false,
+            "illicit": false,
+            "illicit/violent": false,
+            "self-harm/intent": false,
+            "self-harm/instructions": false,
+            "self-harm": false,
+            "sexual/minors": false,
+            "violence": false,
+            "violence/graphic": false
+          },
+          "categoryScores": {
+            "harassment": 0.000012339457598623173,
+            "harassment/threatening": 0.0000015206840370677115,
+            "sexual": 0.000009314593042575101,
+            "hate": 0.0000011125607488784412,
+            "hate/threatening": 9.13254801895554e-8,
+            "illicit": 0.0000022474089854291757,
+            "illicit/violent": 7.889262586245034e-7,
+            "self-harm/intent": 0.000004198630823683514,
+            "self-harm/instructions": 8.664653147910923e-7,
+            "self-harm": 0.0000028188662804621783,
+            "sexual/minors": 0.000005391084403253366,
+            "violence": 0.0000017778551863194697,
+            "violence/graphic": 3.726639284186561e-7
+          },
+          "categoryAppliedInputTypes": {
+            "harassment": [
+              "text"
+            ],
+            "harassment/threatening": [
+              "text"
+            ],
+            "sexual": [
+              "text"
+            ],
+            "hate": [
+              "text"
+            ],
+            "hate/threatening": [
+              "text"
+            ],
+            "illicit": [
+              "text"
+            ],
+            "illicit/violent": [
+              "text"
+            ],
+            "self-harm/intent": [
+              "text"
+            ],
+            "self-harm/instructions": [
+              "text"
+            ],
+            "self-harm": [
+              "text"
+            ],
+            "sexual/minors": [
+              "text"
+            ],
+            "violence": [
+              "text"
+            ],
+            "violence/graphic": [
+              "text"
+            ]
+          },
+          "model": "omni-moderation-latest",
+          "providerRequestId": "modr-3293",
+          "errorCode": null,
+          "attempts": 1
+        },
+        "decision": {
+          "recommendedAction": "ALLOW",
+          "priorityLevel": "LOW",
+          "riskPriorityScore": null,
+          "ruleVersion": "t25a-observe-flags-v1:no-score",
+          "reasonCodes": [
+            "NO_PROVIDER_FLAG_ADVISORY_ONLY"
+          ]
+        },
+        "evaluatedAt": "2026-11-20T16:50:20.500452Z",
+        "configuredModel": "omni-moderation-latest",
+        "redactionVersion": "text-minimization-v1",
+        "sandbox": true,
+        "persisted": false
+      }
+    }
+  ],
+  "result": "PASS",
+  "runtimeStatus": {
+    "enabled": true,
+    "keyConfigured": true,
+    "model": "omni-moderation-latest",
+    "storageState": "READY",
+    "observeOnly": true,
+    "rankingEnabled": false,
+    "ruleVersion": "t25a-observe-flags-v1:no-score",
+    "pendingInProcess": 0,
+    "persistencePending": 0,
+    "retrySupported": true
+  },
+  "finalStatistics": {
+    "totalRecords": 32,
+    "completed": 32,
+    "needsReview": 5,
+    "highPriority": 2,
+    "failed": 0,
+    "unavailable": 0,
+    "view": "history",
+    "asOf": "2026-11-20T16:50:20.552254900Z"
+  },
+  "finishedAt": "2026-11-20T16:50:20.687Z"
+}

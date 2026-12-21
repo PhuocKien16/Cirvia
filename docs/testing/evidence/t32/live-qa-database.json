@@ -1,0 +1,178 @@
+{
+  "schema": "cirvia_t32_emulator_20261121_001",
+  "mainDatabaseWrites": 0,
+  "devices": [
+    {
+      "enabled": true,
+      "fingerprint": "f9c81e8d6e62",
+      "ownerId": 1,
+      "generation": 2
+    },
+    {
+      "enabled": true,
+      "fingerprint": "eda06a229b0d",
+      "ownerId": 2,
+      "generation": 1
+    }
+  ],
+  "events": [
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 1,
+      "kind": "FRIEND"
+    },
+    {
+      "recipient": 1,
+      "expanded": true,
+      "id": 2,
+      "kind": "FRIEND"
+    },
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 3,
+      "kind": "POST_REACTION"
+    },
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 4,
+      "kind": "CHAT"
+    },
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 5,
+      "kind": "CONTENT"
+    },
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 6,
+      "kind": "CONTENT"
+    },
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 7,
+      "kind": "CONTENT"
+    },
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 8,
+      "kind": "CONTENT"
+    },
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 9,
+      "kind": "CHAT"
+    },
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 10,
+      "kind": "CHAT"
+    },
+    {
+      "recipient": 2,
+      "expanded": true,
+      "id": 11,
+      "kind": "CHAT"
+    },
+    {
+      "recipient": 1,
+      "expanded": true,
+      "id": 12,
+      "kind": "CHAT"
+    },
+    {
+      "recipient": 1,
+      "expanded": true,
+      "id": 13,
+      "kind": "CHAT"
+    }
+  ],
+  "deliveries": [
+    {
+      "status": "SENT",
+      "eventId": 1,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 2,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 3,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 4,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 5,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 6,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 7,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 8,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 9,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 10,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 11,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 12,
+      "attempts": 1,
+      "code": "SENT"
+    },
+    {
+      "status": "SENT",
+      "eventId": 13,
+      "attempts": 1,
+      "code": "SENT"
+    }
+  ]
+}
