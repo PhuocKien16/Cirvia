@@ -9,4 +9,39 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/check_structure.py
-# Add backend/web/mobile build jobs after bootstrap. This job does not validate UI scope or application behavior.
+
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      SPRING_PROFILES_ACTIVE: test
+      APP_PUSH_ENABLED: 'false'
+      CIRVIA_MODERATION_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B -ntp compile
+      - run: mvn -B -ntp -Dspring.test.mockmvc.print=NONE test
+
+  web-admin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web-admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web-admin/package-lock.json
+      - run: npm ci
+      - run: npx --no-install vue-tsc --noEmit
+      - run: npm test -- --run
+      - run: npm run build
