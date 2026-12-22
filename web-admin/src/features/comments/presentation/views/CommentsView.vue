@@ -1,23 +1,29 @@
 <template>
   <section class="admin-page" aria-labelledby="comments-title">
-    <PageHeader title="Bình luận" title-id="comments-title" subtitle="Theo dõi bình luận và trả lời trong cộng đồng."><template #actions><Button label="Làm mới" icon="pi pi-refresh" outlined severity="secondary" :loading="state.loading" :disabled="state.mutating" @click="state.load(query, true)" /></template></PageHeader>
+    <PageHeader eyebrow="Quản lý cộng đồng" title="Bình luận" title-id="comments-title" subtitle="Theo dõi bình luận và trả lời trong cộng đồng.">
+    <template #actions>
+      <Button label="Làm mới" outlined severity="secondary" :loading="state.loading" :disabled="state.mutating" @click="state.load(query, true)">
+        <template #icon><AdminIcon name="refresh" :size="15" /></template>
+      </Button>
+    </template></PageHeader>
     <AdminLoadError v-if="state.error" :message="state.error" :needs-login="state.needsLogin" @retry="state.load(query, true)" />
     <Message v-if="notice" severity="success" closable @close="notice = ''">{{ notice }}</Message>
     <Message v-if="state.loaded && !state.canDelete" severity="info" :closable="false">Chức năng xóa chưa khả dụng. Bạn vẫn có thể xem và tìm kiếm bình luận.</Message>
     <ContentTable kind="comments" :items="state.items" :query="query" :total="state.total" :loading="state.loading" :loaded="state.loaded" :busy="state.mutating" :can-delete="state.canDelete" @query="update" @detail="selectedId = $event.id" @enforce="enforceComment" @remove="prepare" @post="openPost" />
-    <Dialog :visible="!!selected" modal header="Chi tiết bình luận" :style="{ width: '40rem' }" :breakpoints="{ '700px': '94vw' }" @update:visible="selectedId = null">
-      <template v-if="selected"><div class="comment-heading"><UserAvatar :user="{ displayName: selected.authorDisplayName, avatarId: selected.authorAvatarId }" /><div class="comment-author-text"><strong>{{ selected.authorDisplayName }}</strong><p class="supporting">{{ contentDate(selected.createdAt) }}</p></div><ContentStatus :value="selected.visibility" /></div><p class="comment-full-text">{{ selected.text }}</p><dl class="user-detail"><dt>Mã bình luận</dt><dd>#{{ selected.id }}</dd><dt>Bài viết</dt><dd><Button :label="`Xem bài #${selected.postId}`" text @click="openPost(selected.postId)" /></dd><dt>Quan hệ</dt><dd>{{ selected.parentCommentId ? `Trả lời bình luận #${selected.parentCommentId}` : 'Bình luận gốc' }}</dd></dl><p class="supporting">Mở bài viết để xem đầy đủ nội dung và ảnh liên quan.</p></template>
-      <template #footer><Button label="Đóng" outlined severity="secondary" @click="selectedId = null" /><Button v-if="selected" label="Xóa bình luận" icon="pi pi-trash" severity="danger" :disabled="state.mutating || !state.canDelete || selected.visibility === 'DELETED'" @click="prepare(selected)" /></template>
-    </Dialog>
+    <AdminDetailDrawer :visible="!!selected" title="Chi tiết bình luận" @update:visible="selectedId = null">
+      <template v-if="selected"><div class="comment-heading"><UserAvatar :user="{ displayName: selected.authorDisplayName, avatarId: selected.authorAvatarId }" /><div class="comment-author-text"><strong>{{ selected.authorDisplayName }}</strong><p class="supporting">{{ contentDate(selected.createdAt) }}</p></div><ContentStatus :value="selected.visibility" /></div><p class="comment-full-text content-quote">{{ selected.text }}</p><dl class="drawer-section user-detail"><dt>Mã bình luận</dt><dd>#{{ selected.id }}</dd><dt>Bài viết</dt><dd><Button :label="`Xem bài #${selected.postId}`" text @click="openPost(selected.postId)" /></dd><dt>Quan hệ</dt><dd>{{ selected.parentCommentId ? `Trả lời bình luận #${selected.parentCommentId}` : 'Bình luận gốc' }}</dd></dl><p class="supporting">Mở bài viết để xem đầy đủ nội dung và ảnh liên quan.</p></template>
+      <div class="admin-filter-row"><Button label="Đóng" outlined severity="secondary" @click="selectedId = null" /><Button v-if="selected" label="Xóa bình luận" icon="pi pi-trash" severity="danger" :disabled="state.mutating || !state.canDelete || selected.visibility === 'DELETED'" @click="prepare(selected)" /></div>
+    </AdminDetailDrawer>
     <PostDetailDialog />
     <EnforcementDialog @changed="state.load(query, true)" />
     <ContentDeleteDialog :target="target" kind="comments" :busy="state.mutating" :error="state.mutationError" @cancel="cancel" @confirm="confirm" />
   </section>
 </template>
 <script setup lang="ts">
+import AdminDetailDrawer from '@/shared/components/AdminDetailDrawer.vue'
+import AdminIcon from '@/shared/components/AdminIcon.vue'
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import Button from 'primevue/button'
-import Dialog from 'primevue/dialog'
 import Message from 'primevue/message'
 import ContentTable from '@/shared/components/ContentTable.vue'
 import ContentStatus from '@/shared/components/ContentStatus.vue'

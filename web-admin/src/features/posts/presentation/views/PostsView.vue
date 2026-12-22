@@ -1,6 +1,11 @@
 <template>
   <section class="admin-page" aria-labelledby="posts-title">
-    <PageHeader title="Bài viết" title-id="posts-title" subtitle="Tra cứu và quản lý nội dung trong cộng đồng."><template #actions><Button label="Làm mới" icon="pi pi-refresh" outlined severity="secondary" :loading="state.loading" :disabled="state.mutating" @click="state.load(query, true)" /></template></PageHeader>
+    <PageHeader eyebrow="Quản lý cộng đồng" title="Bài viết" title-id="posts-title" subtitle="Tra cứu và quản lý nội dung trong cộng đồng.">
+    <template #actions>
+      <Button label="Làm mới" outlined severity="secondary" :loading="state.loading" :disabled="state.mutating" @click="state.load(query, true)">
+        <template #icon><AdminIcon name="refresh" :size="15" /></template>
+      </Button>
+    </template></PageHeader>
     <AdminLoadError v-if="state.error" :message="state.error" :needs-login="state.needsLogin" @retry="state.load(query, true)" />
     <Message v-if="notice" severity="success" closable @close="notice = ''">{{ notice }}</Message>
     <Message v-if="state.loaded && !state.canDelete" severity="info" :closable="false">Chức năng xóa chưa khả dụng. Bạn vẫn có thể xem và tìm kiếm bài viết.</Message>
@@ -11,6 +16,7 @@
   </section>
 </template>
 <script setup lang="ts">
+import AdminIcon from '@/shared/components/AdminIcon.vue'
 import { onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import Button from 'primevue/button'

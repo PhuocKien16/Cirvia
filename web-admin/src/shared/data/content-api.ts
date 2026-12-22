@@ -8,6 +8,7 @@ export function record(value: unknown): value is Record<string, unknown> {
 }
 export function invalid(): never { throw new AppError('Dữ liệu nội dung trả về không hợp lệ. Hãy làm mới để đối chiếu.', 'INVALID_RESPONSE') }
 export const positive = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) > 0
+export const nonNegative = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= 0
 export function optionalText(value: unknown): string | null {
   if (value == null) return null
   if (typeof value !== 'string') return invalid()

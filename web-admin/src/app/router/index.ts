@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
+import { sanitizeInternalRedirect } from '@/core/http/session-events'
 import LoginView from '@/features/auth/presentation/views/LoginView.vue'
 import AdminLayout from '../layouts/AdminLayout.vue'
-import DashboardView from '@/features/dashboard/presentation/views/DashboardView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -25,7 +25,7 @@ const router = createRouter({
         {
           path: 'dashboard',
           name: 'dashboard',
-          component: DashboardView
+          component: () => import('@/features/dashboard/presentation/views/DashboardView.vue')
         },
         {
           path: 'users',
@@ -33,19 +33,34 @@ const router = createRouter({
           component: () => import('@/features/users/presentation/views/UsersView.vue')
         },
         {
-          path: 'posts', name: 'posts', component: () => import('@/features/posts/presentation/views/PostsView.vue')
+          path: 'posts',
+          name: 'posts',
+          component: () => import('@/features/posts/presentation/views/PostsView.vue')
         },
         {
-          path: 'comments', name: 'comments', component: () => import('@/features/comments/presentation/views/CommentsView.vue')
+          path: 'comments',
+          name: 'comments',
+          component: () => import('@/features/comments/presentation/views/CommentsView.vue')
         },
         {
-          path: 'reports', name: 'reports', component: () => import('@/features/reports/presentation/views/ReportsView.vue')
+          path: 'reports',
+          name: 'reports',
+          component: () => import('@/features/reports/presentation/views/ReportsView.vue')
         },
         {
-          path: 'appeals', name: 'appeals', component: () => import('@/features/appeals/presentation/views/AppealsView.vue')
+          path: 'appeals',
+          name: 'appeals',
+          component: () => import('@/features/appeals/presentation/views/AppealsView.vue')
         },
         {
-          path: 'moderation', name: 'moderation', component: () => import('@/features/moderation/presentation/views/ModerationView.vue')
+          path: 'moderation',
+          name: 'moderation',
+          component: () => import('@/features/moderation/presentation/views/ModerationView.vue')
+        },
+        {
+          path: 'audit',
+          name: 'audit',
+          component: () => import('@/features/audit/presentation/views/AuditView.vue')
         }
       ]
     },
@@ -68,13 +83,18 @@ router.beforeEach(async (to, _from, next) => {
   const requiresAdmin = to.matched.some((record) => record.meta.requiresAdmin)
 
   if (requiresAuth && !authStore.isAuthenticated) {
-    next({ name: 'login' })
+    const safeRedirect = sanitizeInternalRedirect(to.fullPath)
+    next(
+      safeRedirect && safeRedirect !== '/dashboard'
+        ? { name: 'login', query: { redirect: safeRedirect } }
+        : { name: 'login' }
+    )
   } else if (requiresAdmin && !authStore.isAdmin) {
-    // Non-admin users are strictly denied from Web Admin
     await authStore.logout()
     next({ name: 'login' })
   } else if (to.name === 'login' && authStore.isAuthenticated && authStore.isAdmin) {
-    next({ name: 'dashboard' })
+    const safeRedirect = sanitizeInternalRedirect(to.query.redirect)
+    next(safeRedirect || { name: 'dashboard' })
   } else {
     next()
   }

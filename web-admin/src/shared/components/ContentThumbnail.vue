@@ -13,7 +13,7 @@ const source = computed(() => sources.value[0]), failed = ref(false)
 watch(source, () => { failed.value = false })
 </script>
 <style scoped>
-.content-thumbnail { display: block; width: 48px; height: 48px; flex-shrink: 0; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-color); }
+.content-thumbnail { display: block; width: 48px; height: 48px; flex-shrink: 0; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--surface-subtle); }
 .content-thumbnail img { width: 100%; height: 100%; object-fit: cover; }
-.content-thumbnail > span { height: 100%; display: grid; place-items: center; color: var(--sidebar-muted); font-size: 17px; }
+.content-thumbnail > span { height: 100%; display: grid; place-items: center; color: var(--text-muted); font-size: 17px; }
 </style>

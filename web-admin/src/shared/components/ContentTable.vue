@@ -1,11 +1,13 @@
 <template>
   <div class="surface content-surface" :aria-busy="loading">
     <div class="table-heading"><h2>{{ kind === 'posts' ? 'Danh sách bài viết' : 'Danh sách bình luận' }}</h2><span v-if="loaded" class="count-chip">{{ total.toLocaleString('vi-VN') }} {{ kind === 'posts' ? 'bài viết' : 'bình luận' }}</span></div>
-    <form class="content-filters" @submit.prevent="apply">
-      <div class="field content-search"><label :for="`${kind}-query`">Tìm nội dung hoặc tác giả</label><span class="search-input"><i class="pi pi-search" aria-hidden="true" /><InputText :id="`${kind}-query`" v-model="keyword" type="search" maxlength="120" placeholder="Nhập nội dung hoặc tên tác giả" :disabled="busy || loading" /></span></div>
+    <form class="content-filters admin-filter-row" @submit.prevent="apply">
+      <div class="field content-search"><label :for="`${kind}-query`">Tìm nội dung hoặc tác giả</label><span class="search-input"><span class="search-leading-icon"><AdminIcon name="search" :size="15" /></span><InputText :id="`${kind}-query`" v-model="keyword" type="search" maxlength="120" placeholder="Nhập nội dung hoặc tên tác giả" :disabled="busy || loading" /></span></div>
       <div class="field"><label :for="`${kind}-status`">Trạng thái</label><Select :input-id="`${kind}-status`" v-model="visibility" :options="visibilityOptions" option-label="label" option-value="value" placeholder="Tất cả trạng thái" :disabled="busy || loading" /></div>
       <div v-if="kind === 'comments'" class="field content-post-filter"><label for="comments-post">Mã bài viết</label><InputText id="comments-post" v-model="postId" inputmode="numeric" placeholder="Tất cả bài" :disabled="busy || loading" /></div>
-      <Button type="submit" label="Tìm kiếm" icon="pi pi-search" :disabled="busy || loading" />
+      <Button type="submit" label="Tìm kiếm" :disabled="busy || loading">
+        <template #icon><AdminIcon name="search" :size="14" /></template>
+      </Button>
       <Button v-if="query.q || query.visibility || query.postId" label="Xóa bộ lọc" text :disabled="busy || loading" @click="$emit('query', { page: 0, size: query.size, q: '', visibility: null })" />
     </form>
     <Message v-if="formError" severity="error" :closable="false" class="filter-error">{{ formError }}</Message>
@@ -13,10 +15,12 @@
     <div v-if="loading" class="loading-rows" role="status" aria-label="Đang tải nội dung"><Skeleton v-for="index in 4" :key="index" height="4rem" /></div>
     <template v-else-if="loaded">
       <DataTable class="content-table" :value="items" data-key="id" :row-hover="true" :table-style="{ minWidth: '52rem', width: '100%' }" :aria-label="kind === 'posts' ? 'Danh sách bài viết' : 'Danh sách bình luận'">
-        <template #empty><div class="empty-state"><i class="pi pi-search" aria-hidden="true" /><h2>Không có nội dung phù hợp</h2><p>Thử từ khóa hoặc bộ lọc khác.</p></div></template>
+        <template #empty>
+          <AdminEmptyState :icon="kind" title="Không có nội dung phù hợp" description="Thử từ khóa hoặc bộ lọc khác." />
+        </template>
         <Column field="id" header="ID" />
         <Column header="Tác giả"><template #body="{ data }"><div class="content-author"><UserAvatar :user="{ displayName: data.authorDisplayName, avatarId: data.authorAvatarId }" /><span><strong>{{ data.authorDisplayName || 'Chưa có tên hiển thị' }}</strong><small>ID {{ data.authorId }}</small></span></div></template></Column>
-        <Column header="Nội dung"><template #body="{ data }"><div class="content-preview"><ContentThumbnail v-if="kind === 'posts'" :url="firstImage(data)" :alt="`Ảnh đầu tiên của bài viết #${data.id}`" /><div><button class="content-excerpt" :aria-label="`Xem chi tiết ${kind === 'posts' ? 'bài viết' : 'bình luận'} ${data.id}`" @click="$emit('detail', data)">{{ data.text }}</button><span v-if="kind === 'posts' && imageCount(data)" class="content-hint"><i class="pi pi-images" aria-hidden="true" /> {{ imageCount(data) }} ảnh</span><span v-if="kind === 'comments' && data.parentCommentId" class="content-hint">Trả lời #{{ data.parentCommentId }}</span></div></div></template></Column>
+        <Column header="Nội dung"><template #body="{ data }"><div class="content-preview"><ContentThumbnail v-if="kind === 'posts' && imageCount(data)" :url="firstImage(data)" :alt="`Ảnh đầu tiên của bài viết #${data.id}`" /><div><button class="content-excerpt" :aria-label="`Xem chi tiết ${kind === 'posts' ? 'bài viết' : 'bình luận'} ${data.id}`" @click="$emit('detail', data)">{{ data.text || 'Xem nội dung' }}</button><span v-if="kind === 'posts' && imageCount(data)" class="content-hint"><i class="pi pi-images" aria-hidden="true" /> {{ imageCount(data) }} ảnh</span><span v-if="kind === 'comments' && data.parentCommentId" class="content-hint">Trả lời #{{ data.parentCommentId }}</span></div></div></template></Column>
         <Column v-if="kind === 'comments'" header="Bài viết"><template #body="{ data }"><Button :label="`#${data.postId}`" text size="small" :aria-label="`Xem bài viết ${data.postId}`" @click="$emit('post', data.postId)" /></template></Column>
         <Column header="Trạng thái"><template #body="{ data }"><ContentStatus :value="data.visibility" /></template></Column>
         <Column header="Ngày tạo"><template #body="{ data }"><span class="content-date">{{ contentDate(data.createdAt) }}</span></template></Column>
@@ -27,6 +31,8 @@
   </div>
 </template>
 <script setup lang="ts">
+import AdminEmptyState from './AdminEmptyState.vue'
+import AdminIcon from './AdminIcon.vue'
 import { ref, watch } from 'vue'
 import Button from 'primevue/button'
 import DataTable from 'primevue/datatable'
@@ -68,8 +74,8 @@ function apply() {
 }
 </script>
 <style scoped>
-.content-surface { padding: 24px 24px 0; min-width: 0; }
-.content-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 14px; }
+.content-surface { padding: 22px 22px 0; min-width: 0; }
+.content-excerpt:hover, .content-excerpt:focus-visible { color: var(--primary-color); text-decoration: underline; }
 .content-search { flex: 1; min-width: 210px; }
 .content-filters .p-select { min-width: 180px; }
 .content-post-filter { width: 130px; }
@@ -83,7 +89,7 @@ function apply() {
 .content-preview > div { min-width: 0; }
 .content-author small, .content-hint { display: block; color: var(--text-muted); font-size: 12px; margin-top: 4px; }
 .content-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; border: 0; background: none; color: var(--text-color); text-align: left; cursor: pointer; line-height: 1.65; min-width: 160px; max-width: 350px; overflow-wrap: anywhere; font-size: 14px; }
-.content-actions { display: flex; flex-wrap: wrap; min-width: 110px; }
+
 .content-date { display: block; min-width: 100px; font-size: 12px; color: var(--text-muted); }
 @media(max-width: 768px) { .content-surface { padding: 20px 16px 0; } .content-filters .field { flex: 1; } .content-search { min-width: 100%; } .content-post-filter { min-width: 100%; } }
 </style>

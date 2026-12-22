@@ -33,10 +33,11 @@ export interface ModerationStatistics {
 }
 export interface ModerationQuery {
   page: number; size: number; q: string; targetType: '' | 'POST' | 'COMMENT'; analysisStatus: '' | AnalysisStatus
-  priorityLevel: '' | Priority; category: string; view: 'current' | 'history'; order: 'PRIORITY_DESC' | 'EVALUATED_AT_DESC'
+  priorityLevel: '' | Priority; recommendedAction?: '' | 'ALLOW' | 'WARNING' | 'REVIEW'
+  category: string; view: 'current' | 'history'; order: 'PRIORITY_DESC' | 'EVALUATED_AT_DESC'
   model?: string; from?: string; to?: string
 }
-export const initialModerationQuery = (): ModerationQuery => ({ page: 0, size: 10, q: '', targetType: '', analysisStatus: '', priorityLevel: '', category: '', view: 'current', order: 'PRIORITY_DESC', model: '', from: '', to: '' })
+export const initialModerationQuery = (): ModerationQuery => ({ page: 0, size: 10, q: '', targetType: '', analysisStatus: '', priorityLevel: '', recommendedAction: '', category: '', view: 'current', order: 'PRIORITY_DESC', model: '', from: '', to: '' })
 export type JobStatus = AnalysisSummary['jobStatus']
 export interface ModerationJob {
   id: number; targetType: 'POST' | 'COMMENT'; targetId: number; jobStatus: JobStatus; attemptCount: number; configuredModel: string
