@@ -82,6 +82,8 @@ public interface CommentRepository extends JpaRepository<Comment, Long> {
 
     long countByPostIdAndVisibility(Long postId, PostVisibility visibility);
 
+    long countByVisibility(PostVisibility visibility);
+
     @Query("""
             select c.post.id as postId, count(c) as total from Comment c
             where c.post.id in :postIds and c.visibility = :visibility group by c.post.id

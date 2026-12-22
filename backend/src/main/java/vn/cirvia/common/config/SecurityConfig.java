@@ -70,6 +70,7 @@ public class SecurityConfig {
                     response.setCharacterEncoding("UTF-8");
                     response.getWriter().write("{\"code\":\"UNAUTHORIZED\",\"message\":\"Vui lòng đăng nhập để sử dụng tính năng này.\"}");
                 } else {
+                    response.setHeader("X-Cirvia-Auth-Error", "SESSION_REQUIRED");
                     existingEntryPoint.commence(request, response, failure);
                 }
             }))

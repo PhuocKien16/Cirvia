@@ -30,7 +30,7 @@ function fixture() {
   disposers.push(state.dispose)
   return { repository, session, state }
 }
-beforeEach(() => vi.clearAllMocks())
+beforeEach(() => vi.resetAllMocks())
 afterEach(() => disposers.splice(0).forEach(dispose => dispose()))
 
 describe('T24 safe existing report contract', () => {
@@ -40,20 +40,22 @@ describe('T24 safe existing report contract', () => {
     expect(() => parseReport({ ...report(), reason: 'UNKNOWN' })).toThrow(AppError)
     expect(parseReport({ ...report(), targetId: null, targetSnippet: null }).targetId).toBeNull()
   })
-  it('sends only state/page/size, never pretends unsupported filters search globally', async () => {
+  it('sends only supported T34 filters to the server and keeps the loaded-page helper separate', async () => {
     const repository = new ReportsApiRepository()
     vi.mocked(httpClient.get).mockResolvedValueOnce({ status: 200, data: page() })
-    await repository.list({ ...query, targetType: 'COMMENT', reason: 'SPAM' } as ReportsQuery)
-    expect(httpClient.get).toHaveBeenCalledWith('/admin/reports', expect.objectContaining({ params: { page: 0, size: 10, state: undefined } }))
+    await repository.list({ ...query, targetType: 'COMMENT', reason: 'SPAM', q: ' test ', unsupported: 'ignored' } as ReportsQuery)
+    expect(httpClient.get).toHaveBeenCalledWith('/admin/reports', expect.objectContaining({ params: { page: 0, size: 10, state: undefined, targetType: 'COMMENT', reason: 'SPAM', q: 'test' } }))
     const subset = filterLoadedReports([report(), { ...report(2), targetType: 'COMMENT' }], 'COMMENT', 'SPAM')
     expect(subset.map(row => row.id)).toEqual([2])
   })
   it('gets global KPI totals from real page metadata rather than loaded row counts', async () => {
     const repository = new ReportsApiRepository()
+    vi.mocked(httpClient.get).mockResolvedValueOnce({ status: 404, data: '' })
     for (const total of [127, 90, 20, 12, 5]) vi.mocked(httpClient.get).mockResolvedValueOnce({ status: 200,
       data: { content: [report()], totalElements: total, totalPages: total, number: 0, size: 1 } })
     expect(await repository.statistics()).toEqual(statistics)
-    expect(httpClient.get).toHaveBeenCalledTimes(5)
+    expect(httpClient.get).toHaveBeenNthCalledWith(1, '/admin/reports/statistics', expect.anything())
+    expect(httpClient.get).toHaveBeenCalledTimes(6)
     expect(httpClient.get).toHaveBeenLastCalledWith('/admin/reports', expect.objectContaining({ params: { page: 0, size: 1, state: 'DISMISSED' } }))
   })
   it('preserves safe authorization errors even for an empty legacy 403 body', async () => {

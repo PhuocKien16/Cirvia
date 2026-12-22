@@ -24,8 +24,8 @@ public class AdminPostController {
         return posts.detail(id, principal.getId());
     }
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable String id) {
-        posts.delete(id);
+    public ResponseEntity<Void> delete(@PathVariable String id, @AuthenticationPrincipal UserPrincipal principal) {
+        posts.delete(id, principal != null ? principal.getId() : null);
         return ResponseEntity.noContent().build();
     }
 }

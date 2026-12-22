@@ -12,6 +12,7 @@
   "dependencies": {
     "@primevue/themes": "^4.2.5",
     "axios": "^1.7.9",
+    "lucide-vue-next": "^0.468.0",
     "pinia": "^2.3.0",
     "primeicons": "^7.0.0",
     "primevue": "^4.2.5",
@@ -28,4 +29,3 @@
     "vue-tsc": "^2.1.10"
   }
 }
-

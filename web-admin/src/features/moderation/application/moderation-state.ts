@@ -12,7 +12,11 @@ export function createModerationState(repository: ModerationRepository, session:
   function close() { detailEpoch++; detailId.value = null; detail.value = null; detailLoading.value = false; detailError.value = null }
   function clear() { epoch++; queueEpoch++; close(); queue.value = null; queueLoading.value = false; queueError.value = null; page.value = null; statistics.value = null; status.value = null; loading.value = false; error.value = null; errorCode.value = null; needsLogin.value = false }
   function deny(failure: AppError) { clear(); needsLogin.value = true; error.value = failure.message; errorCode.value = failure.code }
-  const stop = watch(session, clear, { flush: 'sync' })
+  const stop = watch(session, () => {
+    clear()
+    params.value = initialModerationQuery()
+    queueParams.value = initialJobQuery()
+  }, { flush: 'sync' })
   function failureMessage(failure: unknown) {
     return failure instanceof AppError && failure.code !== 'NETWORK_ERROR' ? failure.message : 'Không thể kết nối API lịch sử AI. Kiểm tra kết nối và thử lại.'
   }

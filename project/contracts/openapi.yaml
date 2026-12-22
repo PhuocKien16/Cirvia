@@ -4,6 +4,18 @@ info:
   version: 0.2.0
   description: Cirvia Core API with Health, Auth, Posts, Likes, Comments, Media, Profiles, User Search, Friend Requests, and private Chat REST.
 paths:
+  /api/v1/admin/dashboard/summary:
+    $ref: "./admin-t34.openapi.json#/paths/~1api~1v1~1admin~1dashboard~1summary"
+  /api/v1/admin/reports/statistics:
+    $ref: "./admin-t34.openapi.json#/paths/~1api~1v1~1admin~1reports~1statistics"
+  /api/v1/admin/appeals/statistics:
+    $ref: "./admin-t34.openapi.json#/paths/~1api~1v1~1admin~1appeals~1statistics"
+  /api/v1/admin/audit-events:
+    $ref: "./admin-t34.openapi.json#/paths/~1api~1v1~1admin~1audit-events"
+  /api/v1/admin/audit-events/export:
+    $ref: "./admin-t34.openapi.json#/paths/~1api~1v1~1admin~1audit-events~1export"
+  /api/v1/admin/audit-events/{eventKey}:
+    $ref: "./admin-t34.openapi.json#/paths/~1api~1v1~1admin~1audit-events~1{eventKey}"
   /api/v1/push/status:
     $ref: "./push.openapi.json#/paths/~1api~1v1~1push~1status"
   /api/v1/push/devices/{installation}:

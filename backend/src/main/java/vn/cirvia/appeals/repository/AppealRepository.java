@@ -21,6 +21,43 @@ import vn.cirvia.appeals.AppealModels.*;
     private MapSqlParameterSource params(Long owner,String status){return new MapSqlParameterSource().addValue("owner",owner).addValue("status",status);}
     public long count(Long owner,String status){return Objects.requireNonNull(jdbc.queryForObject("select count(*) from content_appeals"+condition(owner,status),params(owner,status),Long.class));}
     public List<Row> list(Long owner,String status,int page,int size){var p=params(owner,status).addValue("size",size).addValue("offset",(long)page*size);return jdbc.query("select * from content_appeals"+condition(owner,status)+" order by id desc limit :size offset :offset",p,this::row);}
+    public Map<String,Long> statusCounts(){
+        Map<String,Long> counts=new HashMap<>();
+        jdbc.query("select status, count(*) as total from content_appeals group by status",Map.of(),rs->{
+            counts.put(rs.getString("status"),rs.getLong("total"));
+        });
+        return counts;
+    }
+    private String adminJoinCondition(String status,String targetType,String pattern){
+        StringBuilder sb=new StringBuilder("""
+                 from content_appeals ca
+                 join enforcement_decisions ed on ed.id = ca.decision_id
+                 join enforcement_cases ec on ec.id = ed.case_id
+                 join users u on u.id = ca.owner_id
+                 where 1 = 1
+                """);
+        if(status!=null)sb.append(" and ca.status = :status");
+        if(targetType!=null)sb.append(" and ec.target_type = :targetType");
+        if(pattern!=null){
+            sb.append("""
+                 and (cast(ca.id as char(32)) like :pattern escape '!'
+                      or cast(coalesce(ec.post_id, ec.comment_id) as char(32)) like :pattern escape '!'
+                      or lower(u.display_name) like :pattern escape '!'
+                      or lower(u.email) like :pattern escape '!'
+                      or lower(ca.reason) like :pattern escape '!')
+                """);
+        }
+        return sb.toString();
+    }
+    public long adminCount(String status,String targetType,String pattern){
+        var p=new MapSqlParameterSource().addValue("status",status).addValue("targetType",targetType).addValue("pattern",pattern);
+        return Objects.requireNonNull(jdbc.queryForObject("select count(*)"+adminJoinCondition(status,targetType,pattern),p,Long.class));
+    }
+    public List<Row> adminList(String status,String targetType,String pattern,int page,int size){
+        var p=new MapSqlParameterSource().addValue("status",status).addValue("targetType",targetType).addValue("pattern",pattern)
+                .addValue("size",size).addValue("offset",(long)page*size);
+        return jdbc.query("select ca.*"+adminJoinCondition(status,targetType,pattern)+" order by ca.id desc limit :size offset :offset",p,this::row);
+    }
     private Row row(ResultSet r,int n)throws SQLException{return new Row(r.getLong("id"),r.getLong("decision_id"),r.getLong("owner_id"),r.getString("reason"),r.getString("status"),r.getLong("revision"),r.getTimestamp("created_at").toInstant(),r.getTimestamp("updated_at").toInstant());}
     private Event eventRow(ResultSet r,int n)throws SQLException{return new Event(r.getLong("id"),r.getLong("appeal_id"),r.getLong("appeal_revision"),r.getLong("actor_id"),r.getString("command_key"),r.getString("command_fingerprint"),r.getString("status_before"),r.getString("status_after"),r.getString("public_reason"),r.getString("private_note"),r.getObject("restoration_decision_id")==null?null:r.getLong("restoration_decision_id"),r.getTimestamp("created_at").toInstant());}
 }

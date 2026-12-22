@@ -5,9 +5,12 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.*;
 import java.util.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.*;
+import vn.cirvia.audit.dto.AdminAuditDtos.AuditRecordCommand;
+import vn.cirvia.audit.service.AdminAuditService;
 import vn.cirvia.common.exception.*;
 import vn.cirvia.enforcement.EnforcementModels;
 import vn.cirvia.enforcement.EnforcementModels.*;
@@ -28,8 +31,13 @@ import vn.cirvia.notifications.service.ContentNotificationWriter;
     public static final class NotReady extends RuntimeException {public NotReady(){super("Workflow kiểm duyệt chưa có schema đã được duyệt hoặc database chưa sẵn sàng.");}}
     private final EnforcementRepository repository;private final PostEnforcementSourceService posts;private final CommentEnforcementSourceService comments;
     private final UserLockService users;private final ContentNotificationWriter notices;private final AppealStatusService appeals;private final ReportEnforcementContextService reports;
+    private final AdminAuditService audit;
     private final EnforcementPolicy policy=new EnforcementPolicy();
-    public EnforcementService(EnforcementRepository repository,PostEnforcementSourceService posts,CommentEnforcementSourceService comments,UserLockService users,ContentNotificationWriter notices,AppealStatusService appeals,ReportEnforcementContextService reports){this.repository=repository;this.posts=posts;this.comments=comments;this.users=users;this.notices=notices;this.appeals=appeals;this.reports=reports;}
+    public EnforcementService(EnforcementRepository repository,PostEnforcementSourceService posts,CommentEnforcementSourceService comments,UserLockService users,ContentNotificationWriter notices,AppealStatusService appeals,ReportEnforcementContextService reports){
+        this(repository,posts,comments,users,notices,appeals,reports,null);
+    }
+    @Autowired
+    public EnforcementService(EnforcementRepository repository,PostEnforcementSourceService posts,CommentEnforcementSourceService comments,UserLockService users,ContentNotificationWriter notices,AppealStatusService appeals,ReportEnforcementContextService reports,AdminAuditService audit){this.repository=repository;this.posts=posts;this.comments=comments;this.users=users;this.notices=notices;this.appeals=appeals;this.reports=reports;this.audit=audit;}
     public boolean ready(){return repository.ready();}
     public void requireReady(){if(!ready())throw new NotReady();}
     public static long id(String raw){try{long id=Long.parseLong(raw);if(id<1)throw new NumberFormatException();return id;}catch(NumberFormatException failure){throw new BadRequestException("Mã nội dung không hợp lệ.");}}
@@ -77,6 +85,18 @@ import vn.cirvia.notifications.service.ContentNotificationWriter;
         else if(action.equals("RESTORE")||action.equals("SOFT_DELETE"))nextActive=null;
         if(!after.equals(before)){if(type==TargetType.POST)posts.visibility(target,PostVisibility.valueOf(after),now);else comments.visibility(target,PostVisibility.valueOf(after),now);}
         repository.update(row,nextActive,deletion,requested,eligible,now);
+        if(audit!=null){
+            String auditAction=switch(action){
+                case "HIDE"->"CONTENT_HIDE";
+                case "RESTORE"->"CONTENT_RESTORE";
+                case "REQUEST_DELETE"->"CONTENT_DELETE_REQUEST";
+                case "CANCEL_DELETE"->"CONTENT_DELETE_CANCEL";
+                default->"CONTENT_SOFT_DELETE";
+            };
+            String prevAudit=action.equals("REQUEST_DELETE")||action.equals("CANCEL_DELETE")?(action.equals("REQUEST_DELETE")?"NONE":"REQUESTED"):before;
+            String nextAudit=action.equals("REQUEST_DELETE")||action.equals("CANCEL_DELETE")?deletion:after;
+            audit.record(new AuditRecordCommand(actorId,auditAction,type.name(),target,prevAudit,nextAudit,reason,"ENFORCEMENT_DECISION",decision.id(),key,now));
+        }
         if(!accepting){String notice=switch(action){case "HIDE"->"CONTENT_HIDDEN";case "RESTORE"->"CONTENT_RESTORED";case "REQUEST_DELETE"->"DELETE_REQUESTED";case "CANCEL_DELETE"->"DELETE_CANCELLED";default->"CONTENT_SOFT_DELETED";};notices.decision(source.ownerId(),decision.id(),notice,now);}
         var updated=repository.byId(row.id(),false).orElseThrow();return new Receipt(false,admin(decision,updated,source),projection(source(type,target,false),updated));
     }

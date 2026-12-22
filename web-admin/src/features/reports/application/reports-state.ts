@@ -9,6 +9,7 @@ export function createReportsState(repository: ReportsRepository, session: Reado
   let epoch = 0, sequence = 0, statsSequence = 0, pending: Promise<void> | null = null, statsPending: Promise<void> | null = null, signature = ''
   function clear() {
     epoch++; sequence++; statsSequence++; pending = statsPending = null; signature = ''
+    query.value = { page: 0, size: 10, state: null }
     items.value = []; statistics.value = null; total.value = 0; loaded.value = loading.value = statsLoading.value = needsLogin.value = false
     error.value = statsError.value = null
   }

@@ -1,27 +1,157 @@
 <template>
   <section class="surface lab-panel" aria-labelledby="ai-lab-title" :aria-busy="lab.loading">
-    <h2 id="ai-lab-title">AI Test Lab · văn bản tiếng Việt</h2>
-    <p>Phân tích thử bằng provider hiện có. Không tạo bài viết, báo cáo, hình phạt, thông báo hoặc tăng KPI kiểm duyệt.</p>
+    <header class="lab-header">
+      <div>
+        <div class="lab-title-row">
+          <span class="lab-icon">
+            <AdminIcon name="flask" :size="19" />
+          </span>
+          <h2 id="ai-lab-title">AI Test Lab · Kiểm thử văn bản tiếng Việt</h2>
+        </div>
+        <p class="supporting">
+          Môi trường hộp cát (Sandbox) phân tích trực tiếp bằng provider hiện tại. Kết quả không lưu lịch sử, không tăng KPI và tuyệt đối không tác động tài khoản hay bài viết thật.
+        </p>
+      </div>
+      <span class="soft-badge">Sandbox cô lập</span>
+    </header>
+
     <form class="lab-form" @submit.prevent="lab.analyze()">
-      <label for="lab-text">Văn bản tổng hợp, không chứa thông tin cá nhân hoặc bí mật</label>
-      <Textarea id="lab-text" v-model="lab.text" rows="4" maxlength="3000" :disabled="lab.loading" placeholder="Ví dụ: Hôm nay nhóm mình cùng chăm sóc vườn cây." />
-      <small>{{ lab.text.length }}/3000 đơn vị UTF-16 · tối đa 6 yêu cầu/phút và 20 yêu cầu/giờ/Admin; dùng chung ngân sách provider của Backend.</small>
-      <div class="lab-consent"><Checkbox input-id="lab-synthetic" v-model="lab.synthetic" binary :disabled="lab.loading" /><label for="lab-synthetic">Tôi xác nhận đây là dữ liệu thử nghiệm tổng hợp, không phải nội dung riêng tư của người dùng.</label></div>
-      <div class="lab-actions"><Button type="submit" label="Phân tích thử" icon="pi pi-sparkles" :loading="lab.loading" :disabled="!lab.synthetic || !lab.text.trim() || lab.loading" /><Button label="Xóa văn bản và kết quả" text :disabled="lab.loading" @click="lab.clear()" /></div>
+      <div class="field">
+        <label for="lab-text">Văn bản thử nghiệm tổng hợp (không nhập dữ liệu nhạy cảm hoặc thông tin cá nhân)</label>
+        <Textarea
+          id="lab-text"
+          v-model="lab.text"
+          rows="5"
+          maxlength="3000"
+          :disabled="lab.loading"
+          placeholder="Nhập mẫu câu tiếng Việt cần đánh giá thử, ví dụ: Hôm nay nhóm mình cùng tổ chức buổi chia sẻ kỹ năng lập trình..."
+        />
+        <div class="lab-meta-bar">
+          <small>{{ lab.text.length }}/3000 đơn vị UTF-16</small>
+          <small>Giới hạn bảo vệ ngân sách: tối đa 6 lượt/phút &amp; 20 lượt/giờ mỗi quản trị viên</small>
+        </div>
+      </div>
+
+      <div class="lab-consent">
+        <Checkbox input-id="lab-synthetic" v-model="lab.synthetic" binary :disabled="lab.loading" />
+        <label for="lab-synthetic">
+          Tôi xác nhận văn bản trên là mẫu thử nghiệm tổng hợp, không chứa thông tin riêng tư của người dùng thực.
+        </label>
+      </div>
+
+      <div class="lab-actions">
+        <Button
+          type="submit"
+          label="Chạy phân tích thử"
+          :loading="lab.loading"
+          :disabled="!lab.synthetic || !lab.text.trim() || lab.loading"
+        >
+          <template #icon>
+            <AdminIcon name="sparkles" :size="15" />
+          </template>
+        </Button>
+        <Button
+          type="button"
+          label="Xóa văn bản & kết quả"
+          outlined
+          severity="secondary"
+          :disabled="lab.loading || (!lab.text && !lab.response && !lab.error)"
+          @click="lab.clear()"
+        />
+      </div>
     </form>
+
     <Message v-if="lab.error" severity="error" :closable="false">{{ lab.error }}</Message>
-    <p v-if="lab.loading" role="status">Đang chờ kết quả thật từ Backend…</p>
-    <div v-if="lab.response" class="lab-result" aria-live="polite">
-      <div class="lab-tags"><Tag :value="analysisLabel(lab.response.provider.analysisStatus)" :severity="analysisSeverity(lab.response.provider.analysisStatus)" /><Tag value="Thử nghiệm · không lưu lịch sử" severity="secondary" /><Tag v-if="lab.response.decision.priorityLevel" :value="priorityLabel(lab.response.decision.priorityLevel)" :severity="prioritySeverity(lab.response.decision.priorityLevel)" /></div>
-      <Message v-if="lab.response.provider.errorCode" severity="warn" :closable="false">{{ providerError(lab.response.provider.errorCode) }} · {{ lab.response.provider.errorCode }}. Chưa có kết luận AI.</Message>
-      <dl><div><dt>Model trả kết quả</dt><dd>{{ lab.response.provider.model ?? 'Chưa có phản hồi hợp lệ' }}</dd></div><div><dt>Gợi ý AI</dt><dd>{{ actionLabel(lab.response.decision.recommendedAction) }}</dd></div><div><dt>Điểm tổng hợp Cirvia</dt><dd>{{ score(lab.response.decision.riskPriorityScore) }}</dd></div><div><dt>Bộ quy tắc</dt><dd>{{ lab.response.decision.ruleVersion }}</dd></div><div><dt>Thời gian</dt><dd>{{ contentDate(lab.response.evaluatedAt) }}</dd></div><div><dt>HTTP attempts được adapter xác nhận</dt><dd>{{ lab.response.provider.errorCode === 'PROVIDER_FAILURE' ? 'Chưa xác nhận' : lab.response.provider.attempts }}</dd></div></dl>
-      <p class="lab-note">Điểm 0–1 là tín hiệu model, không phải xác suất vi phạm hay độ chính xác đã kiểm chứng. Điểm tổng hợp chưa được hiệu chỉnh khi hiển thị “Không áp dụng”. AI chỉ hỗ trợ Admin.</p>
-      <DataTable v-if="rows.length" :value="rows" data-key="name" size="small" aria-label="Kết quả Test Lab theo nhóm"><Column header="Nhóm"><template #body="{ data }">{{ categoryLabel(data.name) }}</template></Column><Column header="Cờ"><template #body="{ data }">{{ data.flag === null ? 'Chưa xác định' : data.flag ? 'Có' : 'Không' }}</template></Column><Column header="Tín hiệu gốc (0–1)"><template #body="{ data }">{{ probability(data.score) }}</template></Column></DataTable>
-      <ul><li v-for="reason in lab.response.decision.reasonCodes" :key="reason">{{ reasonLabel(reason) }}</li></ul>
-      <small>Cùng văn bản và mã yêu cầu được dùng lại kết quả trong cache 15 phút của tiến trình; cache bị xóa khi Backend khởi động lại. Không phải cam kết lưu lịch sử hay exactly-once.</small>
+
+    <div v-if="lab.loading" class="lab-loading" role="status">
+      <Skeleton height="3rem" />
+      <Skeleton height="9rem" />
+    </div>
+
+    <div v-if="lab.response && !lab.loading" class="lab-result" aria-live="polite">
+      <div class="lab-result-head">
+        <h3>Kết quả đánh giá từ AI Provider</h3>
+        <div class="lab-tags">
+          <Tag
+            :value="analysisLabel(lab.response.provider.analysisStatus)"
+            :severity="analysisSeverity(lab.response.provider.analysisStatus)"
+          />
+          <Tag value="Không lưu DB" severity="secondary" />
+          <Tag
+            v-if="lab.response.decision.priorityLevel"
+            :value="`Ưu tiên: ${priorityLabel(lab.response.decision.priorityLevel)}`"
+            :severity="prioritySeverity(lab.response.decision.priorityLevel)"
+          />
+        </div>
+      </div>
+
+      <Message v-if="lab.response.provider.errorCode" severity="warn" :closable="false">
+        {{ providerError(lab.response.provider.errorCode) }} ({{ lab.response.provider.errorCode }}) — chưa có kết luận phân loại.
+      </Message>
+
+      <dl class="kv-grid">
+        <div class="kv-item">
+          <dt>Gợi ý quy trình</dt>
+          <dd>{{ actionLabel(lab.response.decision.recommendedAction) }}</dd>
+        </div>
+        <div class="kv-item">
+          <dt>Model phản hồi</dt>
+          <dd>{{ lab.response.provider.model ?? 'Chưa có phản hồi hợp lệ' }}</dd>
+        </div>
+        <div class="kv-item">
+          <dt>Điểm tổng hợp Cirvia</dt>
+          <dd>{{ score(lab.response.decision.riskPriorityScore) }}</dd>
+        </div>
+        <div class="kv-item">
+          <dt>Bộ quy tắc &amp; thời gian</dt>
+          <dd>{{ lab.response.decision.ruleVersion }} · {{ contentDate(lab.response.evaluatedAt) }}</dd>
+        </div>
+      </dl>
+
+      <p class="lab-disclaimer">
+        Lưu ý: Tín hiệu gốc (0–1) phản ánh mức độ khớp của model theo từng nhóm nội dung, không phải tỷ lệ chính xác (%) đã kiểm chứng.
+      </p>
+
+      <DataTable
+        v-if="rows.length"
+        :value="rows"
+        data-key="name"
+        size="small"
+        aria-label="Kết quả Test Lab theo từng nhóm"
+      >
+        <Column header="Nhóm nội dung">
+          <template #body="{ data }">
+            <strong>{{ categoryLabel(data.name) }}</strong>
+            <small class="code-sub">{{ data.name }}</small>
+          </template>
+        </Column>
+        <Column header="Cờ phát hiện">
+          <template #body="{ data }">
+            <Tag
+              :value="data.flag === null ? 'Chưa xác định' : data.flag ? 'Có gắn cờ' : 'Không'"
+              :severity="data.flag ? 'danger' : 'secondary'"
+            />
+          </template>
+        </Column>
+        <Column header="Tín hiệu model (0–1)">
+          <template #body="{ data }">
+            <code>{{ probability(data.score) }}</code>
+          </template>
+        </Column>
+      </DataTable>
+
+      <div v-if="lab.response.decision.reasonCodes.length" class="reason-pills">
+        <Tag
+          v-for="reason in lab.response.decision.reasonCodes"
+          :key="reason"
+          :value="reasonLabel(reason)"
+          severity="info"
+        />
+      </div>
     </div>
   </section>
 </template>
+
 <script setup lang="ts">
 import { computed, onBeforeUnmount } from 'vue'
 import Button from 'primevue/button'
@@ -29,26 +159,102 @@ import Checkbox from 'primevue/checkbox'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
 import Message from 'primevue/message'
+import Skeleton from 'primevue/skeleton'
 import Tag from 'primevue/tag'
 import Textarea from 'primevue/textarea'
+import AdminIcon from '@/shared/components/AdminIcon.vue'
 import { contentDate } from '@/shared/utils/content-format'
 import { useModerationLab } from '../../application/use-moderation-lab'
-import { actionLabel, analysisLabel, analysisSeverity, categoryLabel, priorityLabel, prioritySeverity, probability, providerError, reasonLabel, score } from '../moderation-format'
+import {
+  actionLabel,
+  analysisLabel,
+  analysisSeverity,
+  categoryLabel,
+  priorityLabel,
+  prioritySeverity,
+  probability,
+  providerError,
+  reasonLabel,
+  score
+} from '../moderation-format'
+
 const lab = useModerationLab()
-const rows = computed(() => lab.response ? Object.entries(lab.response.provider.categoryFlags).map(([name, flag]) => ({ name, flag, score: lab.response!.provider.categoryScores[name] })) : [])
+
+const rows = computed(() =>
+  lab.response
+    ? Object.entries(lab.response.provider.categoryFlags).map(([name, flag]) => ({
+        name,
+        flag,
+        score: lab.response!.provider.categoryScores[name]
+      }))
+    : []
+)
+
 onBeforeUnmount(() => lab.clear())
 </script>
+
 <style scoped>
-.lab-panel, .lab-form, .lab-result { display: grid; gap: 16px; min-width: 0; }
-.lab-panel { padding: 24px; }
-.lab-panel p, .lab-note { font-size: 13px; line-height: 1.7; }
-.lab-form textarea { width: 100%; resize: vertical; }
-.lab-consent, .lab-actions, .lab-tags { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.lab-consent { align-items: flex-start; flex-wrap: nowrap; }
-.lab-consent label { font-size: 13px; }
-small, dt { color: var(--text-muted); font-size: 12px; line-height: 1.6; }
-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; }
-dd { margin: 6px 0 0; overflow-wrap: anywhere; font-size: 13px; }
-ul { padding-left: 20px; font-size: 13px; line-height: 1.8; }
-@media (max-width: 767px) { .lab-panel { padding: 16px; } dl { grid-template-columns: 1fr; } }
+.lab-panel { padding: 24px; display: grid; gap: 20px; min-width: 0; }
+.lab-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.lab-title-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.lab-title-row h2 { font-size: 17px; font-weight: 700; }
+.lab-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary-color);
+  display: grid;
+  place-items: center;
+}
+.lab-form { display: grid; gap: 16px; }
+.lab-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.lab-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 13px;
+}
+.lab-actions, .lab-tags, .reason-pills {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.lab-loading { display: grid; gap: 12px; }
+.lab-result {
+  display: grid;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--surface-subtle);
+}
+.lab-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lab-result-head h3 { font-size: 15px; font-weight: 700; }
+.lab-disclaimer { font-size: 12px; color: var(--text-muted); }
+.code-sub { display: block; color: var(--text-muted); font-size: 11.5px; }
 </style>

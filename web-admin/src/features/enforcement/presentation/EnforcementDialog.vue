@@ -1,10 +1,10 @@
 <template>
-  <Dialog :visible="!!s.target" modal header="Quyết định kiểm duyệt" :style="{width:'46rem'}" :breakpoints="{'800px':'94vw'}" :closable="!s.busy" @update:visible="s.clear">
+  <Dialog :visible="!!s.target" modal header="Quyết định kiểm duyệt" :style="{width:'46rem'}" :breakpoints="{'800px':'94vw'}" :closable="!s.busy" :close-on-escape="!s.busy" @update:visible="s.clear">
     <ProgressBar v-if="s.busy" mode="indeterminate" style="height:4px" />
     <Message v-if="s.error" severity="error" :closable="false">{{s.error}} <Button v-if="!s.busy && s.target" label="Tải trạng thái mới" text @click="s.open(s.target)" /></Message>
     <template v-if="s.current">
       <p>Nội dung: {{s.current.ownVisibility}} · Hiển thị: {{s.current.effectiveVisibility}} · Phiên bản {{s.current.revision}}</p>
-      <Message severity="info" :closable="false">Quyết định do Admin xác nhận. AI chỉ hỗ trợ đánh giá. Xóa mềm giữ dữ liệu; không có chức năng purge.</Message>
+      <Message severity="info" :closable="false">Quản trị viên xác nhận quyết định. AI chỉ hỗ trợ đánh giá. Xóa mềm vẫn giữ lại dữ liệu.</Message>
       <p v-if="s.current.deletionEligibleAt">Mốc sớm nhất để xóa mềm: {{contentDate(s.current.deletionEligibleAt)}}</p>
       <div class="field"><label for="enforcement-action">Thao tác</label><Select input-id="enforcement-action" v-model="s.action" :options="actions" option-label="label" option-value="value" :disabled="s.busy" /></div>
       <div class="field"><label for="enforcement-reason">Lý do gửi chủ nội dung (bắt buộc)</label><Textarea id="enforcement-reason" v-model="s.reason" rows="3" maxlength="1000" :disabled="s.busy" /></div>

@@ -3,12 +3,14 @@ import { storeToRefs } from 'pinia'
 
 export function useAuth() {
   const authStore = useAuthStore()
-  const { user, loading, errorMessage, isAuthenticated, isAdmin } = storeToRefs(authStore)
+  const { user, loading, errorMessage, sessionNotice, isAuthenticated, isAdmin } =
+    storeToRefs(authStore)
 
   return {
     user,
     loading,
     errorMessage,
+    sessionNotice,
     isAuthenticated,
     isAdmin,
     login: authStore.login,
@@ -16,4 +18,3 @@ export function useAuth() {
     checkHealth: authStore.checkHealth
   }
 }
-

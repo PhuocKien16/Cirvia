@@ -8,6 +8,7 @@ export function createContentListState<T extends ContentRow>(repository: Content
   let epoch = 0, pending: Promise<void> | null = null, signature = ''
   const authorizedFailure = (failure: unknown) => failure instanceof AppError && ['FORBIDDEN', 'UNAUTHORIZED'].includes(failure.code)
   function clear() {
+    params.value = { page: 0, size: 10, q: '', visibility: null }
     epoch++; pending = null; signature = ''; items.value = []; total.value = 0; loaded.value = loading.value = mutating.value = canDelete.value = needsLogin.value = false
     error.value = mutationError.value = null
   }
