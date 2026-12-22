@@ -6,41 +6,85 @@ import { AuthApiRepository } from '@/features/auth/data/auth-api-repository'
 import { AuthMockRepository } from '@/features/auth/data/auth-mock-repository'
 import { env } from '@/core/config/env'
 import { AppError } from '@/core/errors/app-error'
+import {
+  registerSessionExpiredHandler,
+  TOKEN_KEY,
+  sessionGeneration,
+  runAdminStoreCleanups
+} from '@/core/http/session-events'
 
 const authRepository: AuthRepository =
   env.dataMode === 'api' ? new AuthApiRepository() : new AuthMockRepository()
 
-const TOKEN_KEY = 'cirvia_admin_token'
-
 export const useAuthStore = defineStore('auth', () => {
-  const token = ref<string | null>(sessionStorage.getItem(TOKEN_KEY) || localStorage.getItem(TOKEN_KEY))
+  localStorage.removeItem(TOKEN_KEY)
+  const token = ref(sessionStorage.getItem(TOKEN_KEY))
   const user = ref<User | null>(null)
   const isInitialized = ref(false)
   const loading = ref(false)
   const errorMessage = ref<string | null>(null)
+  const sessionNotice = ref<string | null>(null)
+
+  let invalidating = false
+  let activeVerifyPromise: Promise<boolean> | null = null
 
   const isAuthenticated = computed(() => !!token.value && !!user.value)
   const isAdmin = computed(() => user.value?.role === 'ADMIN')
 
+  function clearLocalSession(notice?: string | null) {
+    activeVerifyPromise = null
+    loading.value = false
+    errorMessage.value = null
+    token.value = null
+    user.value = null
+    sessionStorage.removeItem(TOKEN_KEY)
+    localStorage.removeItem(TOKEN_KEY)
+    isInitialized.value = true
+    if (notice !== undefined) {
+      sessionNotice.value = notice
+    }
+    runAdminStoreCleanups()
+  }
+
+  function invalidateExpiredSession(reason?: string) {
+    if (invalidating || !token.value) return
+    invalidating = true
+    try {
+      clearLocalSession(
+        reason || 'Phiên quản trị đã hết hạn hoặc bị thu hồi. Vui lòng đăng nhập lại.'
+      )
+    } finally {
+      invalidating = false
+    }
+  }
+
+  registerSessionExpiredHandler(invalidateExpiredSession)
+
   async function login(email: string, pass: string): Promise<boolean> {
+    if (loading.value) return false
+    const generation = sessionGeneration()
     loading.value = true
     errorMessage.value = null
+    sessionNotice.value = null
     try {
       const session = await authRepository.login(email, pass)
 
-      // Strict role check: Web Admin strictly requires ADMIN role
+      if (generation !== sessionGeneration()) return false
       if (session.user.role !== 'ADMIN') {
-        throw new AppError('Tài khoản không có quyền quản trị viên (ADMIN)', 'FORBIDDEN')
+        throw new AppError('Tài khoản không có quyền quản trị viên (ADMIN)', 'FORBIDDEN', undefined, 403)
       }
 
+      sessionStorage.setItem(TOKEN_KEY, session.token)
+      runAdminStoreCleanups()
+      loading.value = false
       token.value = session.token
       user.value = session.user
-      sessionStorage.setItem(TOKEN_KEY, session.token)
-      localStorage.removeItem(TOKEN_KEY) // prefer sessionStorage per D01
+      localStorage.removeItem(TOKEN_KEY)
       isInitialized.value = true
       return true
     } catch (err: unknown) {
-      logout()
+      if (generation !== sessionGeneration()) return false
+      clearLocalSession(null)
       if (err instanceof AppError) {
         errorMessage.value = err.message
       } else if (err instanceof Error) {
@@ -49,50 +93,62 @@ export const useAuthStore = defineStore('auth', () => {
         errorMessage.value = 'Đăng nhập thất bại. Vui lòng thử lại.'
       }
       return false
-    } finally {
-      loading.value = false
     }
   }
 
   async function verifySession(): Promise<boolean> {
     if (!token.value) {
-      logout()
-      isInitialized.value = true
+      clearLocalSession(null)
       return false
+    }
+    if (activeVerifyPromise) {
+      return activeVerifyPromise
     }
 
     loading.value = true
-    try {
-      const serverUser = await authRepository.getCurrentUser()
-      if (serverUser.role !== 'ADMIN') {
-        throw new AppError('Tài khoản không có quyền quản trị viên', 'FORBIDDEN')
+    const generation = sessionGeneration()
+    activeVerifyPromise = (async () => {
+      try {
+        const serverUser = await authRepository.getCurrentUser()
+        if (generation !== sessionGeneration()) return false
+        if (serverUser.role !== 'ADMIN') {
+          throw new AppError('Tài khoản không có quyền quản trị viên', 'FORBIDDEN', undefined, 403)
+        }
+        user.value = serverUser
+        isInitialized.value = true
+        return true
+      } catch (err: unknown) {
+        if (generation !== sessionGeneration()) return false
+        if (err instanceof AppError && (err.code === 'NETWORK_ERROR' || (err.status ?? 0) >= 500)) {
+          // Do not misclassify transient network loss as session expiration,
+          // but still block unverified startup access until Backend is reachable.
+          errorMessage.value = err.message
+          isInitialized.value = false
+          return false
+        }
+        clearLocalSession(err instanceof AppError && err.status === 403
+          ? 'Tài khoản không có quyền quản trị viên.'
+          : 'Phiên quản trị đã hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại.')
+        return false
+      } finally {
+        if (generation === sessionGeneration()) {
+          loading.value = false
+          activeVerifyPromise = null
+        }
       }
-      user.value = serverUser
-      isInitialized.value = true
-      return true
-    } catch {
-      // Token expired, revoked on backend, or insufficient permissions
-      logout()
-      isInitialized.value = true
-      return false
-    } finally {
-      loading.value = false
-    }
+    })()
+
+    return activeVerifyPromise
   }
 
   async function logout() {
+    const previous = token.value
+    clearLocalSession(null)
+    if (!previous) return
     try {
-      if (token.value) {
-        await authRepository.logout()
-      }
+      await authRepository.logout(previous)
     } catch {
-      // ignore network errors on logout
-    } finally {
-      token.value = null
-      user.value = null
-      sessionStorage.removeItem(TOKEN_KEY)
-      localStorage.removeItem(TOKEN_KEY)
-      isInitialized.value = true
+      // Local access has already been removed even if revocation is unreachable.
     }
   }
 
@@ -106,11 +162,13 @@ export const useAuthStore = defineStore('auth', () => {
     isInitialized,
     loading,
     errorMessage,
+    sessionNotice,
     isAuthenticated,
     isAdmin,
     login,
     verifySession,
     logout,
+    invalidateExpiredSession,
     checkHealth
   }
 })

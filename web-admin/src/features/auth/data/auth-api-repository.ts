@@ -13,8 +13,8 @@ export class AuthApiRepository implements AuthRepository {
     return response.data
   }
 
-  async logout(): Promise<void> {
-    await httpClient.post('/auth/logout')
+  async logout(token: string): Promise<void> {
+    await httpClient.post('/auth/logout', undefined, { headers: { Authorization: 'Bearer ' + token } })
   }
 
   async checkHealth(): Promise<HealthStatus> {
