@@ -81,5 +81,7 @@ public interface PostRepository extends JpaRepository<Post, Long> {
 
     @Query("select count(p) from Post p where p.author.id=:authorId and p.visibility=:visibility and p.deletedAt is null")
     long countByAuthorIdAndVisibility(@Param("authorId") Long authorId, @Param("visibility") PostVisibility visibility);
+
+    long countByVisibility(PostVisibility visibility);
 }
 

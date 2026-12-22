@@ -2,10 +2,13 @@ package vn.cirvia.posts.service;
 
 import java.time.Instant;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import vn.cirvia.audit.dto.AdminAuditDtos.AuditRecordCommand;
+import vn.cirvia.audit.service.AdminAuditService;
 import vn.cirvia.comments.service.CommentService;
 import vn.cirvia.common.exception.ResourceNotFoundException;
 import vn.cirvia.likes.service.LikeService;
@@ -22,9 +25,14 @@ public class AdminPostService {
     private final LikeService likes;
     private final CommentService comments;
     private final vn.cirvia.enforcement.service.EnforcementDeletionGuard holds;
+    private final AdminAuditService audit;
     public AdminPostService(PostRepository posts, PostMediaService media, LikeService likes, CommentService comments,vn.cirvia.enforcement.service.EnforcementDeletionGuard holds) {
+        this(posts, media, likes, comments, holds, null);
+    }
+    @Autowired
+    public AdminPostService(PostRepository posts, PostMediaService media, LikeService likes, CommentService comments,vn.cirvia.enforcement.service.EnforcementDeletionGuard holds, AdminAuditService audit) {
         this.posts = posts; this.media = media; this.likes = likes; this.comments = comments;
-        this.holds=holds;
+        this.holds=holds; this.audit = audit;
     }
 
     @Transactional(readOnly = true)
@@ -56,12 +64,34 @@ public class AdminPostService {
 
     @Transactional
     public void delete(String id) {
+        delete(id, null);
+    }
+
+    @Transactional
+    public void delete(String id, Long actorId) {
         var post = posts.lockForBookmark(AdminContentQuery.id(id))
                 .orElseThrow(() -> new ResourceNotFoundException("Bài viết không tồn tại."));
         if (post.getVisibility() != PostVisibility.DELETED) {
+            String previous = post.getVisibility().name();
             holds.requireLegacyDelete(vn.cirvia.enforcement.policy.EnforcementPolicy.TargetType.POST,post.getId());
+            Instant now = Instant.now();
             post.setVisibility(PostVisibility.DELETED);
-            post.setDeletedAt(Instant.now());
+            post.setDeletedAt(now);
+            if (audit != null && actorId != null) {
+                audit.record(new AuditRecordCommand(
+                        actorId,
+                        "CONTENT_SOFT_DELETE",
+                        "POST",
+                        post.getId(),
+                        previous,
+                        PostVisibility.DELETED.name(),
+                        "Xóa mềm bài viết trực tiếp từ quản lý bài viết.",
+                        "POST",
+                        post.getId(),
+                        null,
+                        now
+                ));
+            }
         }
         // No physical deletion, media cleanup or cascading changes to comments/likes.
     }

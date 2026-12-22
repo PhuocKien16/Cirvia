@@ -4,10 +4,13 @@ import com.fasterxml.jackson.annotation.JsonAnySetter;
 import jakarta.validation.constraints.*;
 import java.time.*;
 import java.util.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.*;
+import vn.cirvia.audit.dto.AdminAuditDtos.AuditRecordCommand;
+import vn.cirvia.audit.service.AdminAuditService;
 import vn.cirvia.common.exception.*;
 import vn.cirvia.users.entity.UserRole;
 import vn.cirvia.users.service.UserLockService;
@@ -32,9 +35,15 @@ public class ModerationRetryService {
     }
     private final ModerationHistoryRepository history;private final ModerationRequestRepository requests;private final DurableModerationService pipeline;
     private final UserLockService users;private final ModerationProperties properties;private final ModerationPolicy policy;
+    private final AdminAuditService auditService;
     public ModerationRetryService(ModerationHistoryRepository history,ModerationRequestRepository requests,DurableModerationService pipeline,
             UserLockService users,ModerationProperties properties,ModerationPolicy policy){
-        this.history=history;this.requests=requests;this.pipeline=pipeline;this.users=users;this.properties=properties;this.policy=policy;
+        this(history,requests,pipeline,users,properties,policy,null);
+    }
+    @Autowired
+    public ModerationRetryService(ModerationHistoryRepository history,ModerationRequestRepository requests,DurableModerationService pipeline,
+            UserLockService users,ModerationProperties properties,ModerationPolicy policy,AdminAuditService auditService){
+        this.history=history;this.requests=requests;this.pipeline=pipeline;this.users=users;this.properties=properties;this.policy=policy;this.auditService=auditService;
     }
     private void ready(){if(!"READY".equals(history.readiness())||!requests.available())throw new RetryFailure("REANALYSIS_AUDIT_UNAVAILABLE",503);}
     @Transactional
@@ -65,8 +74,12 @@ public class ModerationRetryService {
                 ||!job.model().equals(properties.model())||!job.ruleVersion().equals(policy.identity())||!job.redactionVersion().equals(TextRedactor.VERSION))throw new RetryFailure("REANALYSIS_SOURCE_CHANGED",409);
         if(!properties.enabled()||properties.apiKey()==null||properties.apiKey().isBlank())throw new RetryFailure("REANALYSIS_PROVIDER_NOT_CONFIGURED",503);
         var analysis=history.latest(id).orElse(null);
+        String previousJobStatus=job.status();
         var audit=requests.insert(actor,uuid,id,analysis==null?null:analysis.id(),job.fingerprint(),request.reasonCode(),job.attempt(),now);
         history.requeue(id,now);
+        if(auditService!=null){
+            auditService.record(new AuditRecordCommand(actor,"MODERATION_REANALYZE","MODERATION_JOB",id,previousJobStatus,"QUEUED",request.reasonCode(),"MODERATION_REQUEST",audit.id(),uuid,now));
+        }
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization(){@Override public void afterCommit(){pipeline.submit(id);}});
         return new Receipt(audit,"QUEUED",false);
     }

@@ -13,12 +13,18 @@ import vn.cirvia.posts.entity.Post;
 import vn.cirvia.posts.service.PostReactionAccessService;
 import vn.cirvia.reports.dto.CreateReportRequest;
 import vn.cirvia.reports.dto.ReportResponseDto;
+import vn.cirvia.reports.dto.ReportStatisticsDto;
 import vn.cirvia.reports.entity.Report;
+import vn.cirvia.reports.entity.ReportReason;
 import vn.cirvia.reports.entity.ReportState;
 import vn.cirvia.reports.entity.ReportTargetType;
 import vn.cirvia.reports.repository.ReportRepository;
 import vn.cirvia.users.entity.User;
 import vn.cirvia.users.service.UserService;
+
+import java.util.EnumMap;
+import java.util.Locale;
+import java.util.Map;
 
 @Service
 public class ReportService {
@@ -91,12 +97,66 @@ public class ReportService {
 
     @Transactional(readOnly = true)
     public Page<ReportResponseDto> getAdminReports(ReportState state, Pageable pageable) {
-        Page<Report> reports;
-        if (state != null) {
-            reports = reportRepository.findByStateOrderByCreatedAtDesc(state, pageable);
-        } else {
-            reports = reportRepository.findAllByOrderByCreatedAtDesc(pageable);
+        return getAdminReports(state, null, null, null, pageable);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<ReportResponseDto> getAdminReports(
+            ReportState state,
+            ReportTargetType targetType,
+            ReportReason reason,
+            String q,
+            Pageable pageable) {
+        String pattern = null;
+        if (q != null && !q.isBlank()) {
+            String trimmed = q.strip();
+            if (trimmed.length() > 120) {
+                throw new BadRequestException("Từ khóa tìm kiếm báo cáo quá dài.");
+            }
+            String escaped = trimmed.toLowerCase(Locale.ROOT)
+                    .replace("!", "!!")
+                    .replace("%", "!%")
+                    .replace("_", "!_");
+            pattern = "%" + escaped + "%";
         }
-        return reports.map(ReportResponseDto::fromEntity);
+        if (targetType == null && reason == null && pattern == null) {
+            Page<Report> reports = state != null
+                    ? reportRepository.findByStateOrderByCreatedAtDesc(state, pageable)
+                    : reportRepository.findAllByOrderByCreatedAtDesc(pageable);
+            return reports.map(ReportResponseDto::fromEntity);
+        }
+        return reportRepository.adminSearch(state, targetType, reason, pattern, pageable)
+                .map(ReportResponseDto::fromEntity);
+    }
+
+    @Transactional(readOnly = true)
+    public ReportStatisticsDto getReportStatistics() {
+        Map<ReportState, Long> stateCounts = new EnumMap<>(ReportState.class);
+        for (var row : reportRepository.countByStateGrouped()) {
+            if (row.getState() != null) {
+                stateCounts.put(row.getState(), row.getTotal());
+            }
+        }
+        Map<ReportTargetType, Long> targetCounts = new EnumMap<>(ReportTargetType.class);
+        for (var row : reportRepository.countByTargetTypeGrouped()) {
+            if (row.getTargetType() != null) {
+                targetCounts.put(row.getTargetType(), row.getTotal());
+            }
+        }
+        long pending = stateCounts.getOrDefault(ReportState.PENDING, 0L);
+        long reviewed = stateCounts.getOrDefault(ReportState.REVIEWED, 0L);
+        long resolved = stateCounts.getOrDefault(ReportState.RESOLVED, 0L);
+        long dismissed = stateCounts.getOrDefault(ReportState.DISMISSED, 0L);
+        long total = pending + reviewed + resolved + dismissed;
+        long postTotal = targetCounts.getOrDefault(ReportTargetType.POST, 0L);
+        long commentTotal = targetCounts.getOrDefault(ReportTargetType.COMMENT, 0L);
+        return new ReportStatisticsDto(
+                total,
+                pending,
+                reviewed,
+                resolved,
+                dismissed,
+                new ReportStatisticsDto.TargetDistribution(postTotal, commentTotal)
+        );
     }
 }
